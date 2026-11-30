@@ -53,6 +53,205 @@ internal static partial class Program
         }
     }
 
+    // A sheet waits for every track it names: missing, growing or still open tracks hold it back, and the
+    // quiet period restarts when a track changes.
+    private static void TestWatchSheetWaitsForItsTracks()
+    {
+        var tracker = new FileStabilityTracker(TimeSpan.FromSeconds(5));
+        DateTime t0 = new(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+        const string cue = @"C:\w\Game.cue";
+        const string bin = @"C:\w\Game.bin";
+        long? binSize = null;
+        bool binLocked = false;
+        long? SizeOf(string path) => path == cue ? 80 : binSize;
+        bool CanOpen(string path) => path != bin || !binLocked;
+        IReadOnlyList<string>? Needed(string path) => path == cue ? [bin] : [];
+
+        tracker.Observe(cue, t0);
+        tracker.TakeReady(t0, SizeOf, CanOpen, Needed);
+        AssertEqual(0, tracker.TakeReady(t0.AddSeconds(10), SizeOf, CanOpen, Needed).Count, "A sheet whose track is missing is not ready.");
+        binSize = 1000;
+        binLocked = true;
+        AssertEqual(0, tracker.TakeReady(t0.AddSeconds(11), SizeOf, CanOpen, Needed).Count, "A track that appears restarts the wait.");
+        binSize = 5000;
+        AssertEqual(0, tracker.TakeReady(t0.AddSeconds(15), SizeOf, CanOpen, Needed).Count, "A growing track restarts the wait.");
+        AssertEqual(0, tracker.TakeReady(t0.AddSeconds(21), SizeOf, CanOpen, Needed).Count, "A track still open for writing holds the sheet.");
+        binLocked = false;
+        AssertEqual(1, tracker.TakeReady(t0.AddSeconds(22), SizeOf, CanOpen, Needed).Count, "The sheet is ready once its track is quiet and free.");
+
+        var unreadable = new FileStabilityTracker(TimeSpan.FromSeconds(5));
+        unreadable.Observe(cue, t0);
+        unreadable.TakeReady(t0, SizeOf, CanOpen, _ => null);
+        AssertEqual(0, unreadable.TakeReady(t0.AddSeconds(60), SizeOf, CanOpen, _ => null).Count, "A sheet that cannot be read is not ready.");
+
+        string root = Path.Combine(Path.GetTempPath(), "hct-watch-sheet-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(root);
+        try
+        {
+            string sheet = Path.Combine(root, "Game.cue");
+            File.WriteAllText(sheet, "FILE \"Game (Track 1).bin\" BINARY\r\n  TRACK 01 MODE2/2352\r\n    INDEX 01 00:00:00\r\nFILE \"Game (Track 2).bin\" BINARY\r\n  TRACK 02 AUDIO\r\n    INDEX 01 00:00:00\r\n");
+            IReadOnlyList<string>? needed = WatchFolderService.FilesNeededBy(sheet);
+            AssertEqual(2, needed?.Count ?? -1, "The sheet names two tracks.");
+            AssertTrue(needed!.Contains(Path.Combine(root, "Game (Track 2).bin"), StringComparer.OrdinalIgnoreCase), "Track paths are full paths in the sheet's folder.");
+            AssertEqual(0, WatchFolderService.FilesNeededBy(Path.Combine(root, "Game.iso"))?.Count ?? -1, "An ISO needs no other file.");
+
+            File.WriteAllBytes(Path.Combine(root, "Game (Track 1).bin"), new byte[16]);
+            File.WriteAllBytes(Path.Combine(root, "Loose.bin"), new byte[16]);
+            AssertTrue(WatchFolderService.IsTrackOfSheetInFolder(Path.Combine(root, "Game (Track 1).bin")) == true, "A track named by a sheet is not converted on its own.");
+            AssertTrue(WatchFolderService.IsTrackOfSheetInFolder(Path.Combine(root, "Loose.bin")) == false, "A BIN no sheet names stays a standalone file.");
+            AssertTrue(WatchFolderService.IsTrackOfSheetInFolder(sheet) == false, "A sheet is never a track.");
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
+    }
+
+    // A finished BIN is held while a sheet in its folder is busy, is dropped for good once a sheet
+    // names it, and is reported when no sheet does, also beside 300 sheets or a sheet access is denied to.
+    private static void TestWatchTrackDecisionWaitsForUnreadableSheet()
+    {
+        DateTime t0 = new(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+        const string bin = @"C:\w\Game.bin";
+        bool? verdict = null;
+        int asked = 0;
+        bool? IsTrack(string _)
+        {
+            asked++;
+            return verdict;
+        }
+
+        var tracker = new FileStabilityTracker(TimeSpan.FromSeconds(5));
+        tracker.Observe(bin, t0);
+        tracker.TakeReady(t0, _ => 100, _ => true, null, IsTrack);
+        AssertEqual(0, asked, "A file that is not finished is not checked against sheets.");
+        AssertEqual(0, tracker.TakeReady(t0.AddSeconds(6), _ => 100, _ => true, null, IsTrack).Count, "An undecided BIN is not reported.");
+        AssertEqual(1, tracker.PendingCount, "An undecided BIN stays pending.");
+        verdict = true;
+        AssertEqual(0, tracker.TakeReady(t0.AddSeconds(8), _ => 100, _ => true, null, IsTrack).Count, "A BIN a sheet names is not reported.");
+        AssertEqual(0, tracker.PendingCount, "A BIN a sheet names is no longer pending.");
+        tracker.Observe(bin, t0.AddSeconds(9));
+        AssertEqual(0, tracker.PendingCount, "A BIN a sheet names is not watched again until it is deleted.");
+
+        var standalone = new FileStabilityTracker(TimeSpan.FromSeconds(5));
+        verdict = null;
+        standalone.Observe(bin, t0);
+        standalone.TakeReady(t0, _ => 100, _ => true, null, IsTrack);
+        standalone.TakeReady(t0.AddSeconds(6), _ => 100, _ => true, null, IsTrack);
+        verdict = false;
+        AssertEqual(1, standalone.TakeReady(t0.AddSeconds(8), _ => 100, _ => true, null, IsTrack).Count, "A held BIN no sheet names is reported once decided.");
+
+        string root = Path.Combine(Path.GetTempPath(), "hct-watch-track-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(root);
+        try
+        {
+            string loose = Path.Combine(root, "Game.bin");
+            File.WriteAllBytes(loose, new byte[16]);
+            string cue = Path.Combine(root, "Game.cue");
+            using (var writer = new FileStream(cue, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+            {
+                AssertTrue(WatchFolderService.IsTrackOfSheetInFolder(loose) is null, "A BIN is undecided while a sheet in its folder cannot be read.");
+                writer.Write(System.Text.Encoding.UTF8.GetBytes("FILE \"Game.bin\" BINARY\r\n  TRACK 01 MODE1/2352\r\n    INDEX 01 00:00:00\r\n"));
+            }
+
+            AssertTrue(WatchFolderService.IsTrackOfSheetInFolder(loose) == true, "Once the sheet is readable and names the BIN, the BIN is its track.");
+
+            // Every sheet is read, so a track named by the 300th sheet is found (the old check stopped at 256).
+            string many = Path.Combine(root, "many");
+            Directory.CreateDirectory(many);
+            string other = Path.Combine(many, "Other.bin");
+            string last = Path.Combine(many, "Disc 299.bin");
+            File.WriteAllBytes(other, new byte[16]);
+            File.WriteAllBytes(last, new byte[16]);
+            for (int i = 0; i < 300; i++)
+            {
+                File.WriteAllText(Path.Combine(many, $"Disc {i:D3}.cue"), $"FILE \"Disc {i:D3}.bin\" BINARY\r\n  TRACK 01 MODE1/2352\r\n    INDEX 01 00:00:00\r\n");
+            }
+
+            WatchFolderService.SheetTracks index = WatchFolderService.ReadSheetTracks(many);
+            AssertTrue(index.Decide(last) == true, "A track named by a sheet past the old limit of 256 is held for its sheet.");
+            AssertTrue(index.Decide(other) == false, "A standalone BIN beside 300 sheets is still reported.");
+            AssertTrue(WatchFolderService.IsTrackOfSheetInFolder(last) == true, "The single-file check finds the same track.");
+
+            // A sheet access is denied to for good does not hold a standalone BIN forever, and the sheet itself is
+            // reported so conversion can say it cannot be read.
+            string denied = Path.Combine(root, "denied");
+            Directory.CreateDirectory(denied);
+            string deniedSheet = Path.Combine(denied, "Locked.cue");
+            string deniedLoose = Path.Combine(denied, "Loose.bin");
+            File.WriteAllText(deniedSheet, "FILE \"Loose.bin\" BINARY\r\n  TRACK 01 MODE1/2352\r\n    INDEX 01 00:00:00\r\n");
+            File.WriteAllBytes(deniedLoose, new byte[16]);
+            var info = new FileInfo(deniedSheet);
+            System.Security.AccessControl.FileSecurity acl = info.GetAccessControl();
+            var deny = new System.Security.AccessControl.FileSystemAccessRule(
+                System.Security.Principal.WindowsIdentity.GetCurrent().User!,
+                System.Security.AccessControl.FileSystemRights.ReadData,
+                System.Security.AccessControl.AccessControlType.Deny);
+            acl.AddAccessRule(deny);
+            info.SetAccessControl(acl);
+            try
+            {
+                AssertEqual(0, WatchFolderService.FilesNeededBy(deniedSheet)?.Count ?? -1, "A sheet access is denied to names nothing and is not waited for.");
+                AssertTrue(WatchFolderService.IsTrackOfSheetInFolder(deniedLoose) == false, "A BIN beside a sheet access is denied to is reported, not held forever.");
+            }
+            finally
+            {
+                acl.RemoveAccessRule(deny);
+                info.SetAccessControl(acl);
+            }
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
+    }
+
+    // Real FileSystemWatcher: a CUE copied before its BIN is reported only after the BIN is finished, and the
+    // BIN is not reported on its own.
+    private static void TestWatchFolderWaitsForCueTracks()
+    {
+        string root = Path.Combine(Path.GetTempPath(), "hct-watch-cue-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(root);
+        var reported = new List<string>();
+        using var arrived = new SemaphoreSlim(0);
+        try
+        {
+            using (WatchFolderService? watch = WatchFolderService.TryStart(root, files =>
+            {
+                lock (reported)
+                {
+                    reported.AddRange(files);
+                }
+
+                arrived.Release();
+            }, TimeSpan.FromMilliseconds(600), TimeSpan.FromMilliseconds(200)))
+            {
+                AssertTrue(watch is not null, "The folder is watched.");
+                string cue = Path.Combine(root, "Game.cue");
+                File.WriteAllText(cue, "FILE \"Game.bin\" BINARY\r\n  TRACK 01 MODE1/2352\r\n    INDEX 01 00:00:00\r\n");
+                AssertFalse(arrived.Wait(TimeSpan.FromSeconds(2)), "A CUE whose BIN is missing is not reported.");
+                using (var writer = new FileStream(Path.Combine(root, "Game.bin"), FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                {
+                    writer.Write(new byte[2352 * 4]);
+                    writer.Flush();
+                    AssertFalse(arrived.Wait(TimeSpan.FromSeconds(2)), "A CUE whose BIN is still being copied is not reported.");
+                }
+
+                AssertTrue(arrived.Wait(TimeSpan.FromSeconds(10)), "The CUE is reported once its BIN is finished.");
+                AssertFalse(arrived.Wait(TimeSpan.FromSeconds(2)), "Nothing else is reported.");
+                lock (reported)
+                {
+                    AssertEqual(1, reported.Count, "Only the CUE is reported.");
+                    AssertEqual(cue, reported[0], "The CUE carries its BIN.");
+                }
+            }
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
+    }
+
     // Real FileSystemWatcher: a file still open for writing is not reported; once closed it is, once; CHD files
     // and files in subfolders are ignored; a missing folder cannot be watched.
     private static void TestWatchFolderWithRealFiles()
