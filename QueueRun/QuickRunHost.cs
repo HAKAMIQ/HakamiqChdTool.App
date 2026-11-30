@@ -36,6 +36,9 @@ internal sealed class QuickRunHost : IAsyncDisposable
     private readonly MainWindowViewModel _intake;
     private readonly QueueRowStore _rows = new();
     private readonly ConcurrentDictionary<Guid, TaskQueueStateAdapter> _sinks = new();
+
+    // Items the queue reported whose terminal report is not applied to the row yet (see OnQueueItemUpdated).
+    private readonly ConcurrentDictionary<Guid, byte> _inQueue = new();
     private readonly Dictionary<Guid, TaskQueueItemViewModel> _items = new();
     private readonly Queue<(QueueExecutionProfile Profile, string[] Paths)> _pending = new();
     private readonly Func<AppSettings> _settings;
@@ -221,7 +224,8 @@ internal sealed class QuickRunHost : IAsyncDisposable
     }
 
     private bool IsRowQueued(QueueRowData row) =>
-        QueueModeResolver.IsWaitingRowRunnableForMode(row, OperationFor(_profile))
+        !_inQueue.ContainsKey(row.ItemId)
+        && QueueModeResolver.IsWaitingRowRunnableForMode(row, OperationFor(_profile))
         && ProcessingStateMapper.Map(row.CurrentState, null) == ProcessingState.Queued;
 
     private List<Guid> EnumerateQueuedIds()
@@ -275,23 +279,31 @@ internal sealed class QuickRunHost : IAsyncDisposable
     }
 
     // Same as the main window: a terminal item is no longer bound to the queue, and a cancelled one is shown as cancelled.
+    // Issue #64: the run can return to the pump before this handler sees the item's terminal report (the controller is
+    // told on the same report, in whichever order the handlers run). So an item the queue reported is not waiting until
+    // its terminal report has been applied to the row here: it is removed from _inQueue only after that. A report that
+    // turns terminal while it is handled (a late progress report) is applied as terminal.
     private void OnQueueItemUpdated(ChdQueueItem item)
     {
         if (!QueueRowTerminal.IsTerminal(item))
         {
-            return;
+            _inQueue.TryAdd(item.Id, 0);
+            if (!QueueRowTerminal.IsTerminal(item))
+            {
+                return;
+            }
         }
 
         var snapshot = new ChdQueueItem { Id = item.Id, InputPath = item.InputPath, Status = item.Status, Error = item.Error };
+        _rows.Mutate(snapshot.Id, row => row.HasActiveQueueBinding = false);
+        QueueRowTerminal.ApplyCancelled(_rows, snapshot);
+        _inQueue.TryRemove(snapshot.Id, out _);
         OnUi(() =>
         {
-            _rows.Mutate(snapshot.Id, row => row.HasActiveQueueBinding = false);
             if (_items.TryGetValue(snapshot.Id, out TaskQueueItemViewModel? vm))
             {
                 vm.HasActiveQueueBinding = false;
             }
-
-            QueueRowTerminal.ApplyCancelled(_rows, snapshot);
         });
     }
 
