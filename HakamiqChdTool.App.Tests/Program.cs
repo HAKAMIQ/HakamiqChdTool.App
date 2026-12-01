@@ -425,6 +425,7 @@ internal static partial class Program
                 new("Watch folder holds a BIN while a sheet cannot be read and never drops it unseen", TestWatchTrackDecisionWaitsForUnreadableSheet),
                 new("Watch folder reports nothing from a poll after it is stopped", TestWatchPollAfterDisposeReportsNothing),
                 new("Watch folder poll racing Dispose reports nothing late and does not deadlock", TestWatchPollRacingDispose),
+                new("Watch folder work queued by a replaced watch neither adds files nor stops the new watch", TestWatchDispatchDropsWorkFromReplacedWatch),
                 new("Watch folder setting loads, saves and has text and controls", TestWatchFolderSettingInOptions),
                 // Runs last: it owns a WPF Application on its own thread, and that process-wide state must not precede other window tests.
                 new("Library window lays out without clipping in both languages and themes", () => TestLibraryWindowRealLayout(workDirectory)),

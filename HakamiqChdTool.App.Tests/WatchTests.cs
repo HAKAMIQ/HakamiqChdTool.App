@@ -249,6 +249,82 @@ internal static partial class Program
         }
     }
 
+    // UI side: work a watch queued on the dispatcher runs only if that watch is still the current one when the
+    // work runs. The dispatcher is held busy (as while the options switch the folder) so the stale work is
+    // queued before the switch and runs after it, every time.
+    private static void TestWatchDispatchDropsWorkFromReplacedWatch()
+    {
+        string oldRoot = Path.Combine(Path.GetTempPath(), "hct-watch-old-" + Guid.NewGuid().ToString("N"));
+        string newRoot = Path.Combine(Path.GetTempPath(), "hct-watch-new-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(oldRoot);
+        Directory.CreateDirectory(newRoot);
+        System.Windows.Threading.Dispatcher? dispatcher = null;
+        using var started = new ManualResetEventSlim();
+        var ui = new Thread(() =>
+        {
+            dispatcher = System.Windows.Threading.Dispatcher.CurrentDispatcher;
+            started.Set();
+            System.Windows.Threading.Dispatcher.Run();
+        }) { IsBackground = true };
+        ui.SetApartmentState(ApartmentState.STA);
+        ui.Start();
+        TimeSpan limit = TimeSpan.FromSeconds(15);
+        try
+        {
+            AssertTrue(started.Wait(limit), "The UI thread starts.");
+            WatchFolderService oldWatch = WatchFolderService.TryStart(oldRoot, _ => { }, pollInterval: TimeSpan.FromHours(1))
+                ?? throw new InvalidOperationException("The old folder is watched.");
+            WatchFolderService newWatch = WatchFolderService.TryStart(newRoot, _ => { }, pollInterval: TimeSpan.FromHours(1))
+                ?? throw new InvalidOperationException("The new folder is watched.");
+            WatchFolderService? current = oldWatch;
+
+            bool currentRan = false;
+            dispatcher!.Invoke(() => MainWindow.PostIfCurrentWatch(dispatcher, () => current, () => oldWatch, () => currentRan = true));
+            dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.Background);
+            AssertTrue(currentRan, "Work from the current watch runs.");
+
+            using var busy = new ManualResetEventSlim();
+            using var switchNow = new ManualResetEventSlim();
+            _ = dispatcher.BeginInvoke(new Action(() =>
+            {
+                busy.Set();
+                switchNow.Wait();
+                oldWatch.Dispose();
+                current = newWatch;
+            }));
+            AssertTrue(busy.Wait(limit), "The UI thread is busy switching.");
+            bool staleFiles = false;
+            bool staleStop = false;
+            bool freshRan = false;
+            MainWindow.PostIfCurrentWatch(dispatcher, () => current, () => oldWatch, () => staleFiles = true);
+            MainWindow.PostIfCurrentWatch(dispatcher, () => current, () => oldWatch, () =>
+            {
+                staleStop = true;
+                current = null;
+            });
+            MainWindow.PostIfCurrentWatch(dispatcher, () => current, () => newWatch, () => freshRan = true);
+            switchNow.Set();
+            dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.Background);
+            AssertFalse(staleFiles, "Files queued by the replaced watch are not added.");
+            AssertFalse(staleStop, "A lost report queued by the replaced watch does not stop the new watch.");
+            AssertTrue(ReferenceEquals(newWatch, dispatcher.Invoke(() => current, System.Windows.Threading.DispatcherPriority.Background)), "The new watch stays current.");
+            AssertTrue(freshRan, "Work from the new watch runs.");
+
+            bool unknownRan = false;
+            dispatcher.Invoke(() => MainWindow.PostIfCurrentWatch(dispatcher, () => current, () => null, () => unknownRan = true));
+            dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.Background);
+            AssertFalse(unknownRan, "Work with no known source does not run.");
+            newWatch.Dispose();
+        }
+        finally
+        {
+            dispatcher?.InvokeShutdown();
+            ui.Join(limit);
+            Directory.Delete(oldRoot, recursive: true);
+            Directory.Delete(newRoot, recursive: true);
+        }
+    }
+
     // A finished BIN is held while a sheet in its folder is busy, is dropped for good once a sheet
     // names it, and is reported when no sheet does, also beside 300 sheets or a sheet access is denied to.
     private static void TestWatchTrackDecisionWaitsForUnreadableSheet()

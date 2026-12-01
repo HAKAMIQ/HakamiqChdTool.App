@@ -91,7 +91,7 @@ internal static partial class Program
             "The priority setting reaches the helper tools at startup and after Options is saved.");
 
         string watch = File.ReadAllText(FindRepoFile(Path.Combine("Views", "MainWindow", "MW.Watch.cs")));
-        AssertTrue(watch.Contains("onLost: OnWatchFolderLost", StringComparison.Ordinal)
+        AssertTrue(watch.Contains("onLost: () => OnWatchFolderLost(() => started)", StringComparison.Ordinal)
             && watch.Contains("SetFooterStatus(ArabicUi.Get(WatchFolderUnavailableFooterKey));", StringComparison.Ordinal),
             "A lost watch folder stops watching and shows the footer message.");
 
