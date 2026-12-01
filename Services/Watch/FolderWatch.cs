@@ -143,6 +143,8 @@ internal sealed class WatchFolderService : IDisposable
     private readonly Action<IReadOnlyList<string>> _onReady;
     private readonly Action? _onLost;
     private readonly Timer _timer;
+    private readonly object _callbackGate = new();
+    private bool _disposed;
     private int _lostReported;
 
     private WatchFolderService(string folder, Action<IReadOnlyList<string>> onReady, Action? onLost, TimeSpan quietPeriod, TimeSpan pollInterval)
@@ -217,8 +219,22 @@ internal sealed class WatchFolderService : IDisposable
             && QueueInputClassifier.IsSupportedExtension(extension);
     }
 
+    /// <summary>
+    /// Stops watching. A timer callback may still run after the timer is disposed, so once this returns no
+    /// callback is invoked; a callback must not block on the thread that calls this.
+    /// </summary>
     public void Dispose()
     {
+        lock (_callbackGate)
+        {
+            if (_disposed)
+            {
+                return;
+            }
+
+            _disposed = true;
+        }
+
         _watcher.EnableRaisingEvents = false;
         _watcher.Dispose();
         _timer.Dispose();
@@ -247,8 +263,19 @@ internal sealed class WatchFolderService : IDisposable
         _tracker.Observe(path, DateTime.UtcNow);
     }
 
+    /// <summary>Runs one poll now, as the timer would; for tests.</summary>
+    internal void PollNow() => Poll();
+
+    /// <summary>For tests: runs when a poll has files to report, before it reports them. Null in the app.</summary>
+    internal Action? BeforeReportForTests { get; set; }
+
     private void Poll()
     {
+        if (Volatile.Read(ref _disposed))
+        {
+            return;
+        }
+
         if (!Directory.Exists(Folder))
         {
             Log.Warning("Watch folder is gone: {Folder}.", Folder);
@@ -261,8 +288,22 @@ internal sealed class WatchFolderService : IDisposable
         SheetTracks? sheets = null;
         bool? IsTrack(string path) => IsDependentTrack(path) ? (sheets ??= ReadSheetTracks(Folder)).Decide(path) : false;
         IReadOnlyList<string> ready = _tracker.TakeReady(DateTime.UtcNow, SizeOf, CanOpenExclusively, FilesNeededBy, IsTrack);
-        if (ready.Count > 0)
+        if (ready.Count == 0)
         {
+            return;
+        }
+
+        BeforeReportForTests?.Invoke();
+
+        // Checked and invoked under the gate Dispose takes, so a poll that was already running when the watch
+        // stopped cannot report afterwards.
+        lock (_callbackGate)
+        {
+            if (_disposed)
+            {
+                return;
+            }
+
             Log.Information("Watch folder found {Count} new file(s) in {Folder}.", ready.Count, Folder);
             _onReady(ready);
         }
@@ -270,9 +311,12 @@ internal sealed class WatchFolderService : IDisposable
 
     private void ReportLost()
     {
-        if (Interlocked.Exchange(ref _lostReported, 1) == 0)
+        lock (_callbackGate)
         {
-            _onLost?.Invoke();
+            if (!_disposed && Interlocked.Exchange(ref _lostReported, 1) == 0)
+            {
+                _onLost?.Invoke();
+            }
         }
     }
 

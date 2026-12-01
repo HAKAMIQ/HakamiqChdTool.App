@@ -107,6 +107,148 @@ internal static partial class Program
         }
     }
 
+    // A timer callback can still run after Timer.Dispose returns. A poll that runs after the watch is stopped
+    // must not report files or a lost folder, or the old watch would queue files or stop the next watch.
+    private static void TestWatchPollAfterDisposeReportsNothing()
+    {
+        string root = Path.Combine(Path.GetTempPath(), "hct-watch-dispose-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(root);
+        var reported = new List<string>();
+        int lost = 0;
+        try
+        {
+            WatchFolderService? watch = WatchFolderService.TryStart(
+                root,
+                files => { lock (reported) { reported.AddRange(files); } },
+                TimeSpan.Zero,
+                TimeSpan.FromHours(1),
+                () => Interlocked.Increment(ref lost));
+            AssertTrue(watch is not null, "The folder is watched.");
+
+            File.WriteAllBytes(Path.Combine(root, "First.iso"), new byte[2048]);
+            Thread.Sleep(1000);
+            watch!.PollNow();
+            watch.PollNow();
+            lock (reported)
+            {
+                AssertEqual(1, reported.Count, "A poll while watching reports a finished file.");
+            }
+
+            File.WriteAllBytes(Path.Combine(root, "Second.iso"), new byte[2048]);
+            Thread.Sleep(1000);
+            watch.PollNow();
+            watch.Dispose();
+            watch.PollNow();
+            lock (reported)
+            {
+                AssertEqual(1, reported.Count, "A poll after the watch is stopped reports no file.");
+            }
+
+            Directory.Delete(root, recursive: true);
+            watch.PollNow();
+            AssertEqual(0, Volatile.Read(ref lost), "A poll after the watch is stopped does not report the folder lost.");
+            watch.Dispose();
+        }
+        finally
+        {
+            if (Directory.Exists(root))
+            {
+                Directory.Delete(root, recursive: true);
+            }
+        }
+    }
+
+    // Races between a poll and Dispose, ordered with events, not sleeps: a poll that found files before Dispose
+    // but reports after it reports nothing; Dispose waits for a callback already running and does not deadlock,
+    // also when the callback itself stops the watch.
+    private static void TestWatchPollRacingDispose()
+    {
+        string root = Path.Combine(Path.GetTempPath(), "hct-watch-race-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(root);
+        TimeSpan limit = TimeSpan.FromSeconds(15);
+        try
+        {
+            // 1. The poll has taken the file and is about to report it when the watch is stopped.
+            int reported = 0;
+            WatchFolderService watch = WatchFolderService.TryStart(root, _ => Interlocked.Increment(ref reported), TimeSpan.Zero, TimeSpan.FromHours(1))
+                ?? throw new InvalidOperationException("The folder is watched.");
+            using var atReport = new ManualResetEventSlim();
+            using var resume = new ManualResetEventSlim();
+            watch.BeforeReportForTests = () =>
+            {
+                atReport.Set();
+                resume.Wait();
+            };
+            File.WriteAllBytes(Path.Combine(root, "One.iso"), new byte[2048]);
+            var poller = new Thread(() => SpinWait.SpinUntil(() =>
+            {
+                watch.PollNow();
+                return atReport.IsSet;
+            }, limit)) { IsBackground = true };
+            poller.Start();
+            AssertTrue(atReport.Wait(limit), "The poll reaches the point of reporting.");
+            watch.Dispose();
+            resume.Set();
+            AssertTrue(poller.Join(limit), "The poll ends.");
+            AssertEqual(0, Volatile.Read(ref reported), "A poll that reports after Dispose reports nothing.");
+
+            // 2. A callback is running when Dispose is called on another thread: Dispose returns only after it.
+            using var inCallback = new ManualResetEventSlim();
+            using var leaveCallback = new ManualResetEventSlim();
+            int calls = 0;
+            WatchFolderService second = WatchFolderService.TryStart(root, _ =>
+            {
+                Interlocked.Increment(ref calls);
+                inCallback.Set();
+                leaveCallback.Wait();
+            }, TimeSpan.Zero, TimeSpan.FromHours(1)) ?? throw new InvalidOperationException("The folder is watched.");
+            File.WriteAllBytes(Path.Combine(root, "Two.iso"), new byte[2048]);
+            var secondPoller = new Thread(() => SpinWait.SpinUntil(() =>
+            {
+                second.PollNow();
+                return inCallback.IsSet;
+            }, limit)) { IsBackground = true };
+            secondPoller.Start();
+            AssertTrue(inCallback.Wait(limit), "The callback starts.");
+            using var disposed = new ManualResetEventSlim();
+            var disposer = new Thread(() =>
+            {
+                second.Dispose();
+                disposed.Set();
+            }) { IsBackground = true };
+            disposer.Start();
+            AssertFalse(disposed.Wait(TimeSpan.FromMilliseconds(300)), "Dispose waits for the running callback.");
+            leaveCallback.Set();
+            AssertTrue(disposed.Wait(limit), "Dispose returns once the callback ends (no deadlock).");
+            AssertTrue(secondPoller.Join(limit), "The poll ends.");
+            File.WriteAllBytes(Path.Combine(root, "Three.iso"), new byte[2048]);
+            second.PollNow();
+            second.PollNow();
+            AssertEqual(1, Volatile.Read(ref calls), "No callback runs after Dispose returns.");
+
+            // 3. The callback stops the watch itself, as the lost-folder path does on the same thread: no deadlock.
+            WatchFolderService? third = null;
+            using var selfStopped = new ManualResetEventSlim();
+            third = WatchFolderService.TryStart(root, _ =>
+            {
+                third!.Dispose();
+                selfStopped.Set();
+            }, TimeSpan.Zero, TimeSpan.FromHours(1)) ?? throw new InvalidOperationException("The folder is watched.");
+            File.WriteAllBytes(Path.Combine(root, "Four.iso"), new byte[2048]);
+            var thirdPoller = new Thread(() => SpinWait.SpinUntil(() =>
+            {
+                third.PollNow();
+                return selfStopped.IsSet;
+            }, limit)) { IsBackground = true };
+            thirdPoller.Start();
+            AssertTrue(selfStopped.Wait(limit) && thirdPoller.Join(limit), "A callback that stops its own watch does not deadlock.");
+        }
+        finally
+        {
+            Directory.Delete(root, recursive: true);
+        }
+    }
+
     // A finished BIN is held while a sheet in its folder is busy, is dropped for good once a sheet
     // names it, and is reported when no sheet does, also beside 300 sheets or a sheet access is denied to.
     private static void TestWatchTrackDecisionWaitsForUnreadableSheet()
