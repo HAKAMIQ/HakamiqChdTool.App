@@ -31,17 +31,29 @@ available in Arabic and English, with light and dark themes.
 
 ## Download
 
-**Latest: v2.0.0.** If you are not sure which file to pick, download the first one.
+**Latest: v2.0.1.** If you are not sure which file to pick, download the first one.
 
 | File | When to use it |
 | --- | --- |
-| [`HakamiqChdTool-v2.0.0-win-x64-self-contained.zip`](https://github.com/HAKAMIQ/HakamiqChdTool.App/releases/download/v2.0.0/HakamiqChdTool-v2.0.0-win-x64-self-contained.zip) | **Recommended.** Includes the .NET 10 runtime; nothing else to install. |
-| [`HakamiqChdTool-v2.0.0-win-x64-runtime-required.zip`](https://github.com/HAKAMIQ/HakamiqChdTool.App/releases/download/v2.0.0/HakamiqChdTool-v2.0.0-win-x64-runtime-required.zip) | Smaller. Needs the [.NET 10 Desktop Runtime x64](https://dotnet.microsoft.com/download/dotnet/10.0). |
+| [`HakamiqChdTool-v2.0.1-win-x64-self-contained.zip`](https://github.com/HAKAMIQ/HakamiqChdTool.App/releases/download/v2.0.1/HakamiqChdTool-v2.0.1-win-x64-self-contained.zip) | **Recommended.** Includes the .NET 10 runtime; nothing else to install. |
+| [`HakamiqChdTool-v2.0.1-win-x64-runtime-required.zip`](https://github.com/HAKAMIQ/HakamiqChdTool.App/releases/download/v2.0.1/HakamiqChdTool-v2.0.1-win-x64-runtime-required.zip) | Smaller. Needs the [.NET 10 Desktop Runtime x64](https://dotnet.microsoft.com/download/dotnet/10.0). |
 
 The release page also lists `igir-5.8.1-source.tar.gz`, the GPL-3.0 source of
 the bundled igir; you do not need it to use the app. GitHub shows the SHA-256
 of each file next to it. All versions are on the
 [Releases page](https://github.com/HAKAMIQ/HakamiqChdTool.App/releases).
+
+### What's new in v2.0.1
+
+A fix release for v2.0.0:
+
+- In the quick window, a file you stop is no longer started again.
+- Watch folder: a CUE, GDI or TOC sheet waits until every track file it names
+  is fully copied, and a track file named by a sheet that is already in the
+  folder is converted only through that sheet, not again on its own.
+- Watch folder: after you turn watching off or choose another folder, files
+  from the old folder are no longer added, and the new folder keeps being
+  watched.
 
 ### What's new in v2.0.0
 

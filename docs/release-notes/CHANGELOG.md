@@ -8,6 +8,42 @@ Each version starts with a short `### Release notes` list written for users.
 Only that list is published as the GitHub Release text; the subsections after
 it are the detailed record.
 
+## v2.0.1 - 2026-12-01
+
+### Release notes
+
+- In the quick window, a file you stop is no longer started again.
+- Watch folder: a CUE, GDI or TOC sheet waits until every track file it names
+  is fully copied, and a track file named by a sheet that is already in the
+  folder is converted only through that sheet, not again on its own.
+- Watch folder: after you turn watching off or choose another folder, files
+  from the old folder are no longer added, and the new folder keeps being
+  watched.
+
+### Fixed
+
+- Quick window (#64, #65): a stopped file was marked stopped through a
+  lower-priority dispatcher post, so the run could pick it up again before the
+  row changed. The quick window now keeps a reported file out of the run until
+  its final state is applied.
+- Watch folder (#66): a sheet waits for every track it names to be present,
+  quiet and free. A BIN, RAW or WAV named by a sheet in the folder is
+  converted only through that sheet. While a sheet beside it is held open by
+  another program, the track waits for it; every sheet in the folder is read,
+  once per poll. A sheet that cannot be read because access is denied no
+  longer holds other files back; it is passed on so conversion reports it.
+- Watch folder (#66): a poll that was already running when watching stopped
+  no longer reports files or a lost folder, and work queued by a stopped or
+  replaced watch no longer adds files or stops the new watch.
+
+### Known limits
+
+- A standalone BIN that is fully copied before its CUE arrives is converted on
+  its own, and the CUE is converted when it arrives: the watch folder cannot
+  know a CUE is still coming.
+- A sheet that cannot be read because access to it is denied does not hold
+  back the track files it names; they are converted on their own.
+
 ## v2.0.0 - 2026-11-21
 
 ### Release notes
