@@ -31,7 +31,10 @@ public partial class MainWindow
             return;
         }
 
-        _watchFolder = WatchFolderService.TryStart(folder, OnWatchFolderFilesReady, onLost: OnWatchFolderLost);
+        // Each callback carries the watch that raised it, read when the queued work runs on the UI thread.
+        WatchFolderService? started = null;
+        started = WatchFolderService.TryStart(folder, files => OnWatchFolderFilesReady(() => started, files), onLost: () => OnWatchFolderLost(() => started));
+        _watchFolder = started;
         if (_watchFolder is null)
         {
             SetFooterStatus(ArabicUi.Get(WatchFolderUnavailableFooterKey));
@@ -40,9 +43,9 @@ public partial class MainWindow
 
     // The folder was deleted or events were lost: stop watching and say so. Saving the options again
     // with the folder back in place starts watching again.
-    private void OnWatchFolderLost()
+    private void OnWatchFolderLost(Func<WatchFolderService?> source)
     {
-        _ = Dispatcher.BeginInvoke(new Action(() =>
+        PostIfCurrentWatch(Dispatcher, () => _watchFolder, source, () =>
         {
             if (_shutdownStarted || _shutdownCompleted)
             {
@@ -51,6 +54,23 @@ public partial class MainWindow
 
             StopWatchFolder();
             SetFooterStatus(ArabicUi.Get(WatchFolderUnavailableFooterKey));
+        });
+    }
+
+    /// <summary>
+    /// Queues work from a watch callback on the UI thread and runs it only if, when it runs, the watch that raised
+    /// it is still the current one. Work queued by a watch that has since been stopped or replaced is dropped, so
+    /// it can neither add that watch's files nor stop the watch that replaced it.
+    /// </summary>
+    internal static void PostIfCurrentWatch(System.Windows.Threading.Dispatcher dispatcher, Func<WatchFolderService?> current, Func<WatchFolderService?> source, Action action)
+    {
+        _ = dispatcher.BeginInvoke(new Action(() =>
+        {
+            WatchFolderService? raisedBy = source();
+            if (raisedBy is not null && ReferenceEquals(current(), raisedBy))
+            {
+                action();
+            }
         }));
     }
 
@@ -60,9 +80,9 @@ public partial class MainWindow
         _watchFolder = null;
     }
 
-    private void OnWatchFolderFilesReady(IReadOnlyList<string> files)
+    private void OnWatchFolderFilesReady(Func<WatchFolderService?> source, IReadOnlyList<string> files)
     {
-        _ = Dispatcher.BeginInvoke(new Action(() =>
+        PostIfCurrentWatch(Dispatcher, () => _watchFolder, source, () =>
         {
             if (_shutdownStarted || _shutdownCompleted)
             {
@@ -71,6 +91,6 @@ public partial class MainWindow
 
             SetFooterStatus(ArabicUi.Get(WatchFolderAddedFooterKey));
             HandleLaunchRequest(new LaunchRequest(LaunchMode.Convert, files, Start: true), activate: false);
-        }));
+        });
     }
 }
