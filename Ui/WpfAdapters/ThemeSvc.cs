@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Threading;
+using Microsoft.Win32;
 using AppHost = System.Windows.Application;
 
 namespace HakamiqChdTool.App.Ui.WpfAdapters;
@@ -18,6 +19,12 @@ public sealed class ThemeService
     public static ThemeService Instance { get; } = new();
 
     private string _currentThemeName = LightThemeName;
+    private ContrastColors? _appliedContrast;
+    private bool _watchesSystemColors;
+
+    /// <summary>Returns the contrast theme colours while Windows High Contrast is on; tests replace it.</summary>
+    internal Func<ContrastColors?> ReadContrast { get; set; } =
+        static () => SystemParameters.HighContrast ? ContrastColors.FromSystem() : null;
 
     public event EventHandler? ThemeChanged;
 
@@ -38,7 +45,32 @@ public sealed class ThemeService
 
             _currentThemeName = effective;
             ApplyThemeDictionary(effective);
+            if (!_watchesSystemColors)
+            {
+                _watchesSystemColors = true;
+                SystemEvents.UserPreferenceChanged += OnUserPreferenceChanged;
+            }
         });
+    }
+
+    // High Contrast was switched, or another contrast theme was chosen, while the app is open.
+    private void OnUserPreferenceChanged(object sender, UserPreferenceChangedEventArgs e)
+    {
+        if (e.Category is UserPreferenceCategory.Accessibility or UserPreferenceCategory.Color or UserPreferenceCategory.General)
+        {
+            _ = AppHost.Current?.Dispatcher.BeginInvoke(DispatcherPriority.Background, RefreshContrast);
+        }
+    }
+
+    internal void RefreshContrast()
+    {
+        if (ReadContrast() == _appliedContrast)
+        {
+            return;
+        }
+
+        ApplyThemeDictionary(_currentThemeName);
+        ThemeChanged?.Invoke(this, EventArgs.Empty);
     }
 
     public void ToggleTheme()
@@ -106,7 +138,7 @@ public sealed class ThemeService
         }
     }
 
-    private static void ApplyThemeDictionary(string themeName)
+    private void ApplyThemeDictionary(string themeName)
     {
         AppHost? app = AppHost.Current;
         if (app is null)
@@ -146,6 +178,12 @@ public sealed class ThemeService
         {
             Source = GetThemePackUri(themeName)
         };
+
+        _appliedContrast = ReadContrast();
+        if (_appliedContrast is not null)
+        {
+            HighContrastPalette.Apply(next, _appliedContrast);
+        }
 
         if (insertAt >= 0 && insertAt <= merged.Count)
         {
@@ -200,7 +238,7 @@ public sealed class ThemeService
             ? "Dark.xaml"
             : "Light.xaml";
 
-        return new Uri($"pack://application:,,,/Resources/Themes/{file}", UriKind.Absolute);
+        return new Uri($"pack://application:,,,/HakamiqChdTool;component/Resources/Themes/{file}", UriKind.Absolute);
     }
 
     private static int FindInsertIndexBeforeFluentControls(IList<ResourceDictionary> merged)

@@ -1,6 +1,7 @@
 using HakamiqChdTool.App.Models;
 using HakamiqChdTool.App.Services;
 using HakamiqChdTool.App.Ui.Shell;
+using HakamiqChdTool.App.Ui.WpfAdapters;
 using HakamiqChdTool.App.ViewModels;
 using HakamiqChdTool.App.Views;
 using System;
@@ -143,6 +144,7 @@ internal static partial class Program
                     }
                 }
 
+                CheckContrastThemes(app, findings);
                 app.Shutdown();
             }
             catch (Exception ex)
@@ -422,7 +424,12 @@ internal static partial class Program
         // A screen reader names a list item by its container, and by the item's own text when the container has no name.
         foreach (ItemsControl list in LayoutDescendants<ItemsControl>(window))
         {
-            if (list.GetType() == typeof(ItemsControl) && list.IsVisible && list.TemplatedParent is null && list.Focusable)
+            if (list.TemplatedParent is not null)
+            {
+                continue;
+            }
+
+            if (list.GetType() == typeof(ItemsControl) && list.IsVisible && list.Focusable)
             {
                 findings.Add($"{context}: the list '{LayoutName(list)}' is a keyboard stop without a use.");
             }
@@ -431,10 +438,87 @@ internal static partial class Program
             {
                 if (IsInternalText(item?.ToString()))
                 {
-                    findings.Add($"{context}: a list item is read as '{item}'.");
+                    findings.Add($"{context}: a {item?.GetType().Name} in '{LayoutName(list)}' is read as '{item}'.");
                     break;
                 }
             }
+        }
+    }
+
+    // The contrast themes Windows ships: every text must be readable on every surface it is used on, and leaving the theme
+    // must bring the app's own colours back.
+    private static void CheckContrastThemes(Application app, List<string> findings)
+    {
+        static Color Hex(string value) => (Color)ColorConverter.ConvertFromString(value);
+        var themes = new (string Name, ContrastColors Colors)[]
+        {
+            ("Black", new(Hex("#000000"), Hex("#FFFFFF"), Hex("#1AEBFF"), Hex("#000000"), Hex("#3FF23F"))),
+            ("White", new(Hex("#FFFFFF"), Hex("#000000"), Hex("#37006E"), Hex("#FFFFFF"), Hex("#600000"))),
+            ("Aquatic", new(Hex("#202020"), Hex("#FFFFFF"), Hex("#8EE3F0"), Hex("#263B50"), Hex("#A6A6A6"))),
+            ("Desert", new(Hex("#FFFAEF"), Hex("#3D3D3D"), Hex("#903909"), Hex("#FFF5E3"), Hex("#676767"))),
+            ("Dusk", new(Hex("#2D3236"), Hex("#FFFFFF"), Hex("#A1BFDE"), Hex("#212D3B"), Hex("#A6A6A6"))),
+        };
+        string[] texts = ["Text.Primary", "Text.Secondary", "Text.Muted", "Accent.Text", "Accent.SelectedForeground", "Success", "Warning"];
+        string[] surfaces = ["Background", "Surface", "Card", "Layer.Canvas", "Layer.Surface", "Layer.Card", "Layer.Elevated", "Control.Fill.Rest", "Control.Fill.Hover", "Control.Fill.Pressed", "HoverSurface", "PressedSurface", "Accent.Subtle", "Accent.SelectedBackground"];
+        string[] fills = ["Accent", "Accent.Hover", "Accent.Pressed", "Error", "CheckBox.Fill.Checked", "CheckBox.Fill.Checked.Hover"];
+        string[] strokes = ["Control.Stroke.Default", "Control.Stroke.Strong", "Control.Stroke.Focus", "Border.Default", "Accent.SelectedBorder", "CheckBox.Stroke.Rest", "Accent", "Progress.Fill"];
+
+        ThemeService service = ThemeService.Instance;
+        Func<ContrastColors?> original = service.ReadContrast;
+        Color Brush(string key) => ((SolidColorBrush)app.FindResource("Brush." + key)).Color;
+        try
+        {
+            service.Initialize(ThemeService.LightThemeName);
+            Color ownText = Brush("Text.Primary");
+            Color ownCard = Brush("Layer.Card");
+            foreach ((string name, ContrastColors colors) in themes)
+            {
+                service.ReadContrast = () => colors;
+                service.RefreshContrast();
+                void Need(string over, string under, double least)
+                {
+                    double ratio = ContrastRatio(Brush(over), Brush(under));
+                    if (ratio < least)
+                    {
+                        findings.Add($"High Contrast {name}: {over} on {under} is {ratio:F1}:1, needs {least}:1.");
+                    }
+                }
+
+                foreach (string surface in surfaces)
+                {
+                    foreach (string text in texts)
+                    {
+                        Need(text, surface, 7);
+                    }
+                }
+
+                foreach (string fill in fills)
+                {
+                    Need("Foreground.OnAccent", fill, 4.5);
+                    Need("Error.Foreground", fill, 4.5);
+                }
+
+                foreach (string stroke in strokes)
+                {
+                    Need(stroke, "Layer.Card", 3);
+                }
+
+                if (Brush("Accent.SelectedBackground") == Brush("Layer.Card"))
+                {
+                    findings.Add($"High Contrast {name}: a selected item looks like any other.");
+                }
+
+                AssertEqual(colors.WindowText, Brush("Text.Primary"), $"{name}: text uses the colour Windows asks for.");
+            }
+
+            service.ReadContrast = () => null;
+            service.RefreshContrast();
+            AssertEqual(ownText, Brush("Text.Primary"), "The app's own text colour returns.");
+            AssertEqual(ownCard, Brush("Layer.Card"), "The app's own card colour returns.");
+        }
+        finally
+        {
+            service.ReadContrast = original;
         }
     }
 
