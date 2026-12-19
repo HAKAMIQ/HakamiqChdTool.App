@@ -56,9 +56,14 @@ public static class SevenZipProcessRunner
             StandardErrorEncoding = Encoding.UTF8
         };
 
-        foreach (string argument in arguments)
+        for (int index = 0; index < arguments.Count; index++)
         {
-            startInfo.ArgumentList.Add(argument);
+            startInfo.ArgumentList.Add(arguments[index]);
+            if (index == 0)
+            {
+                // Names are read as UTF-8 above; by default 7-Zip prints them in the system code page and loses the rest.
+                startInfo.ArgumentList.Add("-sccUTF-8");
+            }
         }
 
         cancellationToken.ThrowIfCancellationRequested();

@@ -33,7 +33,7 @@ internal static partial class Program
         watch.Stop();
 
         AssertEqual(1, result.M3uGeneratedCount, "The disc beside the finished one is still found.");
-        AssertTrue(watch.Elapsed < TimeSpan.FromSeconds(15), $"400 outputs in one folder are scanned once. Took {watch.Elapsed.TotalSeconds:F1}s.");
+        AssertTrue(watch.Elapsed < TimeSpan.FromSeconds(5), $"400 outputs in one folder are scanned once. Took {watch.Elapsed.TotalSeconds:F1}s.");
         Directory.Delete(root, recursive: true);
     }
 

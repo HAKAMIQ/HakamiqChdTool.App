@@ -258,6 +258,7 @@ internal static partial class Program
                 new("the next start finds a job left by a crash", () => TestStartupScanFindsCrashedJob(workDirectory)),
                 new("M3U scan stays fast for large batches", () => TestM3uScanStaysFastForLargeBatches(workDirectory)),
                 new("storage device lookup is reused", () => TestStorageDeviceLookupIsReused(workDirectory)),
+                new("archive entries keep non-ASCII names", () => TestArchiveEntriesKeepNonAsciiNames(workDirectory)),
                 new("createcd accepts Arabic and accented paths", () => TestCreateCdAcceptsNonAsciiPaths(workDirectory)),
                 new("external tools end with the app", TestExternalToolsEndWithTheApp),
                 new("settings that cannot be loaded are kept before defaults are saved", () => TestUnreadableSettingsAreKept(workDirectory)),
