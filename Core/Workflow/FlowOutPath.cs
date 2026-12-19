@@ -153,6 +153,7 @@ internal static class WorkflowOutputPathContract
         }
 
         PendingWorkspacePathPolicy.WriteJobMarker(jobDirectory);
+        PendingWorkspaceHistory.Remember(workspaceRoot);
         TryMarkPendingWorkspaceTreeHidden(jobDirectory, workspaceRoot);
 
         string fileName = BuildExternalToolSafePendingFileName(outputExtension);

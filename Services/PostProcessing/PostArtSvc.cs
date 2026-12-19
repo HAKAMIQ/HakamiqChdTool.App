@@ -109,6 +109,7 @@ public sealed class PostConversionArtifactService
     private static string[] ExpandWithSiblingChds(IReadOnlyList<string> completedChdOutputs)
     {
         var outputs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var scannedDirectories = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
         foreach (string output in completedChdOutputs)
         {
@@ -120,7 +121,7 @@ public sealed class PostConversionArtifactService
             outputs.Add(normalizedOutput);
 
             string? directory = Path.GetDirectoryName(normalizedOutput);
-            if (string.IsNullOrWhiteSpace(directory) || HasReparsePointInExistingPathFromVolumeRoot(directory))
+            if (string.IsNullOrWhiteSpace(directory) || !scannedDirectories.Add(directory) || HasReparsePointInExistingPathFromVolumeRoot(directory))
             {
                 continue;
             }

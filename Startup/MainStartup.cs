@@ -302,11 +302,17 @@ internal sealed class MainWindowStartupCoordinator
             return;
         }
 
+        // Nobody is there to answer in an unattended run; the next normal start asks.
+        if (_owner is MainWindow { ExitWhenDone: true })
+        {
+            return;
+        }
+
         OrphanedWorkItemScanResult scanResult;
         try
         {
             scanResult = await Task.Run(
-                    _orphanedScanner.Scan,
+                    _orphanedScanner.ScanAtStartup,
                     cancellationToken)
                 .ConfigureAwait(true);
         }

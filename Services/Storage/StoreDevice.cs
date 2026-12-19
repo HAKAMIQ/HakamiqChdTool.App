@@ -91,7 +91,25 @@ internal sealed class StorageDeviceResolver
         StorageDeviceKind.Unknown,
         string.IsNullOrWhiteSpace(displayPath) ? "Unknown storage" : displayPath.Trim());
 
+    // The WMI queries take about a third of a second and run several times per file, so a batch reuses the answer briefly.
+    // It only feeds advice about slow or shared drives; a drive letter that changes hands is read again after a minute.
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, (long Ticks, PhysicalDriveResolution Drive)> RecentDrives =
+        new(StringComparer.OrdinalIgnoreCase);
+
     private static PhysicalDriveResolution TryResolvePhysicalDrive(string volumeRoot)
+    {
+        if (RecentDrives.TryGetValue(volumeRoot, out (long Ticks, PhysicalDriveResolution Drive) recent)
+            && Environment.TickCount64 - recent.Ticks < 60_000)
+        {
+            return recent.Drive;
+        }
+
+        PhysicalDriveResolution drive = QueryPhysicalDrive(volumeRoot);
+        RecentDrives[volumeRoot] = (Environment.TickCount64, drive);
+        return drive;
+    }
+
+    private static PhysicalDriveResolution QueryPhysicalDrive(string volumeRoot)
     {
         if (!OperatingSystem.IsWindows())
         {
