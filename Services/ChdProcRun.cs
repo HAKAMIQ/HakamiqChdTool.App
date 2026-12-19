@@ -76,7 +76,13 @@ public static class ChdmanProcessRunner
             StandardErrorEncoding = Encoding.UTF8
         };
 
-        foreach (string argument in arguments)
+        using Conversion.ChdmanInputStage? inputStage = Conversion.ChdmanInputStage.TryCreate(arguments);
+        if (inputStage is not null)
+        {
+            psi.WorkingDirectory = inputStage.WorkingDirectory;
+        }
+
+        foreach (string argument in inputStage?.Arguments ?? arguments)
         {
             psi.ArgumentList.Add(argument);
         }
@@ -100,6 +106,8 @@ public static class ChdmanProcessRunner
             {
                 throw new InvalidOperationException(InvalidChdmanPathMessageKey);
             }
+
+            ExternalTools.ChildProcessJob.Attach(process);
         }
         catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or System.ComponentModel.Win32Exception)
         {

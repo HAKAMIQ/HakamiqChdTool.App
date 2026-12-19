@@ -68,6 +68,10 @@ and never write to or delete the source.
 The bundled MAME 0.289 `chdman` requires x86-64-v2. Runtime initialization checks
 the required CPUID feature bits before extracting or returning the executable.
 
+Every external tool joins one Windows job object that ends with the app
+(`ChildProcessJob`), so a crash or a forced close does not leave a tool running and
+writing. The restart helper and opened links are not tools and stay outside it.
+
 ### Launch requests and the Explorer menu
 
 Command-line arguments and requests from a second launch are untrusted.

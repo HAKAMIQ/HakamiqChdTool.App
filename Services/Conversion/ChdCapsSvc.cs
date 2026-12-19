@@ -171,6 +171,8 @@ public sealed class ChdmanCapabilityService : IChdmanCapabilityService
                 return ProbeResult.NotStarted(arguments, "Process did not start.");
             }
 
+            ExternalTools.ChildProcessJob.Attach(process);
+
             Task<string> stdoutTask = process.StandardOutput.ReadToEndAsync(CancellationToken.None);
             Task<string> stderrTask = process.StandardError.ReadToEndAsync(CancellationToken.None);
 

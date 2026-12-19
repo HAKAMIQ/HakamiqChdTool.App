@@ -75,6 +75,8 @@ public static class SevenZipProcessRunner
             {
                 throw new InvalidOperationException(ProcessStartFailedMessageKey);
             }
+
+            ExternalTools.ChildProcessJob.Attach(process);
         }
         catch (Exception ex) when (IsExpectedProcessStartException(ex))
         {
