@@ -17,10 +17,10 @@ Upstream:
 https://github.com/mamedev/mame
 
 Bundled version:
-0.286 (mame0286)
+0.289 (mame0289)
 
 Bundled SHA-256:
-a0ebe23efee237c29ce81f5436979b20ef9fba8d9605ddc77cad72c1db7e0c7a
+8a74468e3b0879698835b57c3b58e88e5a51e4de73bee6ef755c28530b5b040f
 
 Related files:
 CHDMAN_NOTICE.md
@@ -131,8 +131,10 @@ SharpCompress
 CommunityToolkit.Mvvm
 Ookii.Dialogs.Wpf
 LTRData.DiscUtils.Iso9660
+LTRData.DiscUtils.Udf
 System.Management
 Microsoft.Data.Sqlite
+SQLitePCLRaw.bundle_e_sqlite3
 
 Each library keeps its own license.
 

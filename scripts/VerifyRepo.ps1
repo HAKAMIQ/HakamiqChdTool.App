@@ -1833,6 +1833,14 @@ function Test-BundledToolIntegrityManifest {
             'F9BBA11DF7EE120186E013214C14C210690F72AB2940ECC158FC40BF36E78B6C'
     }
 
+    # The shipped notices must name the chdman that is really bundled.
+    foreach ($notice in @('docs\legal\3P_NOTICE.txt', 'docs\legal\CHDMAN_NOTICE.md')) {
+        $noticeText = Get-Content -LiteralPath (Join-Path $root $notice) -Raw -Encoding UTF8
+        if ($noticeText -notmatch $expectedDigests['Tools\chdman.exe']) {
+            Add-Failure "Legal notice does not name the bundled chdman digest: $notice"
+        }
+    }
+
     foreach ($relativePath in $expectedDigests.Keys) {
         $toolPath =
             Join-Path $root $relativePath
