@@ -254,6 +254,8 @@ internal static partial class Program
                 new("Organizer moves and undoes a verified GDI track set", () => TestOrganizerMovesAndUndoesGdiSetAsync(workDirectory).GetAwaiter().GetResult()),
                 new("Organizer restores an earlier CUE/BIN member after a mid-group conflict", () => TestOrganizerRollsBackCueBinSetOnMidGroupConflict(workDirectory)),
                 new("Organizer cancellation restores an earlier CUE/BIN group member", () => TestOrganizerCancellationRestoresCueBinGroup(workDirectory)),
+                new("chdman logs follow portable mode", TestChdmanLogsFollowPortableMode),
+                new("a failed restore keeps and reports the previous output", () => TestFailedRestoreReportsPreviousOutput(workDirectory)),
                 new("igir arguments permit only the pinned read-only report workflow", () => TestIgirArgumentsAreReportOnly(workDirectory)),
                 new("igir executable validation is separate from CsoKit validation", () => TestIgirCandidateValidation(app, workDirectory)),
                 new("igir locator fails closed for missing and tampered executables", () => TestIgirLocatorRejectsMissingAndTampered(app, workDirectory)),

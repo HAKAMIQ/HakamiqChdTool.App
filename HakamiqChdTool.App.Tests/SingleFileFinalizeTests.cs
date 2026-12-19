@@ -107,6 +107,92 @@ internal static partial class Program
         }
     }
 
+    // Options promises that portable mode keeps settings and logs in .portable; the conversion log used to ignore it.
+    private static void TestChdmanLogsFollowPortableMode()
+    {
+        bool before = HakamiqChdTool.App.Services.AppPaths.PortableMode;
+        string portableRoot = Path.Combine(AppContext.BaseDirectory, ".portable");
+        bool existed = Directory.Exists(portableRoot);
+        var preparation = new HakamiqChdTool.App.Services.ChdCommandPreparationService();
+        try
+        {
+            HakamiqChdTool.App.Services.AppPaths.SetPortableMode(true);
+            AssertEqual(Path.Combine(portableRoot, "Logs"), preparation.BuildLogsDirectory(), "Portable conversion logs stay next to the app.");
+            HakamiqChdTool.App.Services.AppPaths.SetPortableMode(false);
+            AssertEqual(HakamiqChdTool.App.Services.AppPaths.LogsDirectory, preparation.BuildLogsDirectory(), "Conversion logs use the app log folder.");
+            AssertFalse(preparation.BuildLogsDirectory().StartsWith(portableRoot, StringComparison.OrdinalIgnoreCase), "Normal mode does not write next to the app.");
+        }
+        finally
+        {
+            HakamiqChdTool.App.Services.AppPaths.SetPortableMode(before);
+            if (!existed && Directory.Exists(portableRoot))
+            {
+                Directory.Delete(portableRoot, recursive: true);
+            }
+        }
+    }
+
+    private sealed class CollectingSink : Serilog.Core.ILogEventSink
+    {
+        public System.Collections.Generic.List<Serilog.Events.LogEvent> Events { get; } = [];
+
+        public void Emit(Serilog.Events.LogEvent logEvent) => Events.Add(logEvent);
+    }
+
+    // Replace mode: when the new file cannot be moved in and the old one cannot be put back, the old one must survive
+    // under its backup name and the log must say where it is.
+    private static void TestFailedRestoreReportsPreviousOutput(string workDirectory)
+    {
+        string root = Path.Combine(workDirectory, "restore-fail-" + Guid.NewGuid().ToString("N"));
+        string finalDir = Path.Combine(root, "final");
+        Directory.CreateDirectory(Path.Combine(root, "pending"));
+        Directory.CreateDirectory(finalDir);
+        string pending = Path.Combine(root, "pending", "output.chd");
+        string final = Path.Combine(finalDir, "Game.chd");
+        File.WriteAllBytes(pending, [1, 2, 3, 4]);
+        File.WriteAllBytes(final, [9, 9]);
+
+        var sink = new CollectingSink();
+        Serilog.ILogger previousLogger = Serilog.Log.Logger;
+        using Serilog.Core.Logger logger = new Serilog.LoggerConfiguration().WriteTo.Sink(sink).CreateLogger();
+        FileStream? hold = null;
+        Serilog.Log.Logger = logger;
+        HakamiqChdTool.App.Core.Workflow.WorkflowOutputPathContract.BeforePromotionMoveForTests = _ =>
+        {
+            hold = new FileStream(Directory.GetFiles(finalDir)[0], FileMode.Open, FileAccess.Read, FileShare.Read);
+            throw new IOException("synthetic move failure");
+        };
+
+        try
+        {
+            string message = string.Empty;
+            try
+            {
+                HakamiqChdTool.App.Core.Workflow.WorkflowOutputPathContract.PromoteProducedFileToFinalLocation(pending, final);
+            }
+            catch (IOException ex)
+            {
+                message = ex.Message;
+            }
+
+            AssertEqual("synthetic move failure", message, "The original failure is the one reported to the caller.");
+            string[] left = Directory.GetFiles(finalDir);
+            AssertEqual(1, left.Length, "Only the previous output is left in the output folder.");
+            AssertEqual(2L, new FileInfo(left[0]).Length, "The previous output survives under its backup name.");
+            AssertTrue(sink.Events.Exists(e => e.Level == Serilog.Events.LogEventLevel.Error
+                    && e.Properties["BackupPath"].ToString().Contains(Path.GetFileName(left[0]), StringComparison.Ordinal)),
+                "The log names the file that holds the previous output.");
+        }
+        finally
+        {
+            HakamiqChdTool.App.Core.Workflow.WorkflowOutputPathContract.BeforePromotionMoveForTests = null;
+            Serilog.Log.Logger = previousLogger;
+            hold?.Dispose();
+        }
+
+        Directory.Delete(root, recursive: true);
+    }
+
     // Replace mode: a file that appears at the final path after the existence check makes the move fail. That file was
     // not created by this call, so the failed promotion must leave it alone.
     private static void TestPromotionFailureNeverDeletesConcurrentFile(string workDirectory)
