@@ -53,6 +53,8 @@ A small update for v2.0.1:
   screen readers.
 - Screen readers now read the option rows and the links in About by their names;
   they used to hear internal names.
+- Windows High Contrast: the app now uses the colours of the contrast theme, and
+  follows it when you switch it on or off while the app is open.
 - Portable mode: conversion logs are now kept in the `.portable` folder with the
   other logs, as Options says.
 - If replacing an existing output fails and the old file cannot be put back, the

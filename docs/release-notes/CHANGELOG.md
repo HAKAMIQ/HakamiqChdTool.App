@@ -18,6 +18,8 @@ it are the detailed record.
   screen readers.
 - Screen readers now read the option rows and the links in About by their names;
   they used to hear internal names.
+- Windows High Contrast: the app now uses the colours of the contrast theme, and
+  follows it when you switch it on or off while the app is open.
 - Portable mode: conversion logs are now kept in the `.portable` folder with the
   other logs, as Options says.
 - If replacing an existing output fails and the old file cannot be put back, the
@@ -38,6 +40,10 @@ it are the detailed record.
 
 ### Added
 
+- Windows High Contrast support. The named colours in `Light.xaml` and `Dark.xaml`
+  are replaced by the contrast theme's colours according to their role
+  (`Ui/WpfAdapters/HighContrastPalette.cs`); templates and layout are unchanged,
+  and the normal themes keep their colours.
 - Verification result: the file name and report values use `HkTechnicalText`
   from HkDesignSystem.WPF 0.3.0-beta.2, vendored in `vendor/nuget` and restored
   through package source mapping. Paths and names keep left-to-right order in
@@ -97,7 +103,7 @@ it are the detailed record.
 
 - Portable mode keeps settings and logs next to the app. The Redump catalog, the
   organizer journal and igir work files stay in `%LOCALAPPDATA%`.
-- Windows High Contrast colors are not applied; the app keeps its own themes.
+- An NRG under a non-ASCII path needs Windows short names on its drive.
 
 ## v2.0.1 - 2026-12-01
 
