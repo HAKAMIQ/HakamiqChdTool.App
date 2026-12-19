@@ -10,6 +10,7 @@ using System.Threading;
 using System.Windows;
 using System.Windows.Automation.Peers;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media;
 using HakamiqChdTool.App.ViewModels.Dialogs;
 using HakamiqChdTool.App.ViewModels.Virtualization;
@@ -100,6 +101,20 @@ internal static partial class Program
                             window.FlowDirection = language == "ar-SA" ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
                             window.Show();
                             PumpDispatcher(window.Dispatcher, TimeSpan.FromMilliseconds(80));
+                            if (window is AboutWindow)
+                            {
+                                CheckAboutSdkPilot(app, window, $"{name}/{language}/{theme}", findings);
+                            }
+                            if (window is VerificationResultDialog)
+                            {
+                                CheckVerificationRegion(window, $"{name}/{language}/{theme}");
+                                CheckVerificationTechnicalText(app, window, $"{name}/{language}/{theme}");
+                                if (theme == "Light")
+                                {
+                                    CheckVerificationPaletteSwitch(app, window, language);
+                                }
+                            }
+
                             if (name == "Options-Performance" && window is OptionsWindow searchWindow)
                             {
                                 CheckOptionsSearch(searchWindow, $"{name}/{language}/{theme}", findings);
@@ -147,6 +162,168 @@ internal static partial class Program
         }
 
         AssertEqual(0, findings.Distinct().Count(), "The dialogs have no clipped, unreachable or unnamed controls.");
+    }
+
+    private static void CheckAboutSdkPilot(Application app, Window window, string context, List<string> findings)
+    {
+        if (window.FindName("AboutRegion") is not HkDesignSystem.Wpf.Controls.HkRegion region
+            || UIElementAutomationPeer.CreatePeerForElement(region) is not AutomationPeer peer
+            || peer.GetAutomationControlType() != AutomationControlType.Group
+            || peer.GetAutomationId() != "AboutRegion"
+            || peer.GetName() != window.TryFindResource("LocAbout_WindowTitle") as string
+            || region.FlowDirection != window.FlowDirection
+            || window.FindName("AboutHeader") is not Border header
+            || header.BorderThickness != new Thickness(0, 0, 0, 1)
+            || app.TryFindResource("HkHairlineBottom") is not null
+            || !ReferenceEquals(app.TryFindResource(typeof(Button)), window.TryFindResource(typeof(Button))))
+        {
+            findings.Add($"{context}: About region, layout token, or resource scope changed unexpectedly.");
+        }
+    }
+
+    private static void CheckVerificationPaletteSwitch(Application app, Window window, string language)
+    {
+        var label = (TextBlock)window.FindName("ResultStatusLabel");
+        var value = (TextBlock)window.FindName("ResultStatusValue");
+        var originalStyle = app.TryFindResource(typeof(Button));
+        var light = ((SolidColorBrush)value.Foreground).Color;
+        try
+        {
+            foreach (string theme in new[] { "Light", "Dark", "Light" })
+            {
+                ApplyLayoutTestTheme(app, theme);
+                PumpDispatcher(window.Dispatcher, TimeSpan.FromMilliseconds(40));
+                AssertEqual((Color)app.FindResource("Color.Text.Primary"), ((SolidColorBrush)value.Foreground).Color,
+                    $"{language}/{theme}: the primary text follows the active app palette.");
+                AssertEqual((Color)app.FindResource("Color.Text.Secondary"), ((SolidColorBrush)label.Foreground).Color,
+                    $"{language}/{theme}: the secondary text follows the active app palette.");
+                AssertTrue(theme != "Dark" || light != ((SolidColorBrush)value.Foreground).Color,
+                    "The dark palette must not leave light text colors in the dialog.");
+                AssertTrue(app.TryFindResource("HkTextPrimaryBrush") is null && app.TryFindResource("HkTextSecondaryBrush") is null,
+                    "The library's own brushes must not leak into the app.");
+                AssertTrue(ReferenceEquals(originalStyle, window.TryFindResource(typeof(Button))),
+                    "The dialog must continue to resolve the app's existing implicit Button style.");
+            }
+        }
+        finally
+        {
+            ApplyLayoutTestTheme(app, "Light");
+        }
+    }
+
+    // The file name and the CHD report values can be selected, and selecting all gives exactly the original text.
+    private static void CheckVerificationTechnicalText(Application app, Window window, string context)
+    {
+        var view = (QueueVerifyView)window.DataContext;
+        var fileName = (HkDesignSystem.Wpf.Controls.HkTechnicalText)window.FindName("VerifiedFileName");
+        AssertTrue(fileName.OverridesDefaultStyle, $"{context}: the library's default style would load its whole theme with the first dialog.");
+        TextBox fileBox = VisibleTextBox(fileName);
+        fileBox.SelectAll();
+        AssertEqual(view.FileName, fileBox.SelectedText, $"{context}: the selected file name must equal the original text.");
+        AssertTrue(fileBox.IsReadOnly && KeyboardNavigation.GetIsTabStop(fileBox), $"{context}: the file name must be read-only and reachable with Tab.");
+        AssertEqual(FlowDirection.LeftToRight, fileBox.FlowDirection, $"{context}: the file name must stay left-to-right.");
+        AssertEqual(view.FileName, fileName.ToolTip as string, $"{context}: the tooltip must show the full file name.");
+        AssertEqual((Color)app.FindResource("Color.Text.Primary"), ((SolidColorBrush)fileBox.Foreground).Color, $"{context}: the file name must use the app palette.");
+        var selectionBrush = (SolidColorBrush)fileBox.SelectionBrush;
+        Color selection = selectionBrush.Color;
+        AssertEqual((Color)app.FindResource("Color.Accent"), selection, $"{context}: the selection must use the app palette.");
+        // WPF paints the selection over the text, so compare the colors that end up on screen.
+        double cover = selectionBrush.Opacity * fileBox.SelectionOpacity;
+        Color card = (Color)app.FindResource("Color.Layer.Card");
+        Color selectedCard = Blend(card, selection, cover);
+        Color selectedText = Blend(((SolidColorBrush)fileBox.Foreground).Color, selection, cover);
+        AssertTrue(ContrastRatio(selectedText, selectedCard) >= 4.5, $"{context}: selected text must stay readable under the selection.");
+        AssertTrue(ContrastRatio(selectedCard, card) >= 1.5, $"{context}: the selection must be visible on the card.");
+        AutomationPeer filePeer = UIElementAutomationPeer.CreatePeerForElement(fileBox);
+        AssertEqual(view.FileLabel, filePeer.GetName(), $"{context}: the file name must be announced with its label.");
+        fileBox.Select(0, 0);
+
+        Expander report = VisualChildren<Expander>(window).Single();
+        ScrollViewer scroller = VisualChildren<ScrollViewer>(window).First(viewer => viewer.MaxHeight == 330);
+        report.IsExpanded = true;
+        PumpDispatcher(window.Dispatcher, TimeSpan.FromMilliseconds(60));
+        window.UpdateLayout();
+        TextBox[] values = [.. VisualChildren<HkDesignSystem.Wpf.Controls.HkTechnicalText>(report).Select(VisibleTextBox)];
+        foreach (TextBox value in values)
+        {
+            value.SelectAll();
+        }
+
+        foreach (TextBox box in values.Prepend(fileBox))
+        {
+            // Mirrored letters keep the right text and FlowDirection, so compare real screen positions.
+            double first = box.PointToScreen(box.GetRectFromCharacterIndex(0).TopLeft).X;
+            double last = box.PointToScreen(box.GetRectFromCharacterIndex(box.Text.Length - 1).TopLeft).X;
+            AssertTrue(first < last, $"{context}: '{box.Text}' must not be drawn mirrored (first letter at {first:F0}, last at {last:F0}).");
+        }
+
+        AssertTrue(values.Select(value => value.SelectedText).SequenceEqual(view.ChdLogicalReport!.Metrics.Select(metric => metric.Value)),
+            $"{context}: the selected report values must equal the original values.");
+
+        AssertTrue(scroller.ScrollableHeight > 0, $"{context}: the expanded report must make the dialog scrollable for this check.");
+        scroller.ScrollToTop();
+        window.UpdateLayout();
+        fileBox.RaiseEvent(new MouseWheelEventArgs(Mouse.PrimaryDevice, Environment.TickCount, -120) { RoutedEvent = UIElement.MouseWheelEvent });
+        window.UpdateLayout();
+        AssertTrue(scroller.VerticalOffset > 0, $"{context}: the mouse wheel over a selectable value must still scroll the dialog.");
+        scroller.ScrollToTop();
+        report.IsExpanded = false;
+        PumpDispatcher(window.Dispatcher, TimeSpan.FromMilliseconds(60));
+    }
+
+    private static Color Blend(Color under, Color over, double opacity)
+    {
+        byte Mix(byte low, byte high) => (byte)Math.Round((low * (1 - opacity)) + (high * opacity));
+        return Color.FromRgb(Mix(under.R, over.R), Mix(under.G, over.G), Mix(under.B, over.B));
+    }
+
+    private static double ContrastRatio(Color first, Color second)
+    {
+        static double Channel(byte value)
+        {
+            double part = value / 255d;
+            return part <= 0.03928 ? part / 12.92 : Math.Pow((part + 0.055) / 1.055, 2.4);
+        }
+
+        static double Luminance(Color color) => (0.2126 * Channel(color.R)) + (0.7152 * Channel(color.G)) + (0.0722 * Channel(color.B));
+        double one = Luminance(first);
+        double two = Luminance(second);
+        return (Math.Max(one, two) + 0.05) / (Math.Min(one, two) + 0.05);
+    }
+
+    private static TextBox VisibleTextBox(HkDesignSystem.Wpf.Controls.HkTechnicalText text) =>
+        VisualChildren<TextBox>(text).Single(box => box.IsVisible);
+
+    private static IEnumerable<T> VisualChildren<T>(DependencyObject parent)
+        where T : DependencyObject
+    {
+        for (int index = 0; index < VisualTreeHelper.GetChildrenCount(parent); index++)
+        {
+            DependencyObject child = VisualTreeHelper.GetChild(parent, index);
+            if (child is T match)
+            {
+                yield return match;
+            }
+
+            foreach (T nested in VisualChildren<T>(child))
+            {
+                yield return nested;
+            }
+        }
+    }
+
+    private static void CheckVerificationRegion(Window window, string context)
+    {
+        var region = (HkDesignSystem.Wpf.Controls.HkRegion)window.FindName("VerificationRegion");
+        var label = (TextBlock)window.FindName("ResultStatusLabel");
+        var close = (Button)window.FindName("CloseButton");
+        var peer = UIElementAutomationPeer.CreatePeerForElement(region);
+        AssertTrue(peer is not null && peer.GetAutomationControlType() == AutomationControlType.Group
+            && peer.GetAutomationId() == "VerificationRegion" && peer.GetName() == label.Text,
+            $"{context}: the result status must expose its existing label as an automation group.");
+        AssertEqual(window.FlowDirection, region.FlowDirection, $"{context}: the region must inherit dialog direction.");
+        AssertEqual(32d, close.Width, $"{context}: the SDK token must retain the existing close-button width.");
+        AssertEqual(32d, close.Height, $"{context}: the SDK token must retain the existing close-button height.");
     }
 
     // The Options search, in the real window with the app's resources: it shows only matching rows in every tab, opens

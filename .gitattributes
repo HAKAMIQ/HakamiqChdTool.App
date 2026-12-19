@@ -48,3 +48,5 @@
 *.cso binary
 *.zso binary
 *.pkg binary
+
+*.nupkg binary
