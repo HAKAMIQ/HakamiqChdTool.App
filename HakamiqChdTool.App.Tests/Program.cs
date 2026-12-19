@@ -260,6 +260,7 @@ internal static partial class Program
                 new("storage device lookup is reused", () => TestStorageDeviceLookupIsReused(workDirectory)),
                 new("archive entries keep non-ASCII names", () => TestArchiveEntriesKeepNonAsciiNames(workDirectory)),
                 new("createcd accepts Arabic and accented paths", () => TestCreateCdAcceptsNonAsciiPaths(workDirectory)),
+                new("TOC tracks keep their full length", () => TestTocTracksKeepTheirLength(workDirectory)),
                 new("external tools end with the app", TestExternalToolsEndWithTheApp),
                 new("settings that cannot be loaded are kept before defaults are saved", () => TestUnreadableSettingsAreKept(workDirectory)),
                 new("a failed restore keeps and reports the previous output", () => TestFailedRestoreReportsPreviousOutput(workDirectory)),

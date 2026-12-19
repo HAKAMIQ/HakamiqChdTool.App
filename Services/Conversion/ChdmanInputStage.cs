@@ -5,15 +5,18 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text;
 
 namespace HakamiqChdTool.App.Services.Conversion;
 
 /// <summary>
-/// chdman createcd opens the CUE, GDI or ISO named by -i with the system code page, so it reports "No such file" when the
+/// chdman createcd opens the CUE, GDI, TOC, NRG or ISO named by -i with the system code page, so it reports "No such file" when the
 /// path has Arabic, Japanese or accented letters. The track files listed inside a descriptor are opened correctly. For such
 /// a path this writes a short descriptor, named in plain ASCII, that lists the same files by full path; chdman then runs in
-/// that folder and reads it by name. Sources are never copied, renamed or changed, and ASCII paths are passed as they are.
+/// that folder and reads it by name. An NRG holds its own track list, so it is passed by its Windows short name when the
+/// drive has one. A TOC that chdman would misread is rewritten the same way, see <see cref="TocSheet"/>. Sources
+/// are never copied, renamed or changed, and other ASCII paths are passed as they are.
 /// </summary>
 internal sealed class ChdmanInputStage : IDisposable
 {
@@ -38,8 +41,13 @@ internal sealed class ChdmanInputStage : IDisposable
         if (arguments.Count == 0
             || !string.Equals(arguments[0], "createcd", StringComparison.OrdinalIgnoreCase)
             || inputIndex <= 0
-            || inputIndex >= arguments.Count
-            || Ascii.IsValid(arguments[inputIndex]))
+            || inputIndex >= arguments.Count)
+        {
+            return null;
+        }
+
+        bool ascii = Ascii.IsValid(arguments[inputIndex]);
+        if (ascii && !arguments[inputIndex].EndsWith(".toc", StringComparison.OrdinalIgnoreCase))
         {
             return null;
         }
@@ -49,34 +57,41 @@ internal sealed class ChdmanInputStage : IDisposable
         {
             string inputPath = Path.GetFullPath(arguments[inputIndex]);
             string extension = Path.GetExtension(inputPath).ToLowerInvariant();
+            string? shortPath = extension == ".nrg" ? TryGetAsciiShortPath(inputPath) : null;
+            bool misread = false;
             string? descriptor = extension switch
             {
                 ".cue" => DescribeCue(inputPath),
                 ".gdi" => DescribeGdi(inputPath),
+                ".toc" => TocSheet.Rewrite(inputPath, reference => ResolveTrack(inputPath, reference), out misread),
                 ".iso" => DescribeIso(inputPath),
                 _ => null
             };
 
-            if (descriptor is null)
+            if ((descriptor is null && shortPath is null) || (ascii && !misread))
             {
                 return null;
             }
 
             directory = AppPaths.CombineProcessTemp("i" + Guid.NewGuid().ToString("N")[..8]);
             Directory.CreateDirectory(directory);
-            string name = extension == ".gdi" ? "input.gdi" : "input.cue";
-            File.WriteAllText(Path.Combine(directory, name), descriptor, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
+            string name = shortPath ?? (extension is ".gdi" or ".toc" ? "input" + extension : "input.cue");
+            if (descriptor is not null)
+            {
+                File.WriteAllText(Path.Combine(directory, name), descriptor, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
+            }
 
             string[] staged = [.. arguments];
             staged[inputIndex] = name;
-            Log.Information("chdman input has a non-ASCII path; using a temporary descriptor. Input={Input}", inputPath);
+            Log.Information("chdman cannot read this input as it is; using {Name} instead. NonAsciiPath={NonAsciiPath}, Input={Input}", name, !ascii, inputPath);
             return new ChdmanInputStage(directory, staged);
         }
         catch (Exception ex) when (ex is IOException
                                   or UnauthorizedAccessException
                                   or ArgumentException
                                   or InvalidOperationException
-                                  or NotSupportedException)
+                                  or NotSupportedException
+                                  or System.Text.RegularExpressions.RegexMatchTimeoutException)
         {
             Log.Warning(ex, "Could not prepare a temporary descriptor for chdman.");
             TryDelete(directory);
@@ -142,6 +157,18 @@ internal sealed class ChdmanInputStage : IDisposable
 
         return string.Join("\r\n", lines) + "\r\n";
     }
+
+    private static string? TryGetAsciiShortPath(string path)
+    {
+        char[] buffer = new char[32768];
+        uint length = GetShortPathName(path, buffer, (uint)buffer.Length);
+        return length > 0 && length < buffer.Length && Ascii.IsValid(buffer.AsSpan(0, (int)length))
+            ? new string(buffer, 0, (int)length)
+            : null;
+    }
+
+    [DllImport("kernel32.dll", EntryPoint = "GetShortPathNameW", CharSet = CharSet.Unicode, ExactSpelling = true)]
+    private static extern uint GetShortPathName(string longPath, [Out] char[] shortPath, uint bufferLength);
 
     // The same track type chdman gives a bare ISO of this size.
     private static string? DescribeIso(string isoPath)
