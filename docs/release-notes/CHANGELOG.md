@@ -8,6 +8,84 @@ Each version starts with a short `### Release notes` list written for users.
 Only that list is published as the GitHub Release text; the subsections after
 it are the detailed record.
 
+## v2.0.2 - Unreleased
+
+### Release notes
+
+- The CHD verification result: you can now select and copy the file name and the
+  report values with the mouse or the keyboard.
+- The sections of the verification result and About windows now have names for
+  screen readers.
+- Portable mode: conversion logs are now kept in the `.portable` folder with the
+  other logs, as Options says.
+- If replacing an existing output fails and the old file cannot be put back, the
+  log now says where the old file is kept.
+- CUE, GDI and CD ISO files convert when the file or its folder has an Arabic,
+  Japanese or accented name; chdman used to answer "No such file". Archives with
+  such names inside convert too.
+- If the app closes unexpectedly, the tools it started stop with it instead of
+  running on in the background.
+- Large batches finish without freezing the window, and small files convert
+  faster.
+- After a crash, the next start offers to clean the unfinished files left beside
+  the output folder.
+- A settings file that cannot be read is kept as `config.json.unreadable` before
+  new settings are saved.
+
+### Added
+
+- Verification result: the file name and report values use `HkTechnicalText`
+  from HkDesignSystem.WPF 0.3.0-beta.2, vendored in `vendor/nuget` and restored
+  through package source mapping. Paths and names keep left-to-right order in
+  Arabic, and the file name is a keyboard stop with a name for screen readers.
+  The dialog brings its own small template, so the library's theme is not loaded.
+
+### Fixed
+
+- Conversion logs ignored portable mode and were written to
+  `%LOCALAPPDATA%\HakamiqChdTool\Logs`.
+- A failed restore of the previous output was silent; it is now logged with the
+  path of the kept file.
+- `chdman createcd` opens the `-i` path with the system code page and failed on
+  any non-ASCII CUE, GDI or ISO path. The app now gives it a temporary descriptor
+  with an ASCII name that lists the same files (`ChdmanInputStage.cs`); the CHD is
+  byte-identical and ASCII paths are passed as before.
+- 7-Zip printed entry names in the system code page while the app read UTF-8, so
+  a descriptor with a name outside that page was "unreadable". 7-Zip is now asked
+  for UTF-8 (`-sccUTF-8`).
+- The playlist step also opened and probed every CHD; only names with a disc
+  number are opened now.
+- chdman, 7-Zip, CsoKit, igir and the Xbox tools kept running after a crash or a
+  forced close. They now belong to a Windows job that ends with the app
+  (`Services/ExternalTools/ChildProcessJob.cs`).
+- The startup cleanup offer looked only in the old workspace folders, so a job
+  folder beside the output folder stayed after a crash. The folders in use are
+  now remembered in `workspaces.txt` (`PendingWorkspaceHistory.cs`); the marker,
+  the age limit and the user's confirmation are unchanged.
+- The playlist step scanned the output folder once per finished file; 400 files
+  froze the window for 107 seconds. Each folder is now scanned once.
+- The drive type was asked from WMI several times per file; the answer is reused
+  for one minute.
+- Settings that could not be loaded (locked or damaged file) were replaced by
+  defaults at the next save without a trace; the old file is now kept once.
+- `GenManifest.ps1` read the commit time through `Select-Object -First`, which
+  stops git early. The manifest of a local build then fell back to 1970, and two
+  builds of one commit could differ. CI sets `SOURCE_DATE_EPOCH` and was not
+  affected.
+- `3P_NOTICE.txt` named chdman 0.286; the bundled tool is 0.289. The repository
+  gate now checks the digest in the notices.
+
+### Tests
+
+- `Ps2AdvTests.ps1` runs the tests with a throwaway profile, so they no longer
+  write logs and a catalog database to the user's data.
+
+### Known limits
+
+- Portable mode keeps settings and logs next to the app. The Redump catalog, the
+  organizer journal and igir work files stay in `%LOCALAPPDATA%`.
+- Windows High Contrast colors are not applied; the app keeps its own themes.
+
 ## v2.0.1 - 2026-12-01
 
 ### Release notes

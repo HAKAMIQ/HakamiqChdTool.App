@@ -31,17 +31,41 @@ available in Arabic and English, with light and dark themes.
 
 ## Download
 
-**Latest: v2.0.1.** If you are not sure which file to pick, download the first one.
+**Latest: v2.0.2.** If you are not sure which file to pick, download the first one.
 
 | File | When to use it |
 | --- | --- |
-| [`HakamiqChdTool-v2.0.1-win-x64-self-contained.zip`](https://github.com/HAKAMIQ/HakamiqChdTool.App/releases/download/v2.0.1/HakamiqChdTool-v2.0.1-win-x64-self-contained.zip) | **Recommended.** Includes the .NET 10 runtime; nothing else to install. |
-| [`HakamiqChdTool-v2.0.1-win-x64-runtime-required.zip`](https://github.com/HAKAMIQ/HakamiqChdTool.App/releases/download/v2.0.1/HakamiqChdTool-v2.0.1-win-x64-runtime-required.zip) | Smaller. Needs the [.NET 10 Desktop Runtime x64](https://dotnet.microsoft.com/download/dotnet/10.0). |
+| [`HakamiqChdTool-v2.0.2-win-x64-self-contained.zip`](https://github.com/HAKAMIQ/HakamiqChdTool.App/releases/download/v2.0.2/HakamiqChdTool-v2.0.2-win-x64-self-contained.zip) | **Recommended.** Includes the .NET 10 runtime; nothing else to install. |
+| [`HakamiqChdTool-v2.0.2-win-x64-runtime-required.zip`](https://github.com/HAKAMIQ/HakamiqChdTool.App/releases/download/v2.0.2/HakamiqChdTool-v2.0.2-win-x64-runtime-required.zip) | Smaller. Needs the [.NET 10 Desktop Runtime x64](https://dotnet.microsoft.com/download/dotnet/10.0). |
 
 The release page also lists `igir-5.8.1-source.tar.gz`, the GPL-3.0 source of
 the bundled igir; you do not need it to use the app. GitHub shows the SHA-256
 of each file next to it. All versions are on the
 [Releases page](https://github.com/HAKAMIQ/HakamiqChdTool.App/releases).
+
+### What's new in v2.0.2
+
+A small update for v2.0.1:
+
+- The CHD verification result: you can now select and copy the file name and the
+  report values with the mouse or the keyboard.
+- The sections of the verification result and About windows now have names for
+  screen readers.
+- Portable mode: conversion logs are now kept in the `.portable` folder with the
+  other logs, as Options says.
+- If replacing an existing output fails and the old file cannot be put back, the
+  log now says where the old file is kept.
+- CUE, GDI and CD ISO files convert when the file or its folder has an Arabic,
+  Japanese or accented name; chdman used to answer "No such file". Archives with
+  such names inside convert too.
+- If the app closes unexpectedly, the tools it started stop with it instead of
+  running on in the background.
+- Large batches finish without freezing the window, and small files convert
+  faster.
+- After a crash, the next start offers to clean the unfinished files left beside
+  the output folder.
+- A settings file that cannot be read is kept as `config.json.unreadable` before
+  new settings are saved.
 
 ### What's new in v2.0.1
 
