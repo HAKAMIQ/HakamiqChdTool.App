@@ -406,7 +406,9 @@
                             </Expander.Header>
 
                             <ItemsControl Margin="{DynamicResource Inset.0.8.0.0}"
-                                          ItemsSource="{Binding ChdLogicalReport.Metrics, Mode=OneWay}">
+                                          ItemsSource="{Binding ChdLogicalReport.Metrics, Mode=OneWay}"
+                                          Focusable="False"
+                                          AutomationProperties.Name="{Binding ChdLogicalReport.Title, Mode=OneWay}">
 
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>

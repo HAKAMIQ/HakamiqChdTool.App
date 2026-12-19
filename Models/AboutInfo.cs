@@ -29,6 +29,9 @@ public sealed class AboutCreditInfo
     public string ProfileCardImage { get; init; } = string.Empty;
     public string AccentBrush { get; init; } = string.Empty;
     public string AccentSoftBrush { get; init; } = string.Empty;
+
+    /// <summary>Screen readers speak this as the name of the list item.</summary>
+    public override string ToString() => DisplayName;
 }
 
 public sealed class AboutLinkInfo
@@ -37,4 +40,7 @@ public sealed class AboutLinkInfo
     public string DisplayName { get; init; } = string.Empty;
     public string IconGlyph { get; init; } = string.Empty;
     public string Url { get; init; } = string.Empty;
+
+    /// <summary>Screen readers speak this as the name of the list item.</summary>
+    public override string ToString() => DisplayName;
 }

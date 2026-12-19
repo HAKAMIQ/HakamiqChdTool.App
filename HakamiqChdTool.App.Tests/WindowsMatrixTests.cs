@@ -418,6 +418,51 @@ internal static partial class Program
                 findings.Add($"{context}: {element.GetType().Name} '{LayoutName(element)}' has no accessible name.");
             }
         }
+
+        // A screen reader names a list item by its container, and by the item's own text when the container has no name.
+        foreach (ItemsControl list in LayoutDescendants<ItemsControl>(window))
+        {
+            if (list.GetType() == typeof(ItemsControl) && list.IsVisible && list.TemplatedParent is null && list.Focusable)
+            {
+                findings.Add($"{context}: the list '{LayoutName(list)}' is a keyboard stop without a use.");
+            }
+
+            foreach (object? item in list.Items)
+            {
+                if (IsInternalText(item?.ToString()))
+                {
+                    findings.Add($"{context}: a list item is read as '{item}'.");
+                    break;
+                }
+            }
+        }
+    }
+
+    private static bool IsInternalText(string? text) =>
+        string.IsNullOrWhiteSpace(text) || text.StartsWith("HakamiqChdTool.", StringComparison.Ordinal) || text.Contains(" { ", StringComparison.Ordinal);
+
+    // The lists of the windows the matrix does not open, or opens empty.
+    private static void TestListItemsHaveReadableNames()
+    {
+        object[] items =
+        [
+            new AboutLinkInfo { DisplayName = "Site" },
+            new AboutCreditInfo { DisplayName = "Name" },
+            new ChoiceOption("k", "Label", "Text"),
+            new ProcessorOption(2, "2"),
+            new BundledToolRow("Tool", "Purpose", "State", true),
+            new LibraryStatusFilter(null, "All"),
+            new LibraryResultRow("a.chd", default, "Matched", "", "", "", "", "", "", "", "", "", "", ""),
+            new RecompressPresetOption("k", "Label"),
+            new RecompressItem("C:/Games/a.chd", 1, "Waiting"),
+            new XboxFormatOption(default, "Label"),
+            new XboxItem("C:/Games/a.iso", default, "Xbox"),
+            new HakamiqChdTool.App.Services.ChdLogicalProbeReportMetric("Label", "Value"),
+        ];
+        foreach (object item in items)
+        {
+            AssertFalse(IsInternalText(item.ToString()), $"{item.GetType().Name} is read as '{item}'.");
+        }
     }
 
     private sealed class NoCopy : IRedumpDetailsTextCopyService

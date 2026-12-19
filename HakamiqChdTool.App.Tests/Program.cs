@@ -439,6 +439,7 @@ internal static partial class Program
                 new("Watch folder setting loads, saves and has text and controls", TestWatchFolderSettingInOptions),
                 // Runs last: it owns a WPF Application on its own thread, and that process-wide state must not precede other window tests.
                 new("Library window lays out without clipping in both languages and themes", () => TestLibraryWindowRealLayout(workDirectory)),
+                new("List items have names a screen reader can speak", TestListItemsHaveReadableNames),
                 new("Dialogs lay out without clipping across languages, themes and display sizes", () => TestWindowsMatrixLayout(workDirectory)),
                 new("Main window lays out and virtualizes 5,000 queue rows", () => TestMainWindowLayoutAndVirtualization(workDirectory)),
                 new("Tray menu rows follow the theme colours", TestTrayMenuRowsFollowTheTheme)

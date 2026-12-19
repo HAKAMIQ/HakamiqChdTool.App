@@ -420,7 +420,9 @@
                                     Background="{DynamicResource Brush.Border.Subtle}" />
 
                             <ItemsControl Grid.Row="6"
-                                          ItemsSource="{Binding Links, Mode=OneWay}">
+                                          ItemsSource="{Binding Links, Mode=OneWay}"
+                                          Focusable="False"
+                                          AutomationProperties.Name="{DynamicResource LocNav_Links}">
                                 <ItemsControl.ItemsPanel>
                                     <ItemsPanelTemplate>
                                         <UniformGrid Columns="{DynamicResource Layout.About.LinkColumns}" />
@@ -486,7 +488,9 @@
                                    d:Text="كل الشكر والتقدير لكل من ساهم بدعم المشروع." />
 
                         <ItemsControl Grid.Row="4"
-                                      ItemsSource="{Binding Credits, Mode=OneWay}">
+                                      ItemsSource="{Binding Credits, Mode=OneWay}"
+                                      Focusable="False"
+                                      AutomationProperties.Name="{Binding CreditsTitle, Mode=OneWay}">
                             <ItemsControl.ItemsPanel>
                                 <ItemsPanelTemplate>
                                     <UniformGrid Columns="3" />

@@ -522,7 +522,8 @@
                                 <Expander Margin="{DynamicResource Inset.0.12.0.0}"
                                           Header="{DynamicResource LocLib_Issues_Title}"
                                           Visibility="{Binding HasIssues, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                    <ItemsControl ItemsSource="{Binding Issues}">
+                                    <ItemsControl ItemsSource="{Binding Issues}"
+                                                  Focusable="False">
                                         <ItemsControl.ItemTemplate>
                                             <DataTemplate>
                                                 <TextBlock Text="{Binding}"

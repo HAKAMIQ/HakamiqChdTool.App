@@ -27,7 +27,11 @@ public interface IRecompressPicker
     string? PickFolder(string titleKey);
 }
 
-public sealed record RecompressPresetOption(string Key, string Label);
+public sealed record RecompressPresetOption(string Key, string Label)
+{
+    /// <summary>Screen readers speak this as the name of the list item.</summary>
+    public override string ToString() => Label;
+}
 
 public sealed partial class RecompressItem : ObservableObject
 {
@@ -43,6 +47,9 @@ public sealed partial class RecompressItem : ObservableObject
     public string Path { get; }
 
     public string FileName { get; }
+
+    /// <summary>Screen readers speak this as the name of the list item.</summary>
+    public override string ToString() => FileName;
 
     public long OriginalBytes { get; }
 

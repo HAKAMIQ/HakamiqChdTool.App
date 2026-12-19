@@ -1,4 +1,5 @@
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
@@ -70,6 +71,9 @@ public sealed class OptRow : ContentControl
         set => SetValue(ExtraProperty, value);
     }
 
+    /// <summary>Screen readers speak this as the name of the list item.</summary>
+    public override string ToString() => Title;
+
     // A click on the title or description of a check box or radio button row works like a click on the box itself.
     protected override void OnMouseLeftButtonUp(MouseButtonEventArgs e)
     {
@@ -90,7 +94,8 @@ public sealed class OptRow : ContentControl
 public sealed class OptSection : ItemsControl
 {
     public static readonly DependencyProperty HeaderProperty = DependencyProperty.Register(
-        nameof(Header), typeof(string), typeof(OptSection), new PropertyMetadata(string.Empty));
+        nameof(Header), typeof(string), typeof(OptSection),
+        new PropertyMetadata(string.Empty, (section, e) => AutomationProperties.SetName(section, e.NewValue as string ?? string.Empty)));
 
     public static readonly DependencyProperty IsFilteredOutProperty = DependencyProperty.Register(
         nameof(IsFilteredOut), typeof(bool), typeof(OptSection), new PropertyMetadata(false));

@@ -19,7 +19,11 @@ internal interface IXboxPicker
     string? PickFolder(string titleKey);
 }
 
-internal sealed record XboxFormatOption(Xbox360Format Format, string Label);
+internal sealed record XboxFormatOption(Xbox360Format Format, string Label)
+{
+    /// <summary>Screen readers speak this as the name of the list item.</summary>
+    public override string ToString() => Label;
+}
 
 internal sealed partial class XboxItem(string path, XboxSourceKind kind, string kindText) : ObservableObject
 {
@@ -30,6 +34,9 @@ internal sealed partial class XboxItem(string path, XboxSourceKind kind, string 
     public XboxSourceKind Kind { get; } = kind;
 
     public string KindText { get; } = kindText;
+
+    /// <summary>Screen readers speak this as the name of the list item.</summary>
+    public override string ToString() => Name;
 
     public bool IsSupported => Kind != XboxSourceKind.Unsupported;
 
