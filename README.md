@@ -51,13 +51,17 @@ A small update for v2.0.1:
   report values with the mouse or the keyboard.
 - The sections of the verification result and About windows now have names for
   screen readers.
+- Screen readers now read the option rows and the links in About by their names;
+  they used to hear internal names.
 - Portable mode: conversion logs are now kept in the `.portable` folder with the
   other logs, as Options says.
 - If replacing an existing output fails and the old file cannot be put back, the
   log now says where the old file is kept.
-- CUE, GDI and CD ISO files convert when the file or its folder has an Arabic,
-  Japanese or accented name; chdman used to answer "No such file". Archives with
-  such names inside convert too.
+- CUE, GDI, TOC, NRG and CD ISO files convert when the file or its folder has an
+  Arabic, Japanese or accented name; chdman used to answer "No such file".
+  Archives with such names inside convert too.
+- TOC files: a track without a written length no longer leaves the conversion
+  running forever, and a second data track is no longer stored empty.
 - If the app closes unexpectedly, the tools it started stop with it instead of
   running on in the background.
 - Large batches finish without freezing the window, and small files convert

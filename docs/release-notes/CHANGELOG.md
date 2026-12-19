@@ -16,13 +16,17 @@ it are the detailed record.
   report values with the mouse or the keyboard.
 - The sections of the verification result and About windows now have names for
   screen readers.
+- Screen readers now read the option rows and the links in About by their names;
+  they used to hear internal names.
 - Portable mode: conversion logs are now kept in the `.portable` folder with the
   other logs, as Options says.
 - If replacing an existing output fails and the old file cannot be put back, the
   log now says where the old file is kept.
-- CUE, GDI and CD ISO files convert when the file or its folder has an Arabic,
-  Japanese or accented name; chdman used to answer "No such file". Archives with
-  such names inside convert too.
+- CUE, GDI, TOC, NRG and CD ISO files convert when the file or its folder has an
+  Arabic, Japanese or accented name; chdman used to answer "No such file".
+  Archives with such names inside convert too.
+- TOC files: a track without a written length no longer leaves the conversion
+  running forever, and a second data track is no longer stored empty.
 - If the app closes unexpectedly, the tools it started stop with it instead of
   running on in the background.
 - Large batches finish without freezing the window, and small files convert
@@ -47,9 +51,18 @@ it are the detailed record.
 - A failed restore of the previous output was silent; it is now logged with the
   path of the kept file.
 - `chdman createcd` opens the `-i` path with the system code page and failed on
-  any non-ASCII CUE, GDI or ISO path. The app now gives it a temporary descriptor
+  any non-ASCII CUE, GDI, TOC or ISO path. The app now gives it a temporary descriptor
   with an ASCII name that lists the same files (`ChdmanInputStage.cs`); the CHD is
-  byte-identical and ASCII paths are passed as before.
+  byte-identical and ASCII paths are passed as before. An NRG is passed by its
+  Windows short name; a drive without short names still gives the chdman error.
+- List items without a name of their own were announced by their type, such as
+  `HakamiqChdTool.App.Views.Options.OptRow`. Each item type now returns its title,
+  and the two lists in About are named and are no longer empty keyboard stops.
+- chdman read a TOC track without a length as zero frames and never finished. It
+  read a length given alone for a `DATAFILE` from the second track on as a start,
+  so that track was stored empty and the conversion reported success. Such a TOC
+  is now passed through a temporary copy with a start and a length on each track
+  (`TocSheet.cs`); a TOC that chdman reads correctly is passed as it is.
 - 7-Zip printed entry names in the system code page while the app read UTF-8, so
   a descriptor with a name outside that page was "unreadable". 7-Zip is now asked
   for UTF-8 (`-sccUTF-8`).
