@@ -1,11 +1,13 @@
 using System;
 using System.Globalization;
+using System.Linq;
 using System.Windows;
 
 namespace HakamiqChdTool.App.Localization;
 
 public static class BidiText
 {
+    private const string LeftToRightMark = "\u200E";
     private const char LeftToRightIsolate = '\u2066';
     private const char RightToLeftIsolate = '\u2067';
     private const char FirstStrongIsolate = '\u2068';
@@ -35,6 +37,13 @@ public static class BidiText
         string text = Clean(value);
         return text.Length == 0 ? string.Empty : Wrap(text, LeftToRightIsolate);
     }
+
+    /// <summary>
+    /// For a size, count or time inside a sentence. WPF orders a number next to a unit or a Latin word correctly in
+    /// Arabic text only when every word carries its own left-to-right mark; one mark around the whole value is not enough.
+    /// </summary>
+    public static string Words(string value) =>
+        string.Join(' ', value.Split(' ').Select(static word => LeftToRightMark + word + LeftToRightMark));
 
     public static string FileName(string? value)
     {

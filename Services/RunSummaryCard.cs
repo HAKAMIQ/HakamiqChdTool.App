@@ -1,4 +1,5 @@
 using HakamiqChdTool.App.Core.Session;
+using HakamiqChdTool.App.Localization;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -22,8 +23,6 @@ public sealed record RunSummaryCard(RunSummaryOutcome Outcome, string Title, str
 /// </summary>
 public static class RunSummaryCardBuilder
 {
-    private const char LeftToRightMark = '‎';
-
     public static RunSummaryCard Build(SessionRunMetrics metrics, bool wasCancelled, TimeSpan elapsed, Func<string, string> text)
     {
         ArgumentNullException.ThrowIfNull(metrics);
@@ -85,7 +84,7 @@ public static class RunSummaryCardBuilder
 
     private static string Number(int value) => Ltr(value.ToString(CultureInfo.InvariantCulture));
 
-    private static string Ltr(string value) => LeftToRightMark + value + LeftToRightMark;
+    private static string Ltr(string value) => BidiText.Words(value);
 
     private static string Fill(string format, string value) =>
         format.Contains("{0}", StringComparison.Ordinal) ? format.Replace("{0}", value, StringComparison.Ordinal) : format + " " + value;

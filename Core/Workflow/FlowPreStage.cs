@@ -186,8 +186,8 @@ internal sealed class WorkflowPreflightStage
     {
         ArgumentNullException.ThrowIfNull(issue);
 
-        string required = DiskSpacePreflightService.FormatBytes(issue.RequiredBytes);
-        string available = DiskSpacePreflightService.FormatBytes(issue.AvailableBytes);
+        string required = BidiText.Words(DiskSpacePreflightService.FormatBytes(issue.RequiredBytes));
+        string available = BidiText.Words(DiskSpacePreflightService.FormatBytes(issue.AvailableBytes));
         string drive = string.IsNullOrWhiteSpace(issue.DriveRoot)
             ? "?"
             : issue.DriveRoot;
