@@ -212,6 +212,7 @@
     <Thickness x:Key="Inset.16.14">16,14</Thickness>
     <Thickness x:Key="Inset.16.16">16,16</Thickness>
     <Thickness x:Key="Inset.18.14">18,14</Thickness>
+    <Thickness x:Key="Inset.2.0">2,0</Thickness>
     <Thickness x:Key="Inset.20.12">20,12</Thickness>
     <Thickness x:Key="Inset.20.16">20,16</Thickness>
 
