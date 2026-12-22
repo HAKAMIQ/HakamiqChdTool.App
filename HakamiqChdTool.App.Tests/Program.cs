@@ -438,6 +438,7 @@ internal static partial class Program
                 new("History: window filters, exports, clears and saves its options", TestHistoryViewModel),
                 new("History: window texts, names and entry points", TestHistoryStringsAndWindow),
                 new("Esc closes every window that is not working", TestEscapeClosesIdleWindows),
+                new("Long paths: a disc in a folder over 260 characters converts, verifies and extracts", TestLongPathsWorkFromEndToEnd),
                 new("Conversion proof: TOC and NRG sources are compared", TestTocAndNrgAreComparedWithTheirChd),
                 new("Recompress window list, start rules, results, summary and retry", TestRecompressViewModel),
                 new("Recompress texts exist in both languages and controls have names", TestRecompressStringsAndWindow),

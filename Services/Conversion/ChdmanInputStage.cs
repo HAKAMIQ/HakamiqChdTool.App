@@ -63,7 +63,7 @@ internal sealed class ChdmanInputStage : IDisposable
             {
                 ".cue" => DescribeCue(inputPath),
                 ".gdi" => DescribeGdi(inputPath),
-                ".toc" => TocSheet.Rewrite(inputPath, reference => ResolveTrack(inputPath, reference), out misread),
+                ".toc" => TocSheet.Rewrite(inputPath, reference => ResolveTrack(inputPath, reference) is string track ? ConversionPathValidator.ToChdmanPath(track) : null, out misread),
                 ".iso" => DescribeIso(inputPath),
                 _ => null
             };
@@ -130,7 +130,7 @@ internal sealed class ChdmanInputStage : IDisposable
             }
 
             string type = line.TrimEnd()[(line.TrimEnd().LastIndexOfAny([' ', '\t', '"']) + 1)..];
-            text.Append("FILE \"").Append(track).Append("\" ").Append(type).Append("\r\n");
+            text.Append("FILE \"").Append(ConversionPathValidator.ToChdmanPath(track)).Append("\" ").Append(type).Append("\r\n");
             any = true;
         }
 
@@ -152,7 +152,7 @@ internal sealed class ChdmanInputStage : IDisposable
                 return null;
             }
 
-            lines[track.LineIndex] = track.Format(path);
+            lines[track.LineIndex] = track.Format(ConversionPathValidator.ToChdmanPath(path));
         }
 
         return string.Join("\r\n", lines) + "\r\n";
@@ -180,7 +180,7 @@ internal sealed class ChdmanInputStage : IDisposable
             : length % 2352 == 0 && length % 2336 != 0 ? "MODE2/2352"
             : null;
 
-        return type is null ? null : $"FILE \"{isoPath}\" BINARY\r\n  TRACK 01 {type}\r\n    INDEX 01 00:00:00\r\n";
+        return type is null ? null : $"FILE \"{ConversionPathValidator.ToChdmanPath(isoPath)}\" BINARY\r\n  TRACK 01 {type}\r\n    INDEX 01 00:00:00\r\n";
     }
 
     // Only files in the descriptor's own folder or below it, the same rule the app applies before conversion.

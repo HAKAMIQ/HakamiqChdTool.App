@@ -84,7 +84,7 @@ public static class ChdmanProcessRunner
 
         foreach (string argument in inputStage?.Arguments ?? arguments)
         {
-            psi.ArgumentList.Add(argument);
+            psi.ArgumentList.Add(ConversionPathValidator.ToChdmanPath(argument));
         }
 
         using var process = new Process
