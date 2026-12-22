@@ -88,7 +88,8 @@ public sealed partial class ChdWorkflowOrchestrator
         if (!sourceExtension.Equals(".chd", StringComparison.OrdinalIgnoreCase)
             && outputExtension.Equals(".chd", StringComparison.OrdinalIgnoreCase))
         {
-            return requestVerify && settings.VerifyAfterConversion;
+            // chdman verify proves that the CHD agrees with itself, not that it has the source data.
+            return requestVerify && settings.VerifyAfterConversion && result.SourceDeletionProofVerified;
         }
 
         return false;

@@ -29,6 +29,7 @@ internal sealed class WorkflowConversionStage(
     private const string SavingCreatedChdStageKey = "LocConversion_SavingCreatedChd";
     private const string ArchiveConversionSuccessDetailKey = "LocConversion_ArchiveSuccess";
     private const string ConversionSuccessDetailKey = "LocConversion_Success";
+    private const string ComparingWithSourceStageKey = "LocConversion_ComparingWithSource";
     private const string FinalOutputExistsDetailKey = "LocStatus_FinalOutputExists";
     private const string DeepHashSafetyStageKey = "LocConversionSafety_DeepHashChecking";
     private const string StorageTemperatureAbortKey = "LocStorageTemperature_Abort";
@@ -66,6 +67,7 @@ internal sealed class WorkflowConversionStage(
         string inputPath,
         string detectedPlatform,
         double startingPercent,
+        bool archiveHasOtherFiles,
         CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(request);
@@ -630,6 +632,11 @@ internal sealed class WorkflowConversionStage(
                 request.Verify
                 && settings.VerifyAfterConversion;
 
+            // Only a source that will be deleted is worth the extra time.
+            bool compareWithSource =
+                runPostConversionVerify
+                && settings.DeleteSourceAfterVerifiedConversion;
+
             double conversionStartPercent =
                 Math.Clamp(
                     Math.Max(startingPercent, 20),
@@ -875,7 +882,10 @@ internal sealed class WorkflowConversionStage(
                                 priorityMode:
                                     settings.ChdmanPriorityMode,
                                 platformProfileId:
-                                    settings.ChdPlatformProfileId)
+                                    settings.ChdPlatformProfileId,
+                                onSourceComparison: compareWithSource
+                                    ? () => sink.ReportStage(QueueItemStage.Verifying, ComparingWithSourceStageKey)
+                                    : null)
                             .ConfigureAwait(false);
                 }
                 catch (OperationCanceledException)
@@ -1479,10 +1489,28 @@ internal sealed class WorkflowConversionStage(
                 performanceReport
                     .CompressionTruthNoteKey);
 
+            SourceProofState sourceProof = conversionResult.SourceProof;
+            if (sourceProof == SourceProofState.Proven)
+            {
+                if (archiveHasOtherFiles)
+                {
+                    sourceProof = SourceProofState.ArchiveHasOtherFiles;
+                }
+                else if (!WorkflowPathUtilities.PathsEqual(conversionInputPath, inputPath)
+                    && string.Equals(Path.GetExtension(inputPath), ".cue", StringComparison.OrdinalIgnoreCase)
+                    && !ConversionProof.ReferToSameFiles(conversionInputPath, inputPath))
+                {
+                    // A repaired CUE was converted; the user's own CUE names other files, which were not compared.
+                    sourceProof = SourceProofState.NotComparable;
+                }
+            }
+
             string successDetail =
-                request.IsArchive
-                    ? ArchiveConversionSuccessDetailKey
-                    : ConversionSuccessDetailKey;
+                compareWithSource && sourceProof != SourceProofState.Proven
+                    ? "LocConversion_SourceKept_" + sourceProof
+                    : request.IsArchive
+                        ? ArchiveConversionSuccessDetailKey
+                        : ConversionSuccessDetailKey;
 
             sink.ReportTerminalSuccess(
                 QueueItemTerminalOutcome.Healthy,
@@ -1500,7 +1528,8 @@ internal sealed class WorkflowConversionStage(
                 QueueItemTerminalOutcome.Healthy,
                 successDetail,
                 finalOutputPath,
-                lastLogPath);
+                lastLogPath,
+                sourceDeletionProofVerified: sourceProof == SourceProofState.Proven);
         }
         finally
         {

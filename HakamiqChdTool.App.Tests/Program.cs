@@ -134,7 +134,7 @@ internal static partial class Program
                 new("CHD info parser captures combined and data SHA1", () => TestChdInfoSha1Parsing(app)),
                 new("Extracted single-file proof compares the output data SHA1", () => TestExtractedSingleFileProof(app, workDirectory)),
                 new("Verified extraction source cleanup requires output proof", () => TestExtractionSourceCleanupRequiresOutputProof(app)),
-                new("Verified conversion source cleanup contract is unchanged", () => TestConversionSourceCleanupContractUnchanged(app)),
+                new("Verified conversion source cleanup requires a source proof", () => TestConversionSourceCleanupRequiresSourceProof(app)),
                 new("Verified conversion source cleanup includes CSO", () => TestVerifiedConversionSourceCleanupIncludesCso(app, workDirectory)),
                 new("Final extract output uses CHD stem and requested extension", () => TestFinalExtractOutputPathUsesChdStem(app, workDirectory)),
                 new("Final extract output can organize by platform", () => TestFinalExtractOutputPathCanOrganizeByPlatform(app, workDirectory)),
@@ -423,6 +423,9 @@ internal static partial class Program
                 new("Tray balloon after a run shows the run summary with the space saved", TestTrayBalloonUsesRunSummary),
                 new("Recompress picks codecs by media type and never targets an existing file", TestRecompressPlanning),
                 new("Recompress with real chdman keeps the data, saves space and leaves no temporary files", TestRecompressWithRealChdman),
+                new("Conversion proof: a source is deleted only when all its data is in the CHD", TestSourceIsDeletedOnlyWhenItsDataIsInTheChd),
+                new("Conversion proof: a verified CHD with a missing track keeps the source", TestVerifiedChdWithMissingTrackKeepsTheSource),
+                new("Conversion proof: TOC and NRG sources are compared", TestTocAndNrgAreComparedWithTheirChd),
                 new("Recompress window list, start rules, results, summary and retry", TestRecompressViewModel),
                 new("Recompress texts exist in both languages and controls have names", TestRecompressStringsAndWindow),
                 new("Target emulator adjusts hunk size and codecs and Automatic changes nothing", TestTargetEmulatorPolicy),
@@ -1502,9 +1505,9 @@ internal static partial class Program
             "Source CHD deletion should be allowed after extraction only when output proof is recorded.");
     }
 
-    private static void TestConversionSourceCleanupContractUnchanged(AppReflection app)
+    private static void TestConversionSourceCleanupRequiresSourceProof(AppReflection app)
     {
-        AssertTrue(
+        AssertFalse(
             app.ResolveSourceCleanupVerifiedFlag(
                 sourcePath: "source.iso",
                 outputPath: "output.chd",
@@ -1512,7 +1515,17 @@ internal static partial class Program
                 requestVerify: true,
                 verifyAfterConversion: true,
                 sourceDeletionProofVerified: false),
-            "Verified conversion cleanup behavior should remain unchanged.");
+            "A verified CHD alone must not allow deleting the converted source.");
+
+        AssertTrue(
+            app.ResolveSourceCleanupVerifiedFlag(
+                sourcePath: "source.iso",
+                outputPath: "output.chd",
+                terminalOutcomeName: "Healthy",
+                requestVerify: true,
+                verifyAfterConversion: true,
+                sourceDeletionProofVerified: true),
+            "A verified CHD that was compared with its source allows deleting it.");
 
         AssertFalse(
             app.ResolveSourceCleanupVerifiedFlag(
@@ -1521,7 +1534,7 @@ internal static partial class Program
                 terminalOutcomeName: "Healthy",
                 requestVerify: true,
                 verifyAfterConversion: false,
-                sourceDeletionProofVerified: false),
+                sourceDeletionProofVerified: true),
             "Conversion cleanup must still require VerifyAfterConversion.");
     }
 

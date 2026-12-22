@@ -63,4 +63,7 @@ public sealed class ChdConversionResult
     public string CompatibilityNotes { get; init; } = string.Empty;
 
     public string ChdmanVersion { get; init; } = string.Empty;
+
+    /// <summary>Set only when the caller asked to compare the new CHD with its source.</summary>
+    public HakamiqChdTool.App.Services.Conversion.SourceProofState SourceProof { get; internal set; }
 }

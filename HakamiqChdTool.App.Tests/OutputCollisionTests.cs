@@ -176,10 +176,10 @@ internal static partial class Program
         return chd;
     }
 
-    private static WorkflowExecutionResult RunWorkflow(string chdman, AppSettings settings, string inputPath, string requestedAction)
+    private static WorkflowExecutionResult RunWorkflow(string chdman, AppSettings settings, string inputPath, string requestedAction, ChdConversionService? conversion = null)
     {
         var orchestrator = new ChdWorkflowOrchestrator(
-            new ChdConversionService(),
+            conversion ?? new ChdConversionService(),
             new ArchiveExtractionService(),
             new ChdVerificationService(),
             new ChdInfoService(),

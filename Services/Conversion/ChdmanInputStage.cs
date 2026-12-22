@@ -184,7 +184,7 @@ internal sealed class ChdmanInputStage : IDisposable
     }
 
     // Only files in the descriptor's own folder or below it, the same rule the app applies before conversion.
-    private static string? ResolveTrack(string descriptorPath, string reference)
+    internal static string? ResolveTrack(string descriptorPath, string reference)
     {
         if (Path.IsPathRooted(reference))
         {

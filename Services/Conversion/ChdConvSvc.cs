@@ -77,6 +77,8 @@ public sealed class ChdConversionService
         return _commandPreparation.BuildCommand(inputPath, extractionKind, isoCreateCommandOverride);
     }
 
+    /// <param name="onSourceComparison">When set, a created CHD is compared with its source while the source files are still
+    /// held open; it is called when the comparison starts, and the result is in <see cref="ChdConversionResult.SourceProof"/>.</param>
     public async Task<ChdConversionResult> ConvertToChdAsync(
         string chdmanPath,
         string inputPath,
@@ -102,7 +104,8 @@ public sealed class ChdConversionService
         string? extractCdCueOutputPath = null,
         string? extractCdBinOutputPath = null,
         bool verifyExtractCdCueBinContract = true,
-        string? platformProfileId = null)
+        string? platformProfileId = null,
+        Action? onSourceComparison = null)
     {
         ChdConversionRequestGuard.ValidateToChdInputs(chdmanPath, inputPath, outputPath);
 
@@ -676,7 +679,7 @@ public sealed class ChdConversionService
                 inputPreparationReport,
                 executionReportContext);
 
-            return ChdConversionServiceSupport.BuildCompletedConversionResult(
+            ChdConversionResult completed = ChdConversionServiceSupport.BuildCompletedConversionResult(
                 inputPath,
                 outputPath,
                 displayCommandLine,
@@ -694,6 +697,15 @@ public sealed class ChdConversionService
                 resolvedHunkSizeBytes,
                 logicalInputBytes,
                 executionReportContext);
+            if (success && !isExtractCommand && onSourceComparison is not null)
+            {
+                onSourceComparison();
+                completed.SourceProof = await Conversion.ConversionProof
+                    .CompareAsync(chdmanPath, resolvedInputPath, resolvedOutputPath, priorityMode, cancellationToken)
+                    .ConfigureAwait(false);
+            }
+
+            return completed;
         }
     }
 }
