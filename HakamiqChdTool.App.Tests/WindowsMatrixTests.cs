@@ -550,6 +550,8 @@ internal static partial class Program
             new RecompressPresetOption("k", "Label"),
             new RecompressItem("C:/Games/a.chd", 1, key => key),
             new XboxFormatOption(default, "Label"),
+            new HistoryOption<int>(1, "Label"),
+            new HistoryRow(SampleOperation(1), key => key),
             new XboxItem("C:/Games/a.iso", default, "Xbox"),
             new HakamiqChdTool.App.Services.ChdLogicalProbeReportMetric("Label", "Value"),
         ];
