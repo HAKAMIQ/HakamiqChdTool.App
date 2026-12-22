@@ -218,6 +218,11 @@ public partial class MainWindow
             _w.OpenXboxWindow();
         }
 
+        public void OpenHistory()
+        {
+            _w.OpenHistoryWindow();
+        }
+
         public void OpenLibraryAnalysis()
         {
             _w.OpenLibraryAnalysisDialog();

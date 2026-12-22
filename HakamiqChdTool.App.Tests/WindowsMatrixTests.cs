@@ -65,6 +65,7 @@ internal static partial class Program
                         new TaskQueueItemViewModel(NamedQueueRow("Some Game (Europe) (En,Fr,De,Es,It).chd")), true, new NoCopy(), new NoTimer()))),
                     ("QuickRun", () => CreateQuickRunMatrixWindow(workDirectory)),
                     ("Xbox", CreateXboxMatrixWindow),
+                    ("History", () => CreateHistoryMatrixWindow(workDirectory)),
                     ("Recompress", () => CreateRecompressMatrixWindow(workDirectory))
                 };
 

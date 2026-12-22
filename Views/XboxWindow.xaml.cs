@@ -19,6 +19,7 @@ public partial class XboxWindow : Window, IXboxPicker
         InitializeComponent();
         HakamiqChdTool.App.Ui.Shell.WindowBackdrop.ApplyDialog(this);
         AppLanguageService.ApplyToWindow(this);
+        HakamiqChdTool.App.Ui.Shell.EscapeToClose.Attach(this, () => _viewModel is { IsRunning: true });
     }
 
     internal void Attach(XboxViewModel viewModel)

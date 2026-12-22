@@ -20,6 +20,7 @@ public partial class RecompressWindow : Window, IRecompressPicker
         InitializeComponent();
         HakamiqChdTool.App.Ui.Shell.WindowBackdrop.ApplyDialog(this);
         AppLanguageService.ApplyToWindow(this);
+        HakamiqChdTool.App.Ui.Shell.EscapeToClose.Attach(this, () => _viewModel is { IsRunning: true });
     }
 
     public void Attach(RecompressViewModel viewModel)

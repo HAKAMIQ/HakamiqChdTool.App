@@ -316,6 +316,8 @@
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="{DynamicResource Grid.Space.8}" />
                 <RowDefinition Height="Auto" />
+                <RowDefinition Height="{DynamicResource Grid.Space.4}" />
+                <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
             <TextBlock Grid.Row="0"
@@ -333,6 +335,16 @@
                     ToolTip="{DynamicResource LocRecompress_Intro}"
                     AutomationProperties.AutomationId="OpenRecompressButton"
                     AutomationProperties.Name="{DynamicResource LocRecompress_Title}"
+                    Style="{StaticResource ProcessingActionsPanelActionChip}" />
+
+            <Button x:Name="OpenHistoryButton"
+                    Grid.Row="4"
+                    Command="{Binding OpenHistoryCommand}"
+                    Tag="{StaticResource Icon.Document}"
+                    Content="{DynamicResource LocHistory_Title}"
+                    ToolTip="{DynamicResource LocHistory_Intro}"
+                    AutomationProperties.AutomationId="OpenHistoryButton"
+                    AutomationProperties.Name="{DynamicResource LocHistory_Title}"
                     Style="{StaticResource ProcessingActionsPanelActionChip}" />
         </Grid>
     </Border>

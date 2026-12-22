@@ -22,6 +22,7 @@ public partial class QuickRunWindow : Window
         InitializeComponent();
         HakamiqChdTool.App.Ui.Shell.WindowBackdrop.ApplyDialog(this);
         AppLanguageService.ApplyToWindow(this);
+        HakamiqChdTool.App.Ui.Shell.EscapeToClose.Attach(this, () => _viewModel is { IsBusy: true });
         AppLanguageService.Instance.LanguageChanged += OnLanguageChanged;
     }
 

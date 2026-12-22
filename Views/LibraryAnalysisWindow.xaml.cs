@@ -21,6 +21,7 @@ public partial class LibraryAnalysisWindow : Window
         // actually on and re-clamps on DPI or monitor changes; do not pre-clamp to the primary screen.
         HakamiqChdTool.App.Ui.Shell.WindowBackdrop.ApplyDialog(this);
         AppLanguageService.ApplyToWindow(this);
+        HakamiqChdTool.App.Ui.Shell.EscapeToClose.Attach(this, () => _viewModel is { IsRunning: true });
 
         _viewModel = viewModel;
         DataContext = viewModel;

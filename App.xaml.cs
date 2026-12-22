@@ -93,6 +93,12 @@ public partial class App : WpfApplication
 
         Log.Information("Application startup.");
 
+        OperationHistory.Current = new OperationHistory(
+            static () => Path.Combine(AppPaths.ActiveDataRoot, "History"),
+            () => Settings.OperationHistoryEnabled,
+            () => Settings.OperationHistoryDays);
+        _ = Task.Run(OperationHistory.Current.Trim);
+
         base.OnStartup(e);
 
         MainWindowBootstrap bootstrap = CreateMainWindowBootstrap();
@@ -377,6 +383,9 @@ public partial class App : WpfApplication
 
         _launchChannel?.Dispose();
         _launchChannel = null;
+
+        OperationHistory.Current?.Dispose();
+        OperationHistory.Current = null;
 
         ReleaseSingleInstanceMutex();
 

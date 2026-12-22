@@ -7,6 +7,7 @@ using HakamiqChdTool.App.Views.Main;
 using Serilog;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -62,8 +63,49 @@ public partial class MainWindow
     private void MarkLaunchIntakeReady()
     {
         _launchIntakeReady = true;
+        OfferInterruptedRun();
         ApplyWatchFolderSetting();
         ScheduleLaunchDrain();
+    }
+
+    /// <summary>After a crash or a power cut: offers to add the files that did not finish. They only go back to the list;
+    /// the user starts them. An unattended launch leaves the question for the next normal start.</summary>
+    private void OfferInterruptedRun()
+    {
+        if (ExitWhenDone || OperationHistory.Current is not { } history)
+        {
+            return;
+        }
+
+        IReadOnlyList<OperationRunItem> items = history.FindInterrupted();
+        if (items.Count > 0)
+        {
+            var dialog = new HakamiqChdTool.App.Views.ClearTaskLogConfirmationDialog(
+                ArabicUi.Get("LocHistory_InterruptedTitle"),
+                ArabicUi.Get("LocHistory_InterruptedBody").Replace("{0}", BidiText.Words(items.Count.ToString(System.Globalization.CultureInfo.InvariantCulture)), StringComparison.Ordinal),
+                ArabicUi.Get("LocHistory_InterruptedAdd"),
+                ArabicUi.Get("LocHistory_InterruptedIgnore"))
+            {
+                Owner = this
+            };
+
+            if (dialog.ShowDialog() == true)
+            {
+                // The list shows one operation at a time, so the mode of the last group stays selected.
+                foreach (IGrouping<OperationKind, OperationRunItem> group in items.GroupBy(static item => item.Kind))
+                {
+                    LaunchMode mode = group.Key switch
+                    {
+                        OperationKind.Verify => LaunchMode.Verify,
+                        OperationKind.Extract => LaunchMode.Extract,
+                        _ => LaunchMode.Convert
+                    };
+                    HandleLaunchRequest(new LaunchRequest(mode, [.. group.Select(static item => item.SourcePath)]), activate: false);
+                }
+            }
+        }
+
+        history.ForgetInterruptedRuns();
     }
 
     private void ScheduleLaunchDrain()
