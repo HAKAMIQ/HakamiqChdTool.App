@@ -1368,7 +1368,7 @@
     <sys:String x:Key="LocOpt_DeleteSourceNoneLabel">لا</sys:String>
     <sys:String x:Key="LocOpt_DeleteSourceNoneDescription">يبقى الملف الأصلي.</sys:String>
     <sys:String x:Key="LocOpt_DeleteSourceConversionLabel">بعد التحويل إلى CHD</sys:String>
-    <sys:String x:Key="LocOpt_DeleteSourceConversionDescription">يحذف صورة القرص بعد إنشاء CHD والتحقق منه.</sys:String>
+    <sys:String x:Key="LocOpt_DeleteSourceConversionDescription">يحذف صورة القرص فقط بعد التأكد أن كل بياناتها موجودة في CHD. صور CD تأخذ وقتا أطول وتحتاج مساحة مؤقتة.</sys:String>
     <sys:String x:Key="LocOpt_DeleteSourceExtractionLabel">بعد الاستخراج من CHD</sys:String>
     <sys:String x:Key="LocOpt_DeleteSourceExtractionDescription">يحذف ملف CHD بعد استخراجه والتحقق من الناتج.</sys:String>
     <sys:String x:Key="LocOpt_DeleteSourceBothLabel">بعد التحويل والاستخراج</sys:String>
@@ -1509,6 +1509,13 @@
     <sys:String x:Key="LocBinCueRescue_PrepareFailed">تعذر تجهيز ملفات BIN/CUE للتحويل.</sys:String>
     <sys:String x:Key="LocConversion_Finalizing">جار إنهاء كتابة ملف CHD الناتج.</sys:String>
     <sys:String x:Key="LocConversion_VerifyingCreatedChd">اكتمل التحويل. جار التحقق من ملف CHD الناتج.</sys:String>
+    <sys:String x:Key="LocConversion_ComparingWithSource">جار مقارنة ملف CHD بالملف الأصلي.</sys:String>
+    <sys:String x:Key="LocConversion_SourceKept_Different">اكتمل التحويل، لكن بيانات CHD لا تطابق الأصل. لم يحذف الأصل. حول الملف مرة أخرى.</sys:String>
+    <sys:String x:Key="LocConversion_SourceKept_NotComparable">اكتمل التحويل. لم يحذف الأصل لأن هذه الصيغة لا يمكن مقارنتها بملف CHD.</sys:String>
+    <sys:String x:Key="LocConversion_SourceKept_ExtraDetails">اكتمل التحويل. لم يحذف الأصل لأن ملف المسارات فيه تفاصيل لا يحفظها CHD.</sys:String>
+    <sys:String x:Key="LocConversion_SourceKept_NoSpace">اكتمل التحويل. لم يحذف الأصل لأن المساحة المؤقتة لا تكفي للمقارنة.</sys:String>
+    <sys:String x:Key="LocConversion_SourceKept_Failed">اكتمل التحويل. لم يحذف الأصل لأن المقارنة لم تكتمل.</sys:String>
+    <sys:String x:Key="LocConversion_SourceKept_ArchiveHasOtherFiles">اكتمل التحويل. لم يحذف الأرشيف لأن فيه ملفات أخرى لم تحول.</sys:String>
     <sys:String x:Key="LocConversion_SavingCreatedChd">جار حفظ ملف CHD الناتج.</sys:String>
     <sys:String x:Key="LocConversion_ArchiveSuccess">تم استخراج الأرشيف وتحويل صورة القرص إلى CHD بنجاح.</sys:String>
 

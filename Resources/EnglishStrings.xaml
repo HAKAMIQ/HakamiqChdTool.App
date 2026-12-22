@@ -1374,7 +1374,7 @@ Path:
     <sys:String x:Key="LocOpt_DeleteSourceNoneLabel">No</sys:String>
     <sys:String x:Key="LocOpt_DeleteSourceNoneDescription">The original is kept.</sys:String>
     <sys:String x:Key="LocOpt_DeleteSourceConversionLabel">After converting to CHD</sys:String>
-    <sys:String x:Key="LocOpt_DeleteSourceConversionDescription">Deletes the disc image after the CHD is made and verified.</sys:String>
+    <sys:String x:Key="LocOpt_DeleteSourceConversionDescription">Deletes the disc image only after all its data is found in the CHD. CD images take longer and need temporary space.</sys:String>
     <sys:String x:Key="LocOpt_DeleteSourceExtractionLabel">After extracting a CHD</sys:String>
     <sys:String x:Key="LocOpt_DeleteSourceExtractionDescription">Deletes the CHD after it is extracted and the result verified.</sys:String>
     <sys:String x:Key="LocOpt_DeleteSourceBothLabel">After both</sys:String>
@@ -1515,6 +1515,13 @@ Path:
     <sys:String x:Key="LocBinCueRescue_PrepareFailed">Could not prepare BIN/CUE for conversion.</sys:String>
     <sys:String x:Key="LocConversion_Finalizing">Finalizing the created CHD file.</sys:String>
     <sys:String x:Key="LocConversion_VerifyingCreatedChd">Conversion completed. Verifying the created CHD file.</sys:String>
+    <sys:String x:Key="LocConversion_ComparingWithSource">Comparing the CHD with the original.</sys:String>
+    <sys:String x:Key="LocConversion_SourceKept_Different">Conversion completed, but the CHD data does not match the original. The original was kept. Convert it again.</sys:String>
+    <sys:String x:Key="LocConversion_SourceKept_NotComparable">Conversion completed. The original was kept because this format cannot be compared with a CHD.</sys:String>
+    <sys:String x:Key="LocConversion_SourceKept_ExtraDetails">Conversion completed. The original was kept because its track sheet has details a CHD does not store.</sys:String>
+    <sys:String x:Key="LocConversion_SourceKept_NoSpace">Conversion completed. The original was kept because there is not enough temporary space to compare it.</sys:String>
+    <sys:String x:Key="LocConversion_SourceKept_Failed">Conversion completed. The original was kept because the comparison did not finish.</sys:String>
+    <sys:String x:Key="LocConversion_SourceKept_ArchiveHasOtherFiles">Conversion completed. The archive was kept because it has other files that were not converted.</sys:String>
     <sys:String x:Key="LocConversion_SavingCreatedChd">Saving the created CHD file.</sys:String>
     <sys:String x:Key="LocConversion_ArchiveSuccess">Archive converted to CHD.</sys:String>
 
