@@ -21,6 +21,38 @@ namespace HakamiqChdTool.App.Tests;
 
 internal static partial class Program
 {
+    // Every secondary window with content that shows its layout, for the layout matrix and the screenshots.
+    private static (string Name, Func<Window> Create)[] CreateMatrixFactories(string workDirectory)
+    {
+        return new (string Name, Func<Window> Create)[]
+        {
+            ("About", () => new AboutWindow(new AboutWindowViewModel(AboutInfoFactory.Create(AppMetadata.CreateDefault()), new ExternalLinkService()))),
+            ("ClearLog", () => new ClearTaskLogConfirmationDialog("Title", "Body text for the confirmation dialog.", "Confirm", "Cancel")),
+            ("InterruptedRun", () => new ClearTaskLogConfirmationDialog("Title", "Body text for a question that deletes nothing.", "Add to the list", "Ignore", isDestructive: false)),
+            ("OrphanedCleanup", () => new OrphanedCleanupDialog(OrphanedWorkItemScanResult.Empty, "1.5 GB", "C:/Users/Someone/AppData/Local/Temp/HakamiqChdTool")),
+            ("RedumpNotice", () => new RedumpNoticeDialog("Notice", "A fairly long notice message that has to wrap inside the dialog without being clipped at any size.")),
+            ("Rename", () => new RenameConfirmationDialog(new RenameConfirmationViewModel("Some Game (Europe) (En,Fr,De,Es,It).chd"))),
+            ("Options", () => new OptionsWindow(AppSettings.CreateSafeDefaults())),
+            ("Options-Processing", () => CreateOptionsMatrixWindow(OptionsWindow.ProcessingTabKey)),
+            ("Options-Paths", () => CreateOptionsMatrixWindow(OptionsWindow.PathsTabKey)),
+            ("Options-Redump", () => CreateOptionsMatrixWindow(OptionsWindow.RedumpTabKey)),
+            ("Options-Performance", () => CreateOptionsMatrixWindow(OptionsWindow.PerformanceTabKey)),
+            ("Options-Windows", () => CreateOptionsMatrixWindow(OptionsWindow.WindowsTabKey)),
+            ("Options-Tools", () => CreateOptionsMatrixWindow(OptionsWindow.ExternalToolsTabKey)),
+            ("VerificationResult", () => new VerificationResultDialog(new QueueVerifyView(
+                "Verification result", "The file was verified.", "File", "Some Game (Europe) (En,Fr,De,Es,It).chd",
+                "Status", "Verified", "Details", "All hunks match. SHA-1 matches the CHD header.",
+                "Note", "This does not prove the image equals the original disc.", "Next step", "No action needed.",
+                new ChdProbeReportView("CHD report", [new ChdLogicalProbeReportMetric("Logical size", "700 MiB"), new ChdLogicalProbeReportMetric("Compression", "cdlz, cdzl, cdfl")])))),
+            ("RedumpDetails", () => new RedumpDetailsDialog(new RedumpDetailsDialogViewModel(
+                new TaskQueueItemViewModel(NamedQueueRow("Some Game (Europe) (En,Fr,De,Es,It).chd")), true, new NoCopy(), new NoTimer()))),
+            ("QuickRun", () => CreateQuickRunMatrixWindow(workDirectory)),
+            ("Xbox", CreateXboxMatrixWindow),
+            ("History", () => CreateHistoryMatrixWindow(workDirectory)),
+            ("Recompress", () => CreateRecompressMatrixWindow(workDirectory))
+        };
+    }
+
     // Dialog matrix: every secondary window, both languages, both themes, several work areas that stand in for
     // 100/125/150/200 percent DPI on common displays (the logical work area is the pixel size divided by the scale).
     // Reported per case: clipped buttons/text, enabled controls that cannot take keyboard focus, input controls with
@@ -42,33 +74,7 @@ internal static partial class Program
                 };
                 app.InitializeComponent();
 
-                var factories = new (string Name, Func<Window> Create)[]
-                {
-                    ("About", () => new AboutWindow(new AboutWindowViewModel(AboutInfoFactory.Create(AppMetadata.CreateDefault()), new ExternalLinkService()))),
-                    ("ClearLog", () => new ClearTaskLogConfirmationDialog("Title", "Body text for the confirmation dialog.", "Confirm", "Cancel")),
-                    ("InterruptedRun", () => new ClearTaskLogConfirmationDialog("Title", "Body text for a question that deletes nothing.", "Add to the list", "Ignore", isDestructive: false)),
-                    ("OrphanedCleanup", () => new OrphanedCleanupDialog(OrphanedWorkItemScanResult.Empty, "1.5 GB", "C:/Users/Someone/AppData/Local/Temp/HakamiqChdTool")),
-                    ("RedumpNotice", () => new RedumpNoticeDialog("Notice", "A fairly long notice message that has to wrap inside the dialog without being clipped at any size.")),
-                    ("Rename", () => new RenameConfirmationDialog(new RenameConfirmationViewModel("Some Game (Europe) (En,Fr,De,Es,It).chd"))),
-                    ("Options", () => new OptionsWindow(AppSettings.CreateSafeDefaults())),
-                    ("Options-Processing", () => CreateOptionsMatrixWindow(OptionsWindow.ProcessingTabKey)),
-                    ("Options-Paths", () => CreateOptionsMatrixWindow(OptionsWindow.PathsTabKey)),
-                    ("Options-Redump", () => CreateOptionsMatrixWindow(OptionsWindow.RedumpTabKey)),
-                    ("Options-Performance", () => CreateOptionsMatrixWindow(OptionsWindow.PerformanceTabKey)),
-                    ("Options-Windows", () => CreateOptionsMatrixWindow(OptionsWindow.WindowsTabKey)),
-                    ("Options-Tools", () => CreateOptionsMatrixWindow(OptionsWindow.ExternalToolsTabKey)),
-                    ("VerificationResult", () => new VerificationResultDialog(new QueueVerifyView(
-                        "Verification result", "The file was verified.", "File", "Some Game (Europe) (En,Fr,De,Es,It).chd",
-                        "Status", "Verified", "Details", "All hunks match. SHA-1 matches the CHD header.",
-                        "Note", "This does not prove the image equals the original disc.", "Next step", "No action needed.",
-                        new ChdProbeReportView("CHD report", [new ChdLogicalProbeReportMetric("Logical size", "700 MiB"), new ChdLogicalProbeReportMetric("Compression", "cdlz, cdzl, cdfl")])))),
-                    ("RedumpDetails", () => new RedumpDetailsDialog(new RedumpDetailsDialogViewModel(
-                        new TaskQueueItemViewModel(NamedQueueRow("Some Game (Europe) (En,Fr,De,Es,It).chd")), true, new NoCopy(), new NoTimer()))),
-                    ("QuickRun", () => CreateQuickRunMatrixWindow(workDirectory)),
-                    ("Xbox", CreateXboxMatrixWindow),
-                    ("History", () => CreateHistoryMatrixWindow(workDirectory)),
-                    ("Recompress", () => CreateRecompressMatrixWindow(workDirectory))
-                };
+                (string Name, Func<Window> Create)[] factories = CreateMatrixFactories(workDirectory);
 
                 (double Scale, double W, double H)[] displays =
                 [
