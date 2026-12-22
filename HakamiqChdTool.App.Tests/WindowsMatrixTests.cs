@@ -46,6 +46,7 @@ internal static partial class Program
                 {
                     ("About", () => new AboutWindow(new AboutWindowViewModel(AboutInfoFactory.Create(AppMetadata.CreateDefault()), new ExternalLinkService()))),
                     ("ClearLog", () => new ClearTaskLogConfirmationDialog("Title", "Body text for the confirmation dialog.", "Confirm", "Cancel")),
+                    ("InterruptedRun", () => new ClearTaskLogConfirmationDialog("Title", "Body text for a question that deletes nothing.", "Add to the list", "Ignore", isDestructive: false)),
                     ("OrphanedCleanup", () => new OrphanedCleanupDialog(OrphanedWorkItemScanResult.Empty, "1.5 GB", "C:/Users/Someone/AppData/Local/Temp/HakamiqChdTool")),
                     ("RedumpNotice", () => new RedumpNoticeDialog("Notice", "A fairly long notice message that has to wrap inside the dialog without being clipped at any size.")),
                     ("Rename", () => new RenameConfirmationDialog(new RenameConfirmationViewModel("Some Game (Europe) (En,Fr,De,Es,It).chd"))),

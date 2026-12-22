@@ -66,11 +66,11 @@ internal sealed class HistoryRow
         _ => RecompressTone.Neutral
     };
 
-    /// <summary>Operation, date and duration.</summary>
+    /// <summary>Operation, date and duration. WPF turns a date with hyphens around in Arabic text, so it has slashes.</summary>
     public string SummaryText => string.Join(
         RecompressItem.Separator(_text),
         _text(OperationReport.KindKey(Result.Kind)),
-        BidiText.Words(Result.StartedAt.LocalDateTime.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)),
+        BidiText.Words(Result.StartedAt.LocalDateTime.ToString("yyyy/MM/dd HH:mm", CultureInfo.InvariantCulture)),
         BidiText.Words(RunSummaryCardBuilder.FormatElapsed(Result.Elapsed)));
 
     public string ReasonText => OperationReport.ReasonText(Result, hideFolders: false, _text);
@@ -96,7 +96,7 @@ internal sealed class HistoryRow
         }
     }
 
-    public string AccessibleName => string.Join(". ", new[] { FileName, StateText, SummaryText, ReasonText, SizeText }.Where(static part => part.Length > 0));
+    public string AccessibleName => string.Join(". ", new[] { FileName, StateText, SummaryText, ReasonText, SizeText }.Where(static part => part.Length > 0).Select(static part => part.TrimEnd('.')));
 
     public override string ToString() => AccessibleName;
 }

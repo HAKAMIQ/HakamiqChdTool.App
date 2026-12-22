@@ -311,6 +311,15 @@ internal static partial class Program
                 }
             }
 
+            foreach (System.Text.RegularExpressions.Match date in System.Text.RegularExpressions.Regex.Matches(text, @"\d{4}([/-])\d\d\1\d\d[^\d·]+\d\d:\d\d"))
+            {
+                double[] digits = [.. Enumerable.Range(date.Index, date.Length).Where(i => char.IsAsciiDigit(text[i])).Select(i => Place(i)?.X ?? double.NaN)];
+                if (digits.Zip(digits.Skip(1)).Any(static pair => pair.First <= pair.Second))
+                {
+                    problem = "has a date out of order";
+                }
+            }
+
             foreach (System.Text.RegularExpressions.Match size in System.Text.RegularExpressions.Regex.Matches(text, @"([0-9])\u200E? \u200E?([KMGT]?B)\b"))
             {
                 if (Place(size.Groups[1].Index) is (double number, double numberLine) && Place(size.Groups[2].Index) is (double unit, double unitLine)

@@ -21,7 +21,8 @@ public partial class ClearTaskLogConfirmationDialog : Window
         string title,
         string body,
         string confirmText,
-        string cancelText)
+        string cancelText,
+        bool isDestructive = true)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(title);
         ArgumentException.ThrowIfNullOrWhiteSpace(body);
@@ -37,6 +38,10 @@ public partial class ClearTaskLogConfirmationDialog : Window
             body.Trim(),
             confirmText.Trim(),
             cancelText.Trim());
+        if (!isDestructive)
+        {
+            ConfirmButton.SetResourceReference(StyleProperty, "PrimaryButtonStyle");
+        }
     }
 
     private void ConfirmButton_Click(object sender, RoutedEventArgs e)

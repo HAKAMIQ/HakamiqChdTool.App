@@ -84,7 +84,8 @@ public partial class MainWindow
                 ArabicUi.Get("LocHistory_InterruptedTitle"),
                 ArabicUi.Get("LocHistory_InterruptedBody").Replace("{0}", BidiText.Words(items.Count.ToString(System.Globalization.CultureInfo.InvariantCulture)), StringComparison.Ordinal),
                 ArabicUi.Get("LocHistory_InterruptedAdd"),
-                ArabicUi.Get("LocHistory_InterruptedIgnore"))
+                ArabicUi.Get("LocHistory_InterruptedIgnore"),
+                isDestructive: false)
             {
                 Owner = this
             };

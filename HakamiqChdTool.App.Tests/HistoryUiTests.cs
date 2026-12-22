@@ -61,6 +61,7 @@ internal static partial class Program
             AssertEqual("2.0 KB → 1.0 KB · Verified", Plain(vm.Rows[1].SizeText), "Sizes and the data check are on one line.");
             AssertTrue(Plain(vm.Rows[1].SummaryText).StartsWith("Convert to CHD · 20", StringComparison.Ordinal) && Plain(vm.Rows[1].SummaryText).EndsWith(" · 1:24", StringComparison.Ordinal), "Operation, date and duration: " + Plain(vm.Rows[1].SummaryText));
             AssertTrue(vm.Rows[0].AccessibleName.StartsWith("Game 3.cue. Failed. ", StringComparison.Ordinal), "Screen readers hear the name and the result first.");
+            AssertFalse(vm.Rows.Any(row => row.AccessibleName.Contains("..", StringComparison.Ordinal)), "No doubled full stops: " + vm.Rows[1].AccessibleName);
             AssertEqual("2 Completed · 1 Failed", Plain(vm.SummaryText), "The summary counts what is shown.");
 
             vm.SelectedFilter = vm.FilterOptions.Single(option => option.Value == HistoryFilter.LastRun);
