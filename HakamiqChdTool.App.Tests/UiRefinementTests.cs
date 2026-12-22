@@ -79,6 +79,10 @@ internal static partial class Program
             AssertTrue(LayoutDescendants<TextBlock>(row).Any(text => text.IsVisible && text.ActualHeight > 0 && System.Windows.Data.BindingOperations.GetBinding(text, TextBlock.TextProperty)?.Path.Path == "QueueRowDisplayDetailArabic" && text.Text.Length > 3), language + ": '" + file + "' must show its reason.");
         }
 
+        // A command that cannot be used now has the disabled colour, also in a contrast theme where it is the only difference.
+        Button[] unavailable = [.. LayoutDescendants<Button>(view).Where(static button => button.IsVisible && !button.IsEnabled && LayoutAncestors(button).OfType<Border>().Any(static border => border.Name == "QueueCommands"))];
+        AssertTrue(unavailable.Length > 0 && unavailable.All(button => ReferenceEquals(button.Foreground, window.FindResource("Brush.Text.Disabled"))), language + ": unavailable commands look unavailable.");
+
         // The smallest window keeps every command whole and leaves room for the list, with and without a finished run.
         ComboBox afterRun = LayoutDescendants<ComboBox>(view).First(static box => box.Name == "AfterRunComboBox");
         AssertTrue(afterRun.IsVisible, language + ": the choice is visible at the normal size.");

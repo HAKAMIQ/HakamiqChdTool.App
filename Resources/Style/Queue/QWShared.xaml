@@ -393,8 +393,8 @@
 
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Brush.Control.Fill.Disabled}" />
-                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Brush.Control.Stroke.Default}" />
-                            <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Secondary}" />
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Brush.Border.Subtle}" />
+                            <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Disabled}" />
                             <Setter Property="Cursor" Value="{x:Static input:Cursors.Arrow}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -465,8 +465,8 @@
 
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="Fill" Property="Background" Value="{DynamicResource Brush.Control.Fill.Disabled}" />
-                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Brush.Control.Stroke.Default}" />
-                            <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Secondary}" />
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Brush.Border.Subtle}" />
+                            <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Disabled}" />
                             <Setter Property="Cursor" Value="{x:Static input:Cursors.Arrow}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
@@ -540,8 +540,8 @@
 
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="Bd" Property="Background" Value="{DynamicResource Brush.Control.Fill.Disabled}" />
-                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Brush.Control.Stroke.Default}" />
-                            <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Secondary}" />
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource Brush.Border.Subtle}" />
+                            <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Disabled}" />
                             <Setter Property="Cursor" Value="{x:Static input:Cursors.Arrow}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
