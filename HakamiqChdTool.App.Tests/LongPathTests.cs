@@ -26,14 +26,14 @@ internal static partial class Program
             foreach (string part in new[] { "Some Long Collection Folder Name ", "مجلد طويل لألعاب المجموعة " })
             {
                 string source = root;
-                for (int i = 0; i < 4; i++)
+                for (int i = 0; i < 6; i++)
                 {
                     source = Path.Combine(source, part + new string('n', 50) + i);
                 }
 
                 string cue = CreateCueBin(source, "Game", 0x5A);
                 byte[] data = File.ReadAllBytes(Path.ChangeExtension(cue, ".bin"));
-                AssertTrue(cue.Length > 300, "Test setup: the path is long.");
+                AssertTrue(cue.Length > 400, "Test setup: the path is long; the Arabic one is over the 512 bytes chdman reads per descriptor line.");
                 AppSettings settings = ProofSettings(source);
                 WorkflowExecutionResult converted = RunWorkflow(chdman, settings, cue, TaskActionCodes.ConvertToChd);
                 AssertEqual(QueueItemTerminalOutcome.Healthy, converted.TerminalSuccessOutcome, "The disc converts. Detail=" + converted.StatusDetail);

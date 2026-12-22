@@ -22,6 +22,9 @@ internal sealed class ChdmanInputStage : IDisposable
 {
     private const long MaxDescriptorBytes = 1024 * 1024;
 
+    // chdman reads a descriptor line into 512 bytes; this leaves room for the rest of the line.
+    private const int MaxTrackPathBytes = 440;
+
     private ChdmanInputStage(string directory, IReadOnlyList<string> arguments)
     {
         WorkingDirectory = directory;
@@ -63,7 +66,7 @@ internal sealed class ChdmanInputStage : IDisposable
             {
                 ".cue" => DescribeCue(inputPath),
                 ".gdi" => DescribeGdi(inputPath),
-                ".toc" => TocSheet.Rewrite(inputPath, reference => ResolveTrack(inputPath, reference) is string track ? ConversionPathValidator.ToChdmanPath(track) : null, out misread),
+                ".toc" => TocSheet.Rewrite(inputPath, reference => ResolveTrack(inputPath, reference) is string track ? DescribeTrackPath(track) : null, out misread),
                 ".iso" => DescribeIso(inputPath),
                 _ => null
             };
@@ -130,7 +133,7 @@ internal sealed class ChdmanInputStage : IDisposable
             }
 
             string type = line.TrimEnd()[(line.TrimEnd().LastIndexOfAny([' ', '\t', '"']) + 1)..];
-            text.Append("FILE \"").Append(ConversionPathValidator.ToChdmanPath(track)).Append("\" ").Append(type).Append("\r\n");
+            text.Append("FILE \"").Append(DescribeTrackPath(track)).Append("\" ").Append(type).Append("\r\n");
             any = true;
         }
 
@@ -152,10 +155,18 @@ internal sealed class ChdmanInputStage : IDisposable
                 return null;
             }
 
-            lines[track.LineIndex] = track.Format(ConversionPathValidator.ToChdmanPath(path));
+            lines[track.LineIndex] = track.Format(DescribeTrackPath(path));
         }
 
         return string.Join("\r\n", lines) + "\r\n";
+    }
+
+    /// <summary>The path as chdman can open it. One that is too long for a descriptor line is written by its Windows short name;
+    /// without one it stays as it is, and chdman reports that it cannot open it.</summary>
+    private static string DescribeTrackPath(string path)
+    {
+        string full = ConversionPathValidator.ToChdmanPath(path);
+        return Encoding.UTF8.GetByteCount(full) <= MaxTrackPathBytes ? full : TryGetAsciiShortPath(full) ?? full;
     }
 
     private static string? TryGetAsciiShortPath(string path)
@@ -180,7 +191,7 @@ internal sealed class ChdmanInputStage : IDisposable
             : length % 2352 == 0 && length % 2336 != 0 ? "MODE2/2352"
             : null;
 
-        return type is null ? null : $"FILE \"{ConversionPathValidator.ToChdmanPath(isoPath)}\" BINARY\r\n  TRACK 01 {type}\r\n    INDEX 01 00:00:00\r\n";
+        return type is null ? null : $"FILE \"{DescribeTrackPath(isoPath)}\" BINARY\r\n  TRACK 01 {type}\r\n    INDEX 01 00:00:00\r\n";
     }
 
     // Only files in the descriptor's own folder or below it, the same rule the app applies before conversion.
