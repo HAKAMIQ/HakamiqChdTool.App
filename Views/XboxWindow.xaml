@@ -173,6 +173,7 @@
                                         </Grid.RowDefinitions>
 
                                         <TextBlock Text="{Binding Name}"
+                                                   Foreground="{DynamicResource Brush.Text.Primary}"
                                                    FlowDirection="LeftToRight"
                                                    HorizontalAlignment="Left"
                                                    TextTrimming="CharacterEllipsis"
@@ -216,6 +217,7 @@
                     </Grid.ColumnDefinitions>
 
                     <TextBlock Text="{DynamicResource LocXbox_Format360}"
+                               FontSize="{DynamicResource FontSize.Body}"
                                VerticalAlignment="Center" />
                     <ComboBox x:Name="XboxFormatComboBox"
                               Grid.Column="2"
@@ -237,6 +239,7 @@
 
                     <TextBlock Grid.Row="4"
                                Text="{DynamicResource LocXbox_OutputFolder}"
+                               FontSize="{DynamicResource FontSize.Body}"
                                VerticalAlignment="Center" />
                     <TextBox x:Name="XboxOutputTextBox"
                              Grid.Row="4"

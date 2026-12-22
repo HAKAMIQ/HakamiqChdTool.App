@@ -178,6 +178,7 @@
                                                 <ColumnDefinition Width="Auto" />
                                             </Grid.ColumnDefinitions>
                                             <TextBlock Text="{Binding FileName}"
+                                                       Foreground="{DynamicResource Brush.Text.Primary}"
                                                        FlowDirection="LeftToRight"
                                                        HorizontalAlignment="Left"
                                                        FontWeight="SemiBold"
@@ -257,7 +258,8 @@
                                                      Padding="{DynamicResource Inset.None}"
                                                      MinHeight="0"
                                                      Background="{DynamicResource Brush.Transparent}"
-                                                     Foreground="{DynamicResource Brush.Text.Primary}"
+                                                     FontSize="{DynamicResource FontSize.BodySmall}"
+                                                     Foreground="{DynamicResource Brush.Text.Secondary}"
                                                      TextWrapping="Wrap"
                                                      AutomationProperties.Name="{DynamicResource LocRecompress_OutputFile}" />
                                         </DockPanel>
@@ -288,6 +290,7 @@
                     </Grid.ColumnDefinitions>
 
                     <TextBlock Text="{DynamicResource LocRecompress_Compression}"
+                               FontSize="{DynamicResource FontSize.Body}"
                                VerticalAlignment="Center" />
                     <ComboBox x:Name="RecompressPresetComboBox"
                               Grid.Column="2"
@@ -296,6 +299,8 @@
                               SelectedItem="{Binding SelectedPreset, Mode=TwoWay}"
                               DisplayMemberPath="Label"
                               IsEnabled="{Binding CanEditOptions}"
+                              Width="Auto"
+                              HorizontalAlignment="Stretch"
                               Style="{StaticResource Win11SettingsComboBox}"
                               AutomationProperties.Name="{DynamicResource LocRecompress_Compression}" />
 
@@ -321,6 +326,7 @@
 
                     <TextBlock Grid.Row="6"
                                Text="{DynamicResource LocRecompress_OutputFolder}"
+                               FontSize="{DynamicResource FontSize.Body}"
                                VerticalAlignment="Center" />
                     <TextBox x:Name="RecompressOutputTextBox"
                              Grid.Row="6"

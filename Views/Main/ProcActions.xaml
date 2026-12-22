@@ -260,7 +260,6 @@
             </Grid.RowDefinitions>
 
             <Grid Grid.Row="0"
-                  Margin="{DynamicResource Inset.4.0}"
                   VerticalAlignment="Center">
 
                 <Grid.ColumnDefinitions>
@@ -279,10 +278,10 @@
 
                 <TextBlock Grid.Column="0"
                            Grid.ColumnSpan="3"
-                           HorizontalAlignment="Center"
+                           Margin="{DynamicResource Inset.8.0.0.0}"
+                           HorizontalAlignment="Left"
                            Text="{DynamicResource LocRedump_Tool_Title}"
                            ToolTip="{StaticResource AppTip.ProcActions.1}"
-                           TextAlignment="Center"
                            Style="{StaticResource ProcessingActionsPanelHeaderTitleText}"
                            Foreground="{DynamicResource Brush.Text.Secondary}" />
             </Grid>
@@ -321,9 +320,9 @@
             </Grid.RowDefinitions>
 
             <TextBlock Grid.Row="0"
-                       HorizontalAlignment="Center"
+                       Margin="{DynamicResource Inset.8.0.0.0}"
+                       HorizontalAlignment="Left"
                        Text="{DynamicResource LocRecompress_ToolsTitle}"
-                       TextAlignment="Center"
                        Style="{StaticResource ProcessingActionsPanelHeaderTitleText}"
                        Foreground="{DynamicResource Brush.Text.Secondary}" />
 
@@ -363,9 +362,9 @@
             </Grid.RowDefinitions>
 
             <TextBlock Grid.Row="0"
-                       HorizontalAlignment="Center"
+                       Margin="{DynamicResource Inset.8.0.0.0}"
+                       HorizontalAlignment="Left"
                        Text="{DynamicResource LocXbox_SectionTitle}"
-                       TextAlignment="Center"
                        Style="{StaticResource ProcessingActionsPanelHeaderTitleText}"
                        Foreground="{DynamicResource Brush.Text.Secondary}" />
 

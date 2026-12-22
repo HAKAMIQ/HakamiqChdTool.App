@@ -240,7 +240,7 @@
                                Height="20"
                                HorizontalAlignment="Stretch"
                                VerticalAlignment="Center"
-                               Style="{StaticResource FluentQueueCollapsibleDetailText}"
+                               Style="{StaticResource FluentQueueReasonText}"
                                Text="{Binding QueueRowDisplayDetailArabic, Converter={StaticResource BidiTextConverter}, ConverterParameter=Ui}"
                                TextAlignment="Left"
                                TextWrapping="NoWrap"
@@ -251,8 +251,7 @@
                                NumberSubstitution.Substitution="European"
                                ToolTip="{Binding QueueRowExtendedTooltip}"
                                SnapsToDevicePixels="True"
-                               UseLayoutRounding="True"
-                               Visibility="Collapsed" />
+                               UseLayoutRounding="True" />
 
                     <Grid Grid.Column="2"
                           VerticalAlignment="Center"

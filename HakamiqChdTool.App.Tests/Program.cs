@@ -459,6 +459,8 @@ internal static partial class Program
                 new("List items have names a screen reader can speak", TestListItemsHaveReadableNames),
                 new("Dialogs lay out without clipping across languages, themes and display sizes", () => TestWindowsMatrixLayout(workDirectory)),
                 new("A stopped or unreadable check is never called valid", TestVerificationResultNeedsAFinishedCheck),
+                new("Error text uses the readable error colour", TestErrorTextUsesReadableColour),
+                new("The main window and results show names, states and the list in every size", () => RunIsolatedUiChild("mainwindow-details", workDirectory)),
                 new("Main window lays out and virtualizes 5,000 queue rows", () => TestMainWindowLayoutAndVirtualization(workDirectory)),
                 new("Tray menu rows follow the theme colours", TestTrayMenuRowsFollowTheTheme)
             ];

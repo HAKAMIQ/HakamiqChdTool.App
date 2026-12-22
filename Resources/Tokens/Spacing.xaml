@@ -199,6 +199,7 @@
     <Thickness x:Key="Inset.8.6">8,6</Thickness>
     <Thickness x:Key="Inset.10.4">10,4</Thickness>
     <Thickness x:Key="Inset.10.5">10,5</Thickness>
+    <Thickness x:Key="Inset.10.0">10,0</Thickness>
     <Thickness x:Key="Inset.10.6">10,6</Thickness>
     <Thickness x:Key="Inset.10.8">10,8</Thickness>
     <Thickness x:Key="Inset.12.7">12,7</Thickness>
@@ -242,7 +243,7 @@
     <GridLength x:Key="Grid.OptionsSidebar.Width">208</GridLength>
     <sys:Double x:Key="Grid.Settings.ActionColumn.Width">320</sys:Double>
     <sys:Double x:Key="Options.ComboBox.DropDownMaxHeight">320</sys:Double>
-    <sys:Double x:Key="Layout.Queue.MinHeight">300</sys:Double>
+    <sys:Double x:Key="Queue.AfterRun.Width">208</sys:Double>
     <sys:Double x:Key="Layout.DropHint.MaxWidth">360</sys:Double>
     <sys:Double x:Key="Layout.ToolTip.MaxWidth">420</sys:Double>
     <sys:Double x:Key="Layout.ToolTip.TextMaxWidth">396</sys:Double>

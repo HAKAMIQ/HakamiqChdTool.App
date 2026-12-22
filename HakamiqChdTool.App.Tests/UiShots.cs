@@ -86,7 +86,7 @@ internal static partial class Program
             ArabicUi.Get("LocQueue_VerificationResultDialogTitle"), "", ArabicUi.Get("LocQueue_VerificationResultFileLabel"),
             "لعبة تجريبية طويلة الاسم Some Very Long Game Name - The Complete Edition (Europe) (En,Fr,De,Es,It) (Disc 2).chd",
             ArabicUi.Get("LocHistory_ColumnStatus"), ArabicUi.Get("LocHistory_Status_Failed"), ArabicUi.Get("LocHistory_ColumnReason"), ArabicUi.Get("LocChdVerify_Invalid"),
-            string.Empty, string.Empty, string.Empty, string.Empty, null)));
+            string.Empty, string.Empty, string.Empty, string.Empty, null, QueueVerifyOutcome.Failed)));
         yield return ("History-Empty", () =>
         {
             var history = new OperationHistory(() => Path.Combine(data, "none"), static () => true, static () => 0);
@@ -130,6 +130,40 @@ internal static partial class Program
     // The main window: empty, a queue with every kind of row, a run in progress, a finished run, and its smallest size.
     private static void ShootMainWindow(string data, string output, string language, string suffix)
     {
+        (MainWindow window, QueueRowStore store) = OpenSampleMainWindow(data, language, suffix);
+        FooterStatusStripView footer = LayoutDescendants<FooterStatusStripView>(window).First();
+        footer.SetReady();
+        SaveShot(window, Path.Combine(output, "Main-Empty" + suffix + ".png"));
+
+        store.AppendRange(SampleQueueRows());
+        PumpDispatcher(window.Dispatcher, TimeSpan.FromMilliseconds(300));
+        footer.SetQueuedReady(1, 5);
+        SaveShot(window, Path.Combine(output, "Main-Queue" + suffix + ".png"));
+
+        QueueWorkspaceView view = LayoutDescendants<QueueWorkspaceView>(window).First();
+        view.ShowRunSummary(SampleRunSummary());
+        footer.SetCompleted(3, 1, 1);
+        PumpDispatcher(window.Dispatcher, TimeSpan.FromMilliseconds(200));
+        SaveShot(window, Path.Combine(output, "Main-Result" + suffix + ".png"));
+
+        WindowBackdrop_Constrain(window, new Rect(0, 0, 683, 364));
+        PumpDispatcher(window.Dispatcher, TimeSpan.FromMilliseconds(200));
+        SaveShot(window, Path.Combine(output, "Main-Small" + suffix + ".png"));
+
+        view.HideRunSummary();
+        footer.SetQueuedReady(1, 5);
+        PumpDispatcher(window.Dispatcher, TimeSpan.FromMilliseconds(200));
+        SaveShot(window, Path.Combine(output, "Main-Small-Queue" + suffix + ".png"));
+
+        store.Clear();
+        footer.SetReady();
+        PumpDispatcher(window.Dispatcher, TimeSpan.FromMilliseconds(200));
+        SaveShot(window, Path.Combine(output, "Main-Small-Empty" + suffix + ".png"));
+        window.Close();
+    }
+
+    private static (MainWindow Window, QueueRowStore Store) OpenSampleMainWindow(string data, string language, string suffix)
+    {
         AppSettings settings = AppSettings.CreateSafeDefaults();
         settings.UiLanguage = language;
         settings.Theme = suffix.EndsWith("Dark", StringComparison.Ordinal) ? "Dark" : "Light";
@@ -141,11 +175,11 @@ internal static partial class Program
         window.Loaded -= (RoutedEventHandler)Delegate.CreateDelegate(typeof(RoutedEventHandler), window, typeof(MainWindow).GetMethod("MainWindow_Loaded", BindingFlags.Instance | BindingFlags.NonPublic)!);
         window.WindowStartupLocation = WindowStartupLocation.Manual;
         ShowForShot(window, language);
-        FooterStatusStripView footer = LayoutDescendants<FooterStatusStripView>(window).First();
-        footer.SetReady();
-        SaveShot(window, Path.Combine(output, "Main-Empty" + suffix + ".png"));
+        return (window, (QueueRowStore)typeof(MainWindow).GetField("_queueRowStore", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(window)!);
+    }
 
-        var store = (QueueRowStore)typeof(MainWindow).GetField("_queueRowStore", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(window)!;
+    private static QueueRowData[] SampleQueueRows()
+    {
         static QueueRowData Row(string name, string state, string result = TaskFinalResultCodes.None, string detail = "", double progress = 0, string action = TaskActionCodes.ConvertToChd, long output = 0) => new()
         {
             ItemId = Guid.NewGuid(),
@@ -164,29 +198,14 @@ internal static partial class Program
             OutputBytes = output,
             OutputPath = output > 0 ? @"D:\CHD\" + Path.ChangeExtension(name, ".chd") : string.Empty
         };
-        store.AppendRange(
+        return
         [
             Row("Some Game (Europe) (En,Fr,De,Es,It).iso", TaskQueueStateCodes.Completed, TaskFinalResultCodes.Healthy, "LocConversion_Success", 100, output: 402_653_184),
-            Row("لعبة عربية (Disc 1).cue", TaskQueueStateCodes.Converting, detail: "LocStatus_Converting", progress: 42),
+            Row("لعبة عربية (Disc 1).cue", TaskQueueStateCodes.Converting, detail: "LocStatus_ConvertingSource", progress: 42),
             Row("Broken Disc (USA).iso", TaskQueueStateCodes.Failed, TaskFinalResultCodes.FailedConvert, "LocConversion_Failed", 100),
             Row("Already There (Japan).iso", TaskQueueStateCodes.Skipped, TaskFinalResultCodes.SkippedExists, "LocStatus_FinalOutputExists", 100),
             Row("A Very Long Game Name - The Complete Collectors Edition With Every Extra (Europe) (En,Fr,De,Es,It,Nl,Pt,Sv,No,Da) (Rev 2).iso", TaskQueueStateCodes.Pending)
-        ]);
-        PumpDispatcher(window.Dispatcher, TimeSpan.FromMilliseconds(300));
-        footer.SetQueuedReady(1, 5);
-        SaveShot(window, Path.Combine(output, "Main-Queue" + suffix + ".png"));
-
-        QueueWorkspaceView view = LayoutDescendants<QueueWorkspaceView>(window).First();
-        view.ShowRunSummary(SampleRunSummary());
-        footer.SetCompleted(3, 1, 1);
-        PumpDispatcher(window.Dispatcher, TimeSpan.FromMilliseconds(200));
-        SaveShot(window, Path.Combine(output, "Main-Result" + suffix + ".png"));
-
-        WindowBackdrop_Constrain(window, new Rect(0, 0, 683, 364));
-        PumpDispatcher(window.Dispatcher, TimeSpan.FromMilliseconds(200));
-        SaveShot(window, Path.Combine(output, "Main-Small" + suffix + ".png"));
-        store.Clear();
-        window.Close();
+        ];
     }
 
     private static RunSummaryCard SampleRunSummary()

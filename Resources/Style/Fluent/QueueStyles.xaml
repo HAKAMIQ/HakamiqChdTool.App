@@ -98,7 +98,7 @@
         <Setter Property="FontFamily" Value="{DynamicResource FontFamily.Base}" />
         <Setter Property="FontSize" Value="{DynamicResource FontSize.Caption}" />
         <Setter Property="FontWeight" Value="{DynamicResource FontWeight.SemiBold}" />
-        <Setter Property="Foreground" Value="{DynamicResource Brush.Accent}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.Accent.Text}" />
         <Setter Property="Text" Value="•••" />
         <Setter Property="TextAlignment" Value="Center" />
         <Setter Property="FlowDirection" Value="LeftToRight" />
@@ -134,29 +134,9 @@
                 <Setter Property="Background" Value="{DynamicResource ActiveBadgeBrush}" />
             </DataTrigger>
 
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding QueueRowDisplayState}" Value="Completed" />
-                    <Condition Binding="{Binding QueueRowDisplayFinalResult}" Value="Healthy" />
-                </MultiDataTrigger.Conditions>
+            <DataTrigger Binding="{Binding QueueRowDisplayState}" Value="Completed">
                 <Setter Property="Background" Value="{DynamicResource SuccessBadgeBrush}" />
-            </MultiDataTrigger>
-
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding QueueRowDisplayState}" Value="Completed" />
-                    <Condition Binding="{Binding QueueRowDisplayFinalResult}" Value="Moved" />
-                </MultiDataTrigger.Conditions>
-                <Setter Property="Background" Value="{DynamicResource SuccessBadgeBrush}" />
-            </MultiDataTrigger>
-
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding QueueRowDisplayState}" Value="Completed" />
-                    <Condition Binding="{Binding QueueRowDisplayFinalResult}" Value="Extracted" />
-                </MultiDataTrigger.Conditions>
-                <Setter Property="Background" Value="{DynamicResource SuccessBadgeBrush}" />
-            </MultiDataTrigger>
+            </DataTrigger>
 
             <DataTrigger Binding="{Binding QueueRowDisplayState}" Value="Failed">
                 <Setter Property="Background" Value="{DynamicResource ErrorBadgeBrush}" />
@@ -167,10 +147,6 @@
             </DataTrigger>
 
             <DataTrigger Binding="{Binding QueueRowDisplayState}" Value="Skipped">
-                <Setter Property="Background" Value="{DynamicResource WarningBadgeBrush}" />
-            </DataTrigger>
-
-            <DataTrigger Binding="{Binding QueueRowDisplayFinalResult}" Value="SkippedExists">
                 <Setter Property="Background" Value="{DynamicResource WarningBadgeBrush}" />
             </DataTrigger>
 
@@ -210,29 +186,9 @@
                 <Setter Property="Foreground" Value="{DynamicResource ActiveBadgeForegroundBrush}" />
             </DataTrigger>
 
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding QueueRowDisplayState}" Value="Completed" />
-                    <Condition Binding="{Binding QueueRowDisplayFinalResult}" Value="Healthy" />
-                </MultiDataTrigger.Conditions>
+            <DataTrigger Binding="{Binding QueueRowDisplayState}" Value="Completed">
                 <Setter Property="Foreground" Value="{DynamicResource SuccessBadgeForegroundBrush}" />
-            </MultiDataTrigger>
-
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding QueueRowDisplayState}" Value="Completed" />
-                    <Condition Binding="{Binding QueueRowDisplayFinalResult}" Value="Moved" />
-                </MultiDataTrigger.Conditions>
-                <Setter Property="Foreground" Value="{DynamicResource SuccessBadgeForegroundBrush}" />
-            </MultiDataTrigger>
-
-            <MultiDataTrigger>
-                <MultiDataTrigger.Conditions>
-                    <Condition Binding="{Binding QueueRowDisplayState}" Value="Completed" />
-                    <Condition Binding="{Binding QueueRowDisplayFinalResult}" Value="Extracted" />
-                </MultiDataTrigger.Conditions>
-                <Setter Property="Foreground" Value="{DynamicResource SuccessBadgeForegroundBrush}" />
-            </MultiDataTrigger>
+            </DataTrigger>
 
             <DataTrigger Binding="{Binding QueueRowDisplayState}" Value="Failed">
                 <Setter Property="Foreground" Value="{DynamicResource ErrorBadgeForegroundBrush}" />
@@ -243,10 +199,6 @@
             </DataTrigger>
 
             <DataTrigger Binding="{Binding QueueRowDisplayState}" Value="Skipped">
-                <Setter Property="Foreground" Value="{DynamicResource WarningBadgeForegroundBrush}" />
-            </DataTrigger>
-
-            <DataTrigger Binding="{Binding QueueRowDisplayFinalResult}" Value="SkippedExists">
                 <Setter Property="Foreground" Value="{DynamicResource WarningBadgeForegroundBrush}" />
             </DataTrigger>
 

@@ -148,6 +148,52 @@
                         Value="CharacterEllipsis" />
             </Style>
 
+            <!-- The result in one look: colour and icon beside the words. -->
+            <Style x:Key="VerificationResultDialog.OutcomeText"
+                   TargetType="{x:Type TextBlock}"
+                   BasedOn="{StaticResource VerificationResultDialog.ValueText}">
+                <Setter Property="FontSize"
+                        Value="{DynamicResource FontSize.BodyStrong}" />
+                <Setter Property="Foreground"
+                        Value="{DynamicResource Brush.Success}" />
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Outcome, Mode=OneWay}"
+                                 Value="Unconfirmed">
+                        <Setter Property="Foreground"
+                                Value="{DynamicResource Brush.Text.Primary}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Outcome, Mode=OneWay}"
+                                 Value="Failed">
+                        <Setter Property="Foreground"
+                                Value="{DynamicResource Brush.Error}" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="VerificationResultDialog.OutcomeIcon"
+                   TargetType="{x:Type Path}">
+                <Setter Property="Data"
+                        Value="{StaticResource Icon.Success}" />
+                <Setter Property="Fill"
+                        Value="{DynamicResource Brush.Success}" />
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Outcome, Mode=OneWay}"
+                                 Value="Unconfirmed">
+                        <Setter Property="Data"
+                                Value="{StaticResource Icon.Info}" />
+                        <Setter Property="Fill"
+                                Value="{DynamicResource Brush.Accent.Text}" />
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Outcome, Mode=OneWay}"
+                                 Value="Failed">
+                        <Setter Property="Data"
+                                Value="{StaticResource Icon.Error}" />
+                        <Setter Property="Fill"
+                                Value="{DynamicResource Brush.Error}" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
             <!-- Selectable value (copy with the mouse or Ctrl+C). A value longer than the dialog scrolls; the tooltip shows all of it. -->
             <Style x:Key="VerificationResultDialog.TechnicalValue"
                    TargetType="{x:Type hk:HkTechnicalText}">
@@ -162,7 +208,7 @@
                 <Setter Property="FlowDirection"
                         Value="{DynamicResource TechnicalText.FlowDirection}" />
                 <Setter Property="HorizontalAlignment"
-                        Value="Stretch" />
+                        Value="Left" />
                 <Setter Property="Foreground"
                         Value="{DynamicResource Brush.Text.Primary}" />
                 <!-- The library's default style would load its whole theme when the first dialog opens; this template needs none of it. -->
@@ -355,10 +401,19 @@
                                            Text="{Binding StatusLabel, Mode=OneWay}"
                                            Style="{StaticResource VerificationResultDialog.LabelText}" />
 
-                                <TextBlock x:Name="ResultStatusValue"
-                                           Grid.Row="2"
-                                           Text="{Binding Status, Mode=OneWay}"
-                                           Style="{StaticResource VerificationResultDialog.ValueText}" />
+                                <DockPanel Grid.Row="2">
+                                    <Path DockPanel.Dock="Left"
+                                          Width="{DynamicResource Space.16}"
+                                          Height="{DynamicResource Space.16}"
+                                          Margin="{DynamicResource Inset.0.0.6.0}"
+                                          VerticalAlignment="Center"
+                                          FlowDirection="LeftToRight"
+                                          Stretch="Uniform"
+                                          Style="{StaticResource VerificationResultDialog.OutcomeIcon}" />
+                                    <TextBlock x:Name="ResultStatusValue"
+                                               Text="{Binding Status, Mode=OneWay}"
+                                               Style="{StaticResource VerificationResultDialog.OutcomeText}" />
+                                </DockPanel>
                             </hk:HkRegion>
                         </Border>
 

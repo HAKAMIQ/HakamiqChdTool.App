@@ -352,7 +352,7 @@
                     <TextBlock Grid.Row="1" Grid.ColumnSpan="5"
                                Margin="{DynamicResource Inset.0.8.0.0}"
                                Text="{Binding ErrorText}"
-                               Foreground="{DynamicResource Brush.Error.Foreground}"
+                               Foreground="{DynamicResource Brush.Error}"
                                TextWrapping="Wrap"
                                Visibility="{Binding ErrorText, Converter={StaticResource NullOrEmptyToVisibilityConverter}}"
                                Style="{StaticResource Text.Body}" />
@@ -440,6 +440,24 @@
                             </DataGridTextColumn>
                         </DataGrid.Columns>
                     </DataGrid>
+
+                    <TextBlock Grid.Row="2" Grid.Column="0"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               IsHitTestVisible="False"
+                               Text="{DynamicResource LocLib_Results_Empty}"
+                               Foreground="{DynamicResource Brush.Text.Secondary}">
+                        <TextBlock.Style>
+                            <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Text.Body}">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Rows.Count}" Value="0">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
 
                     <!-- Details -->
                     <Border Grid.Row="0" Grid.Column="2" Grid.RowSpan="3"

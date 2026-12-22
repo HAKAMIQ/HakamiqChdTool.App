@@ -135,6 +135,7 @@
                                     </Grid.RowDefinitions>
 
                                     <TextBlock Text="{Binding FileName}"
+                                               Foreground="{DynamicResource Brush.Text.Primary}"
                                                FlowDirection="LeftToRight"
                                                HorizontalAlignment="Left"
                                                TextTrimming="CharacterEllipsis"

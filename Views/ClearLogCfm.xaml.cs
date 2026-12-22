@@ -41,6 +41,8 @@ public partial class ClearTaskLogConfirmationDialog : Window
         if (!isDestructive)
         {
             ConfirmButton.SetResourceReference(StyleProperty, "PrimaryButtonStyle");
+            MessageIcon.SetResourceReference(System.Windows.Shapes.Path.DataProperty, "Icon.Info");
+            MessageIcon.SetResourceReference(System.Windows.Shapes.Shape.FillProperty, "Brush.Accent.Text");
         }
     }
 

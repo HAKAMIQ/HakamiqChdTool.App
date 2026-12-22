@@ -89,6 +89,9 @@ internal static partial class Program
                 case "windows-matrix":
                     RunWindowsMatrixLayout(workDirectory);
                     return 0;
+                case "mainwindow-details":
+                    RunMainWindowDetails(workDirectory);
+                    return 0;
                 case "shots":
                     RunScreenshots(workDirectory);
                     return 0;

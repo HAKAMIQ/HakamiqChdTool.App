@@ -17,10 +17,13 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="{DynamicResource Grid.Space.14}" />
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="{DynamicResource Grid.Space.6}" />
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <Border Grid.Row="0"
+        <Border x:Name="EmptyIcon"
+                Grid.Row="0"
                 Width="{DynamicResource Space.56}"
                 Height="{DynamicResource Space.56}"
                 HorizontalAlignment="Center"
@@ -87,14 +90,11 @@
                    Foreground="{DynamicResource Brush.Text.Primary}"
                    TextAlignment="Center"
                    TextWrapping="Wrap"
-                   TextTrimming="None"
-                   ToolTipService.ShowDuration="{DynamicResource ToolTip.ShowDuration.Long}">
+                   TextTrimming="None">
 
             <TextBlock.Style>
                 <Style TargetType="{x:Type TextBlock}">
                     <Setter Property="Text"
-                            Value="{DynamicResource LocUi_DropZone_Convert}" />
-                    <Setter Property="ToolTip"
                             Value="{DynamicResource LocUi_DropZone_Convert}" />
 
                     <Style.Triggers>
@@ -102,15 +102,11 @@
                                      Value="Extract">
                             <Setter Property="Text"
                                     Value="{DynamicResource LocUi_DropZone_Extract}" />
-                            <Setter Property="ToolTip"
-                                    Value="{DynamicResource LocUi_DropZone_Extract}" />
                         </DataTrigger>
 
                         <DataTrigger Binding="{Binding OperationModeKey, ElementName=QueueEmptyStateRoot}"
                                      Value="Verify">
                             <Setter Property="Text"
-                                    Value="{DynamicResource LocUi_DropZone_Verify}" />
-                            <Setter Property="ToolTip"
                                     Value="{DynamicResource LocUi_DropZone_Verify}" />
                         </DataTrigger>
 
@@ -118,25 +114,66 @@
                                      Value="ScanConvert">
                             <Setter Property="Text"
                                     Value="{DynamicResource LocUi_DropZone_ScanConvert}" />
-                            <Setter Property="ToolTip"
-                                    Value="{DynamicResource LocUi_DropZone_ScanConvert}" />
                         </DataTrigger>
 
                         <DataTrigger Binding="{Binding OperationModeKey, ElementName=QueueEmptyStateRoot}"
                                      Value="ScanExtract">
                             <Setter Property="Text"
                                     Value="{DynamicResource LocUi_DropZone_ScanExtract}" />
-                            <Setter Property="ToolTip"
-                                    Value="{DynamicResource LocUi_DropZone_ScanExtract}" />
                         </DataTrigger>
                     </Style.Triggers>
                 </Style>
             </TextBlock.Style>
         </TextBlock>
+
+        <TextBlock x:Name="QueueEmptyNote"
+                   Grid.Row="4"
+                   MaxWidth="420"
+                   Margin="{DynamicResource Inset.16.0}"
+                   HorizontalAlignment="Center"
+                   FontFamily="{DynamicResource FontFamily.Text}"
+                   FontSize="{DynamicResource FontSize.Body}"
+                   Foreground="{DynamicResource Brush.Text.Secondary}"
+                   TextAlignment="Center"
+                   TextWrapping="Wrap">
+            <TextBlock.Style>
+                <Style TargetType="{x:Type TextBlock}">
+                    <Setter Property="Text"
+                            Value="{DynamicResource LocUi_DropZone_ConvertNote}" />
+
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding OperationModeKey, ElementName=QueueEmptyStateRoot}"
+                                     Value="Extract">
+                            <Setter Property="Text"
+                                    Value="{DynamicResource LocUi_DropZone_ExtractNote}" />
+                        </DataTrigger>
+
+                        <DataTrigger Binding="{Binding OperationModeKey, ElementName=QueueEmptyStateRoot}"
+                                     Value="Verify">
+                            <Setter Property="Text"
+                                    Value="{DynamicResource LocUi_DropZone_VerifyNote}" />
+                        </DataTrigger>
+
+                        <DataTrigger Binding="{Binding OperationModeKey, ElementName=QueueEmptyStateRoot}"
+                                     Value="ScanConvert">
+                            <Setter Property="Visibility"
+                                    Value="Collapsed" />
+                        </DataTrigger>
+
+                        <DataTrigger Binding="{Binding OperationModeKey, ElementName=QueueEmptyStateRoot}"
+                                     Value="ScanExtract">
+                            <Setter Property="Visibility"
+                                    Value="Collapsed" />
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </TextBlock.Style>
+        </TextBlock>
+
         <!-- Format names are technical values: a separate left-to-right block keeps their order on
              every wrapped line (WPF bidi reorders a Latin list that wraps inside Arabic text). -->
         <TextBlock x:Name="QueueEmptyConvertFormats"
-                   Grid.Row="3"
+                   Grid.Row="5"
                    MaxWidth="420"
                    Margin="{DynamicResource Inset.16.0}"
                    HorizontalAlignment="Center"
@@ -177,5 +214,6 @@
                     </Style.Triggers>
                 </Style>
             </TextBlock.Style>
-        </TextBlock>    </Grid>
+        </TextBlock>
+    </Grid>
 </UserControl>

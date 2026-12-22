@@ -58,7 +58,7 @@
                            FontFamily="{DynamicResource FontFamily.Mono}"
                            FontSize="{DynamicResource FontSize.Caption}"
                            FontWeight="{DynamicResource FontWeight.SemiBold}"
-                           Foreground="{DynamicResource Brush.Progress.Fill}"
+                           Foreground="{DynamicResource Brush.Accent.Text}"
                            Text="{Binding ProgressPercentDisplay, Converter={StaticResource BidiTextConverter}, ConverterParameter=Technical}"
                            TextAlignment="{DynamicResource TechnicalText.TextAlignment}"
                            TextWrapping="NoWrap"

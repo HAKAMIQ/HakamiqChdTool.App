@@ -39,6 +39,7 @@
                     BorderThickness="1"
                     CornerRadius="{DynamicResource Radius.Control.Large}"
                     AutomationProperties.AutomationId="RunSummaryBar"
+                    ToolTip="{Binding Text, ElementName=RunSummaryMessageText}"
                     AutomationProperties.LiveSetting="Polite"
                     AutomationProperties.Name="{Binding Text, ElementName=RunSummaryTitleText}">
                 <Grid>
@@ -92,6 +93,7 @@
                             Grid.Column="6"
                             Width="32"
                             Height="32"
+                            MinWidth="0"
                             VerticalAlignment="Center"
                             Click="RunSummaryCloseButton_Click"
                             Style="{StaticResource TransparentButtonStyle}"
@@ -111,7 +113,7 @@
 
             <Grid x:Name="QueueHostSurface"
                   Grid.Row="2"
-                  MinHeight="{DynamicResource Layout.Queue.MinHeight}"
+                  SizeChanged="QueueHostSurface_SizeChanged"
                   Background="{DynamicResource Brush.Layer.Canvas}"
                   ClipToBounds="True">
 
@@ -167,7 +169,8 @@
                             </Style>
                         </Border.Style>
 
-                        <main:QueueEmptyStateView OperationModeKey="{Binding OperationModeKey, ElementName=QueueWorkspaceRoot}" />
+                        <main:QueueEmptyStateView x:Name="EmptyState"
+                                                  OperationModeKey="{Binding OperationModeKey, ElementName=QueueWorkspaceRoot}" />
                     </Border>
                 </Grid>
 
@@ -186,19 +189,26 @@
                     BorderBrush="{DynamicResource Brush.Border.Subtle}"
                     BorderThickness="{DynamicResource Inset.0.1.0.0}">
 
-                <Grid>
+                <Grid x:Name="CommandBar"
+                      SizeChanged="CommandBar_SizeChanged">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="{DynamicResource Grid.Space.8}" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
 
                     <ComboBox x:Name="AfterRunComboBox"
+                              Grid.Row="0"
                               Grid.Column="0"
                               HorizontalAlignment="Left"
                               VerticalAlignment="Center"
-                              MinWidth="150"
+                              Width="{DynamicResource Queue.AfterRun.Width}"
                               MinHeight="32"
+                              FontSize="{DynamicResource FontSize.BodySmall}"
                               SelectedIndex="0"
                               ToolTip="{DynamicResource LocAfterRun_Tip}"
                               AutomationProperties.AutomationId="AfterRunComboBox"
@@ -208,8 +218,10 @@
                         <ComboBoxItem Tag="Shutdown" Content="{DynamicResource LocAfterRun_Shutdown}" />
                     </ComboBox>
 
-                    <Border Grid.Column="2"
-                            HorizontalAlignment="Center"
+                    <Border x:Name="QueueCommands"
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            HorizontalAlignment="Right"
                             VerticalAlignment="Center"
                             Padding="{DynamicResource Inset.None}"
                             Background="{DynamicResource Brush.Transparent}"

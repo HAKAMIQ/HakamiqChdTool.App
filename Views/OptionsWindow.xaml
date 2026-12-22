@@ -338,7 +338,7 @@
                                    VerticalAlignment="Center"
                                    IsHitTestVisible="False"
                                    FontSize="{DynamicResource FontSize.Caption}"
-                                   Foreground="{DynamicResource Brush.Error.Foreground}"
+                                   Foreground="{DynamicResource Brush.Error}"
                                    Visibility="{Binding SearchHasNoResults, Converter={StaticResource BooleanToVisibilityConverter}}" />
                     </Grid>
                     <Button Grid.Column="3"

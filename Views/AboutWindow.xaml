@@ -567,7 +567,7 @@
                     <TextBlock Grid.Column="0"
                                VerticalAlignment="Center"
                                Text="{Binding LastErrorMessage, Mode=OneWay}"
-                               Foreground="{DynamicResource Brush.Error.Foreground}"
+                               Foreground="{DynamicResource Brush.Error}"
                                TextWrapping="Wrap"
                                TextTrimming="CharacterEllipsis"
                                Style="{StaticResource Text.Caption}" />

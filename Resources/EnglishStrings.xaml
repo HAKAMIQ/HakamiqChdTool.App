@@ -75,7 +75,7 @@
     <sys:String x:Key="LocSidebar_AfterSuccess_TempOnly">Delete temporary files</sys:String>
     <sys:String x:Key="LocSidebar_AfterSuccess_FailedCleanup">Delete failed output files</sys:String>
     <sys:String x:Key="LocSidebar_AfterSuccess_TempAndFailed">Delete temporary and failed output files</sys:String>
-    <sys:String x:Key="LocSidebar_SessionHint">Paths, verification, and engine settings are in Advanced options.</sys:String>
+    <sys:String x:Key="LocSidebar_SessionHint">Paths, verification, and engine settings are in Settings.</sys:String>
     <sys:String x:Key="LocFooter_TelemetrySpeedLabel">Speed</sys:String>
     <sys:String x:Key="LocFooter_TelemetryEtaLabel">Remaining</sys:String>
     <sys:String x:Key="LocUi_Stats_TotalFiles">Total files</sys:String>
@@ -89,10 +89,13 @@
     <sys:String x:Key="LocUi_PlaceholderDash">—</sys:String>
     <sys:String x:Key="LocUi_DropZone_Line1">Select an operation mode to show supported files.</sys:String>
     <sys:String x:Key="LocUi_DropZone_Line2">Drop files here, or select Add files or Add folder.</sys:String>
-    <sys:String x:Key="LocUi_DropZone_Convert">Add files or drop them here to convert to CHD.&#x0A;Supported formats:</sys:String>
+    <sys:String x:Key="LocUi_DropZone_Convert">Add files or drop them here to convert to CHD.</sys:String>
+    <sys:String x:Key="LocUi_DropZone_ConvertNote">Supported formats:</sys:String>
     <sys:String x:Key="LocUi_DropZone_ConvertFormats">ISO, CSO, ZSO, CUE/&#x2060;BIN, GDI, TOC, NRG, CCD, MDS, ECM, IMG/&#x2060;HDD, ZIP, 7Z, RAR</sys:String>
-    <sys:String x:Key="LocUi_DropZone_Extract">Add CHD files or drop them here for extraction.&#x0A;CDs are extracted to CUE + BIN, and DVDs to ISO.</sys:String>
-    <sys:String x:Key="LocUi_DropZone_Verify">Add CHD files or drop them here to verify their integrity.&#x0A;Verifies the CHD file without extracting its contents.</sys:String>
+    <sys:String x:Key="LocUi_DropZone_Extract">Add CHD files or drop them here for extraction.</sys:String>
+    <sys:String x:Key="LocUi_DropZone_ExtractNote">CDs are extracted to CUE + BIN, and DVDs to ISO.</sys:String>
+    <sys:String x:Key="LocUi_DropZone_Verify">Add CHD files or drop them here to verify their integrity.</sys:String>
+    <sys:String x:Key="LocUi_DropZone_VerifyNote">Verifies the CHD file without extracting its contents.</sys:String>
     <sys:String x:Key="LocUi_DropZone_ScanConvert">Select a folder to scan CUE, GDI, ISO, and supported archive files, then convert valid disc images to CHD.</sys:String>
     <sys:String x:Key="LocUi_DropZone_ScanExtract">Select a folder to scan CHD files and extract supported items.</sys:String>
     <sys:String x:Key="LocUi_DropZone_ActionHint">Drop files here, or select Add files or Add folder.</sys:String>
@@ -120,7 +123,7 @@
     <sys:String x:Key="LocIntegrity_Scanning">Checking...</sys:String>
     <sys:String x:Key="LocIntegrity_NoDatabase">Database unavailable</sys:String>
     <sys:String x:Key="LocIntegrity_ErrorGeneric">Error</sys:String>
-    <sys:String x:Key="LocIntegrity_DeepVerifyDisabledHint">Deep verification is not turned on in Advanced options.</sys:String>
+    <sys:String x:Key="LocIntegrity_DeepVerifyDisabledHint">Deep verification is not turned on in Settings.</sys:String>
     <sys:String x:Key="LocIntegrity_NoDatHint">Choose a Redump DAT folder first.</sys:String>
     <sys:String x:Key="LocIntegrity_CancelledDetail">Operation canceled.</sys:String>
 
@@ -190,7 +193,7 @@
     <sys:String x:Key="LocUi_Mode_Extract">Extract from CHD</sys:String>
     <sys:String x:Key="LocUi_Mode_Verify">Verify CHD</sys:String>
     <sys:String x:Key="LocUi_Mode_IncludeSubfolders">Include subfolders when adding a folder</sys:String>
-    <sys:String x:Key="LocUi_Mode_IncludeSubfolders_Tooltip">When this is turned on, Add folder includes files from subfolders. You can change this in Advanced options.</sys:String>
+    <sys:String x:Key="LocUi_Mode_IncludeSubfolders_Tooltip">When this is turned on, Add folder includes files from subfolders. You can change this in Settings.</sys:String>
     <sys:String x:Key="LocUi_Mode_ScanConvert">Legacy compatibility mode: scan then convert</sys:String>
     <sys:String x:Key="LocUi_Mode_ScanExtract">Legacy compatibility mode: scan then extract</sys:String>
     <sys:String x:Key="LocUi_Mode_Convert_Tooltip">Accepts ISO, CUE, and GDI files directly. ZIP, RAR, and 7Z archives are supported only when they contain one convertible disc image with its required companion files.</sys:String>
@@ -287,9 +290,7 @@
     <sys:String x:Key="LocFooter_StoppedByUser">Processing stopped</sys:String>
     <sys:String x:Key="LocFooterFmt_QueuedReady">{0} / {1}</sys:String>
     <sys:String x:Key="LocFooterFmt_Processing">Task {0} of {1}: {2}</sys:String>
-    <sys:String x:Key="LocFooterFmt_Completed">Processing completed — Succeeded: {0} • Failed: {1} • Skipped: {2}</sys:String>
-    <sys:String x:Key="LocFooterFmt_CompletedWithErrors">Processing completed with errors — Succeeded: {0} • Failed: {1} • Skipped: {2}</sys:String>
-    <sys:String x:Key="LocFooterFmt_Failed">Processing failed — Succeeded: {0} • Failed: {1} • Skipped: {2}</sys:String>
+    <sys:String x:Key="LocFooterFmt_Completed">Succeeded: {0} • Failed: {1} • Skipped: {2}</sys:String>
 
     <sys:String x:Key="LocFmt_FooterQueueStats">Waiting: {0} • Running: {1} • Completed: {2} • Failed: {3} • Skipped: {4}</sys:String>
     <sys:String x:Key="LocFmt_ToolbarQueueStats">Tasks: {0} • Waiting: {1} • Running: {2} • Completed: {3} • Failed: {4} • Skipped: {5}</sys:String>
@@ -1346,7 +1347,7 @@ Path:
     <sys:String x:Key="LocCommon_Cancel">Cancel</sys:String>
     <sys:String x:Key="LocCommon_Apply">Apply</sys:String>
 
-    <sys:String x:Key="LocOptions_WindowTitle">Advanced options</sys:String>
+    <sys:String x:Key="LocOptions_WindowTitle">Settings</sys:String>
     <sys:String x:Key="LocOptions_TabPaths">&#x2066;General&#x2069;</sys:String>
     <sys:String x:Key="LocOptions_TabRedump">&#x2066;Redump&#x2069;</sys:String>
     <sys:String x:Key="LocOptions_TabProcessing">&#x2066;Conversion&#x2069;</sys:String>
@@ -1668,7 +1669,7 @@ Path:
     <sys:String x:Key="LocRedumpDetails_UnnamedFile">Unnamed file</sys:String>
 
     <sys:String x:Key="LocRedumpDetails_DefaultNotesNone">No additional notes.</sys:String>
-    <sys:String x:Key="LocRedumpDetails_DefaultNotesNoDatabase">Load or import the local Redump database from Advanced options, then scan again.</sys:String>
+    <sys:String x:Key="LocRedumpDetails_DefaultNotesNoDatabase">Load or import the local Redump database from Settings, then scan again.</sys:String>
 
     <sys:String x:Key="LocRedumpDetails_StatusNoteMatched">This item matches the local Redump database. Review the standard name and hashes.</sys:String>
     <sys:String x:Key="LocRedumpDetails_StatusNotePartial">Only a partial match was found. Review the related files or the CUE/GDI file.</sys:String>
@@ -1792,7 +1793,7 @@ Path:
 
     <sys:String x:Key="LocRedumpAutoSync_StartedFooter">Updating the Redump database in the background...</sys:String>
     <sys:String x:Key="LocRedumpAutoSync_CompletedFooter">Redump database updated in the background. Imported systems: {0}.</sys:String>
-    <sys:String x:Key="LocRedumpAutoSync_FailedFooter">Could not update the Redump database in the background. You can update it manually from Advanced options.</sys:String>
+    <sys:String x:Key="LocRedumpAutoSync_FailedFooter">Could not update the Redump database in the background. You can update it manually from Settings.</sys:String>
     <sys:String x:Key="LocRedumpAutoSync_SkippedRecentFooter">Redump update was skipped because the database was synced recently.</sys:String>
 
     <sys:String x:Key="LocFmt_M3uGeneratedFooter">Created {0} M3U playlist(s) for multi-disc games.</sys:String>
@@ -2029,6 +2030,7 @@ Path:
     <sys:String x:Key="LocLib_Col_Conflicts">Conflicts</sys:String>
     <sys:String x:Key="LocLib_Detail_Title">Details</sys:String>
     <sys:String x:Key="LocLib_Detail_Select">Select a result to see its details.</sys:String>
+    <sys:String x:Key="LocLib_Results_Empty">No results to show.</sys:String>
     <sys:String x:Key="LocLib_Detail_Game">DAT game</sys:String>
     <sys:String x:Key="LocLib_Detail_Platform">Platform</sys:String>
     <sys:String x:Key="LocLib_Detail_Region">Region</sys:String>

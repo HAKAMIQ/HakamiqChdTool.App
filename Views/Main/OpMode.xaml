@@ -313,7 +313,6 @@
             </Grid.RowDefinitions>
 
             <Grid Grid.Row="0"
-                  Margin="{DynamicResource Inset.4.0}"
                   VerticalAlignment="Center">
 
                 <Grid.ColumnDefinitions>
@@ -332,9 +331,9 @@
 
                 <TextBlock Grid.Column="0"
                            Grid.ColumnSpan="3"
-                           HorizontalAlignment="Center"
+                           Margin="{DynamicResource Inset.8.0.0.0}"
+                           HorizontalAlignment="Left"
                            Text="{DynamicResource LocUi_Card_Mode_Title}"
-                           TextAlignment="Center"
                            Style="{StaticResource OperationModePanelHeaderTitleText}"
                            Foreground="{DynamicResource Brush.Text.Secondary}" />
             </Grid>

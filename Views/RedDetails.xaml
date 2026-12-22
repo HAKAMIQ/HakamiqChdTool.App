@@ -977,8 +977,28 @@
                                         MinHeight="52"
                                         MaxHeight="92">
                                     <TextBlock Text="{Binding SuggestedName, Mode=OneWay}"
-                                               Style="{StaticResource RedumpDetails.Value}"
-                                               VerticalAlignment="Center" />
+                                               VerticalAlignment="Center">
+                                        <TextBlock.Style>
+                                            <Style TargetType="{x:Type TextBlock}"
+                                                   BasedOn="{StaticResource RedumpDetails.Value}">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding HasSuggestedName, Mode=OneWay}"
+                                                                 Value="False">
+                                                        <Setter Property="FlowDirection"
+                                                                Value="{DynamicResource App.FlowDirection}" />
+                                                        <Setter Property="Language"
+                                                                Value="{DynamicResource App.XmlLanguage}" />
+                                                        <Setter Property="FontWeight"
+                                                                Value="{DynamicResource FontWeight.Regular}" />
+                                                        <Setter Property="Foreground"
+                                                                Value="{DynamicResource Brush.Text.Secondary}" />
+                                                        <Setter Property="TextWrapping"
+                                                                Value="Wrap" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
                                 </Border>
                             </Grid>
                         </Border>
@@ -990,19 +1010,19 @@
                     Style="{StaticResource Win11.DialogActionBar}">
                 <Grid>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="{DynamicResource Grid.Space.12}" />
                         <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="{DynamicResource Grid.Space.12}" />
+                        <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
 
-                    <Button Grid.Column="0"
+                    <Button Grid.Column="2"
                             Content="{DynamicResource LocCommon_Close}"
                             AutomationProperties.Name="{DynamicResource LocCommon_Close}"
                             Command="{Binding CloseCommand}"
                             IsCancel="True"
                             Style="{StaticResource RedumpDetails.SecondaryButton}" />
 
-                    <TextBlock Grid.Column="2"
+                    <TextBlock Grid.Column="0"
                                Text="{Binding CopyFeedbackText, Mode=OneWay}"
                                Visibility="{Binding IsCopyFeedbackVisible, Converter={StaticResource BooleanToVisibilityConverter}, Mode=OneWay}"
                                Style="{StaticResource RedumpDetails.Feedback}" />

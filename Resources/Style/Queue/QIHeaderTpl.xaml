@@ -156,8 +156,7 @@
             </Border>
 
             <Grid Grid.Column="2"
-                  Style="{StaticResource FluentQueuePrimaryContentColumn}"
-                  FlowDirection="LeftToRight">
+                  Style="{StaticResource FluentQueuePrimaryContentColumn}">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
                     <RowDefinition Height="{DynamicResource Grid.Space.2}" />
@@ -165,7 +164,6 @@
                 </Grid.RowDefinitions>
 
                 <Grid Grid.Row="0"
-                      FlowDirection="LeftToRight"
                       SnapsToDevicePixels="True"
                       UseLayoutRounding="True">
                     <Grid.ColumnDefinitions>
@@ -175,6 +173,7 @@
                     </Grid.ColumnDefinitions>
 
                     <TextBlock Grid.Column="0"
+                               HorizontalAlignment="Left"
                                VerticalAlignment="Center"
                                Style="{StaticResource FluentQueuePrimaryFileText}"
                                Text="{Binding DisplayFileName, Converter={StaticResource BidiTextConverter}, ConverterParameter=FileName}"
@@ -196,11 +195,8 @@
 
                 <WrapPanel Grid.Row="2"
                            HorizontalAlignment="Left"
-                           FlowDirection="LeftToRight"
                            Style="{StaticResource FluentQueueMetaStrip}">
-                    <Border Style="{StaticResource FluentQueueMetaPillSpacing}"
-                            Background="{DynamicResource Brush.Transparent}"
-                            Padding="{DynamicResource Inset.4.0}">
+                    <Border Style="{StaticResource FluentQueueMetaPlain}">
                         <TextBlock MaxWidth="{DynamicResource Queue.Meta.Format.MaxWidth}"
                                    FlowDirection="LeftToRight"
                                    TextAlignment="Left"
@@ -211,9 +207,7 @@
                                    Typography.NumeralStyle="Lining" />
                     </Border>
 
-                    <Border Style="{StaticResource FluentQueueMetaPillSpacing}"
-                            Background="{DynamicResource Brush.Transparent}"
-                            Padding="{DynamicResource Inset.4.0}"
+                    <Border Style="{StaticResource FluentQueueMetaPlain}"
                             Visibility="{Binding HasPlatformBadge, Converter={StaticResource BooleanToVisibilityConverter}}">
                         <TextBlock MaxWidth="{DynamicResource Queue.Meta.Platform.MaxWidth}"
                                    FlowDirection="LeftToRight"
@@ -225,9 +219,7 @@
                                    Typography.NumeralStyle="Lining" />
                     </Border>
 
-                    <Border Style="{StaticResource FluentQueueMetaPillBorder}"
-                            Background="{DynamicResource Brush.Transparent}"
-                            Padding="{DynamicResource Inset.4.0}"
+                    <Border Style="{StaticResource FluentQueueMetaPlain}"
                             Visibility="{Binding HasFileSizeBadge, Converter={StaticResource BooleanToVisibilityConverter}}">
                         <TextBlock FlowDirection="LeftToRight"
                                    TextAlignment="Left"

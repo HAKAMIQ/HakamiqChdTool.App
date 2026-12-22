@@ -117,12 +117,15 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <TextBlock Text="{DynamicResource LocHistory_Show}"
+                               FontSize="{DynamicResource FontSize.Body}"
                                VerticalAlignment="Center" />
                     <ComboBox x:Name="HistoryFilterComboBox"
                               Grid.Column="2"
                               ItemsSource="{Binding FilterOptions}"
                               SelectedItem="{Binding SelectedFilter, Mode=TwoWay}"
                               DisplayMemberPath="Label"
+                              Width="Auto"
+                              HorizontalAlignment="Stretch"
                               Style="{StaticResource Win11SettingsComboBox}"
                               AutomationProperties.Name="{DynamicResource LocHistory_Show}" />
                     <Button x:Name="HistoryShowInFolderButton"
@@ -185,6 +188,7 @@
                                                 <ColumnDefinition Width="Auto" />
                                             </Grid.ColumnDefinitions>
                                             <TextBlock Text="{Binding FileName}"
+                                                       Foreground="{DynamicResource Brush.Text.Primary}"
                                                        FlowDirection="LeftToRight"
                                                        HorizontalAlignment="Left"
                                                        FontWeight="SemiBold"
@@ -246,6 +250,7 @@
                               ItemsSource="{Binding RetentionOptions}"
                               SelectedItem="{Binding SelectedRetention, Mode=TwoWay}"
                               DisplayMemberPath="Label"
+                              HorizontalAlignment="Left"
                               Style="{StaticResource Win11SettingsComboBox}"
                               AutomationProperties.Name="{DynamicResource LocHistory_Keep}" />
                 </Grid>

@@ -62,6 +62,14 @@ Version 2.0.2 was a local build and was never published; its changes are here.
   the output folder.
 - A settings file that cannot be read is kept as `config.json.unreadable` before
   new settings are saved.
+- Clearer queue and results: finished files are marked green, a failed or skipped
+  file says why in its row, and the verification result shows a colour and an icon.
+- In Arabic, a sound CHD that Redump does not know no longer opens as a failure, and
+  a stopped check no longer says "Internally valid".
+- Error messages in Settings, Library and About can be read again; they had almost
+  the colour of the page.
+- Smaller windows and high scaling: the buttons and the "When done" choice are no
+  longer cut off, and the queue scrolls to its last file.
 
 ### Added
 
@@ -157,6 +165,23 @@ Version 2.0.2 was a local build and was never published; its changes are here.
   affected.
 - `3P_NOTICE.txt` named chdman 0.286; the bundled tool is 0.289. The repository
   gate now checks the digest in the notices.
+
+- UI review of every window in both languages and themes:
+  - Queue rows follow the reading direction: in Arabic the name starts beside the
+    icon and the state is at the other end. The success colour of a finished row
+    never appeared (its style compared a result code with translated text). The
+    reason of a failed or skipped file is in its row instead of a tooltip.
+  - The verification outcome is decided by the state of the check, not by comparing
+    words: `Not matching` and `Mismatch` are the same in Arabic. "Internally valid"
+    needs a check that finished.
+  - Error text used the colour meant for text on a red button.
+  - Text boxes applied their padding twice; boxes, lists and buttons in one row now
+    have one height. Filled buttons have the size of the buttons beside them.
+  - The footer says the state once and marks problems with a colour.
+  - Smallest window: the "When done" choice moves above the buttons, and the queue
+    no longer keeps a height that pushed its end out of the window.
+  - Library says when there is nothing to show. The window behind Settings is called
+    Settings. Expanders, warning icons and closing buttons look the same everywhere.
 
 ### Tests
 

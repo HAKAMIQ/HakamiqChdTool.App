@@ -85,6 +85,7 @@ public sealed partial class RedumpDetailsDialogViewModel : INotifyPropertyChange
             ? SuggestedNameRaw
             : BuildTechnicalDisplayText(SuggestedNameRaw);
 
+        HasSuggestedName = !IsLocalizedFallbackText(SuggestedNameRaw);
         CanApplyName = canApplyName;
 
         ParsedRedumpDetails parsed = Parse(item.RedumpDetailsDisplay, item.FileSizeDisplay, item.PlatformBadgeDisplay, item.FileName);
@@ -150,6 +151,9 @@ public sealed partial class RedumpDetailsDialogViewModel : INotifyPropertyChange
     public string SizeDisplay { get; }
     public string SuggestedNameRaw { get; }
     public string SuggestedName { get; }
+
+    /// <summary>False when <see cref="SuggestedName"/> is a sentence saying that no name was found.</summary>
+    public bool HasSuggestedName { get; }
     public string FilesSummaryRaw { get; }
     public string FilesSummary { get; }
     public string HashesSummaryRaw { get; }

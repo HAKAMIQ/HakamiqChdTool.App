@@ -197,6 +197,7 @@ internal static partial class Program
     {
         var label = (TextBlock)window.FindName("ResultStatusLabel");
         var value = (TextBlock)window.FindName("ResultStatusValue");
+        TextBox fileName = VisibleTextBox((HkDesignSystem.Wpf.Controls.HkTechnicalText)window.FindName("VerifiedFileName"));
         var originalStyle = app.TryFindResource(typeof(Button));
         var light = ((SolidColorBrush)value.Foreground).Color;
         try
@@ -205,7 +206,9 @@ internal static partial class Program
             {
                 ApplyLayoutTestTheme(app, theme);
                 PumpDispatcher(window.Dispatcher, TimeSpan.FromMilliseconds(40));
-                AssertEqual((Color)app.FindResource("Color.Text.Primary"), ((SolidColorBrush)value.Foreground).Color,
+                AssertEqual(((SolidColorBrush)app.FindResource("Brush.Success")).Color, ((SolidColorBrush)value.Foreground).Color,
+                    $"{language}/{theme}: the result of a sound file has the success colour of the active app palette.");
+                AssertEqual((Color)app.FindResource("Color.Text.Primary"), ((SolidColorBrush)fileName.Foreground).Color,
                     $"{language}/{theme}: the primary text follows the active app palette.");
                 AssertEqual((Color)app.FindResource("Color.Text.Secondary"), ((SolidColorBrush)label.Foreground).Color,
                     $"{language}/{theme}: the secondary text follows the active app palette.");

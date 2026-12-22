@@ -36,8 +36,8 @@
                                 Language="{TemplateBinding Language}"
                                 SnapsToDevicePixels="True"
                                 UseLayoutRounding="True">
+                            <!-- WPF gives this part the padding of the box; a margin here would add it a second time. -->
                             <ScrollViewer x:Name="PART_ContentHost"
-                                          Margin="{TemplateBinding Padding}"
                                           Focusable="False"
                                           FlowDirection="{TemplateBinding FlowDirection}"
                                           Language="{TemplateBinding Language}"
@@ -55,6 +55,10 @@
                     </Grid>
 
                     <ControlTemplate.Triggers>
+                        <Trigger Property="BorderThickness" Value="0">
+                            <Setter TargetName="Underline" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="Root" Property="Background" Value="{DynamicResource Brush.Control.Fill.Hover}" />
                             <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource Brush.Control.Stroke.Strong}" />
