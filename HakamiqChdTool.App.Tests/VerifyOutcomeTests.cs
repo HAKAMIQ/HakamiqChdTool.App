@@ -2,6 +2,7 @@ using HakamiqChdTool.App.Localization;
 using HakamiqChdTool.App.Models;
 using HakamiqChdTool.App.Services;
 using HakamiqChdTool.App.ViewModels;
+using HakamiqChdTool.App.Views;
 
 namespace HakamiqChdTool.App.Tests;
 
@@ -59,5 +60,21 @@ internal static partial class Program
         AssertEqual(QueueVerifyOutcome.Failed, Outcome(IntegrityValidationState.Failed, TaskFinalResultCodes.Healthy), "A Redump mismatch.");
         AssertEqual(QueueVerifyOutcome.Failed, Outcome(IntegrityValidationState.None, TaskFinalResultCodes.FailedVerify), "A failed check.");
         AssertEqual(QueueVerifyOutcome.Failed, Outcome(IntegrityValidationState.NoDat, TaskFinalResultCodes.FailedVerify), "A failed check without a database.");
+
+        // The dialog shows each outcome with its own icon and colour.
+        foreach ((IntegrityValidationState state, string result, string icon, string iconBrush, string textBrush) in new[]
+        {
+            (IntegrityValidationState.None, TaskFinalResultCodes.Healthy, "Icon.Success", "Brush.Success", "Brush.Success"),
+            (IntegrityValidationState.NoRedumpMatch, TaskFinalResultCodes.Healthy, "Icon.Info", "Brush.Accent.Text", "Brush.Text.Primary"),
+            (IntegrityValidationState.None, TaskFinalResultCodes.FailedVerify, "Icon.Error", "Brush.Error", "Brush.Error")
+        })
+        {
+            string badge = QueueVerificationResultPresenter.BuildVerificationResultBadgeText(state, result, isVerificationReport: true, logPath: null);
+            var dialog = new VerificationResultDialog(QueueVerificationResultPresenter.BuildVerifyView("Game.chd", "Game", badge, state, null, string.Empty, null));
+            AssertTrue(ReferenceEquals(dialog.FindResource(icon), dialog.ResultStatusIcon.Data), result + "/" + state + ": the icon.");
+            AssertTrue(ReferenceEquals(dialog.FindResource(iconBrush), dialog.ResultStatusIcon.Fill), result + "/" + state + ": the icon colour.");
+            AssertTrue(ReferenceEquals(dialog.FindResource(textBrush), dialog.ResultStatusValue.Foreground), result + "/" + state + ": the text colour.");
+            dialog.Close();
+        }
     }
 }
