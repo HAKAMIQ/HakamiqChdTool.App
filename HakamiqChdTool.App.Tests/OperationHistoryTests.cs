@@ -220,6 +220,8 @@ internal static partial class Program
                 AssertTrue(written > 0 && stored >= written && stored <= written + 1, $"Attempt {attempt}: {written} operations ended before the kill, {stored} are stored.");
                 int open = history.FindInterrupted().Count;
                 AssertTrue(open >= HistoryWriterItems - written - 1 && open <= HistoryWriterItems - written, $"Attempt {attempt}: {open} of {HistoryWriterItems} items are offered after {written} ended.");
+                history.Append(SampleOperation(1) with { SourcePath = history.FindInterrupted()[0].SourcePath, StartedAt = DateTimeOffset.Now.AddSeconds(1) });
+                AssertEqual(open - 1, history.FindInterrupted().Count, "A file that was finished since is not offered.");
                 history.ForgetInterruptedRuns();
                 AssertEqual(0, history.FindInterrupted().Count, "An answered offer does not come back.");
             });

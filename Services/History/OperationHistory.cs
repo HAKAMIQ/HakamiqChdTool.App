@@ -201,10 +201,16 @@ internal sealed class OperationHistory : IOperationRecorder, IDisposable
     public IReadOnlyList<OperationRunItem> FindInterrupted()
     {
         var unfinished = new List<OperationRunItem>();
+        IReadOnlyList<OperationResult> history = Load();
         foreach (string file in EnumerateInterruptedFiles())
         {
             try
             {
+                // The user, or an unattended start, may have finished some of them since.
+                DateTime interrupted = File.GetLastWriteTimeUtc(file);
+                HashSet<(OperationKind, string)> since = [.. history
+                    .Where(result => result.Status == OperationStatus.Succeeded && result.StartedAt.UtcDateTime > interrupted)
+                    .Select(static result => (result.Kind, result.SourcePath.ToUpperInvariant()))];
                 var items = new List<OperationRunItem>();
                 var finished = new HashSet<Guid>();
                 foreach (string line in File.ReadLines(file, Encoding.UTF8))
@@ -219,7 +225,7 @@ internal sealed class OperationHistory : IOperationRecorder, IDisposable
                     }
                 }
 
-                unfinished.AddRange(items.Where(item => !finished.Contains(item.Id) && File.Exists(item.SourcePath)));
+                unfinished.AddRange(items.Where(item => !finished.Contains(item.Id) && !since.Contains((item.Kind, item.SourcePath.ToUpperInvariant())) && File.Exists(item.SourcePath)));
             }
             catch (Exception ex) when (IsExpected(ex))
             {
