@@ -19,8 +19,8 @@
       },
       "HkDesignSystem.WPF": {
         "type": "Transitive",
-        "resolved": "0.3.0-beta.2",
-        "contentHash": "WKemZ/L44XyycBnCsHSB4iS+gLKuvy6kjYvmMRWgS0QPIqs6Nwz77MwX9TuoKb3lKj5fwzZfGjlhJRrOkBqqAA=="
+        "resolved": "0.3.0-beta.5",
+        "contentHash": "JdQpNy+W4rviPqFoYna7FwamF7mvxYM9pK4YPy7aR5QDkeQR7Rk+8kMwbRqEsGYtiGeNXDPt6OqPSeX2EjYCrw=="
       },
       "Humanizer.Core": {
         "type": "Transitive",
@@ -164,7 +164,7 @@
         "dependencies": {
           "CommunityToolkit.Mvvm": "[8.4.2, )",
           "Hardcodet.NotifyIcon.Wpf": "[2.0.1, )",
-          "HkDesignSystem.WPF": "[0.3.0-beta.2, 0.3.0-beta.2]",
+          "HkDesignSystem.WPF": "[0.3.0-beta.5, 0.3.0-beta.5]",
           "Humanizer.Core": "[3.0.10, )",
           "LTRData.DiscUtils.Iso9660": "[1.0.87, )",
           "LTRData.DiscUtils.Udf": "[1.0.87, )",
