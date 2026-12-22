@@ -55,11 +55,31 @@ internal static class OperationReport
         "LocHistory_ColumnOutput", "LocHistory_ColumnSourceBytes", "LocHistory_ColumnOutputBytes", "LocHistory_ColumnDuration", "LocHistory_ColumnIntegrity", "LocHistory_ColumnSha1"
     ];
 
-    public static string KindKey(OperationKind kind) => "LocHistory_Kind_" + kind;
+    public static string KindKey(OperationKind kind) => kind switch
+    {
+        OperationKind.Verify => "LocHistory_Kind_Verify",
+        OperationKind.Extract => "LocHistory_Kind_Extract",
+        OperationKind.Recompress => "LocHistory_Kind_Recompress",
+        OperationKind.Xbox => "LocHistory_Kind_Xbox",
+        _ => "LocHistory_Kind_Convert"
+    };
 
-    public static string StatusKey(OperationStatus status) => "LocHistory_Status_" + status;
+    public static string StatusKey(OperationStatus status) => status switch
+    {
+        OperationStatus.Succeeded => "LocHistory_Status_Succeeded",
+        OperationStatus.Skipped => "LocHistory_Status_Skipped",
+        OperationStatus.Stopped => "LocHistory_Status_Stopped",
+        _ => "LocHistory_Status_Failed"
+    };
 
-    public static string IntegrityKey(OperationIntegrity integrity) => "LocHistory_Integrity_" + integrity;
+    public static string IntegrityKey(OperationIntegrity integrity) => integrity switch
+    {
+        OperationIntegrity.CheckFailed => "LocHistory_Integrity_CheckFailed",
+        OperationIntegrity.Different => "LocHistory_Integrity_Different",
+        OperationIntegrity.Verified => "LocHistory_Integrity_Verified",
+        OperationIntegrity.MatchesSource => "LocHistory_Integrity_MatchesSource",
+        _ => "LocHistory_Integrity_NotChecked"
+    };
 
     /// <summary>
     /// Excel splits columns at the list separator of the Windows region, and reads UTF-8 only behind a byte order mark.

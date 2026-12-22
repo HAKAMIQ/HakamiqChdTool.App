@@ -14,33 +14,6 @@ using System.Threading.Tasks;
 
 namespace HakamiqChdTool.App.Services.Conversion;
 
-/// <summary>What is known about the source data in a new CHD. Only <see cref="Proven"/> allows deleting the source.</summary>
-public enum SourceProofState
-{
-    NotRequested = 0,
-
-    /// <summary>Every byte of the source image files, and the track layout, was read back from the CHD.</summary>
-    Proven = 1,
-
-    /// <summary>The CHD was read back and its data or track layout is not the source's.</summary>
-    Different = 2,
-
-    /// <summary>This source format cannot be compared.</summary>
-    NotComparable = 3,
-
-    /// <summary>The descriptor has details a CHD does not keep, such as ISRC codes, a catalog number or more index points.</summary>
-    ExtraDetails = 4,
-
-    /// <summary>The temporary folder has no room for the extracted tracks.</summary>
-    NoSpace = 5,
-
-    /// <summary>The comparison could not finish.</summary>
-    Failed = 6,
-
-    /// <summary>The source archive has files that were not converted.</summary>
-    ArchiveHasOtherFiles = 7
-}
-
 /// <summary>
 /// Compares a new CHD with the files it was made from. <c>chdman verify</c> only proves that a CHD agrees with itself; a track
 /// that chdman misread is stored empty and still verifies. DVD, hard-disk and raw CHDs store the SHA-1 of the image, so the
@@ -59,6 +32,36 @@ internal static class ConversionProof
 
     /// <param name="Tracks">One comparable line per track; null when the source has no track list of its own.</param>
     private sealed record DiscLayout(IReadOnlyList<string>? Tracks, IReadOnlyList<DataRange> Data);
+
+    /// <summary>Compares a CHD that was just created when <paramref name="onStart"/> is set, and stores the answer in the result.</summary>
+    public static async Task<ChdConversionResult> CompareIfAskedAsync(
+        ChdConversionResult created,
+        Action? onStart,
+        string chdmanPath,
+        string inputPath,
+        string chdPath,
+        ChdmanProcessPriorityMode priorityMode,
+        CancellationToken cancellationToken)
+    {
+        if (created.IsSuccess && onStart is not null)
+        {
+            onStart();
+            created.SourceProof = await CompareAsync(chdmanPath, inputPath, chdPath, priorityMode, cancellationToken).ConfigureAwait(false);
+        }
+
+        return created;
+    }
+
+    /// <summary>Tells why the source of a verified CHD was kept.</summary>
+    public static string SourceKeptKey(SourceProofState state) => state switch
+    {
+        SourceProofState.Different => "LocConversion_SourceKept_Different",
+        SourceProofState.NotComparable => "LocConversion_SourceKept_NotComparable",
+        SourceProofState.ExtraDetails => "LocConversion_SourceKept_ExtraDetails",
+        SourceProofState.NoSpace => "LocConversion_SourceKept_NoSpace",
+        SourceProofState.ArchiveHasOtherFiles => "LocConversion_SourceKept_ArchiveHasOtherFiles",
+        _ => "LocConversion_SourceKept_Failed"
+    };
 
     /// <summary>The caller must keep the source files open against writers. Cancelling returns <see cref="SourceProofState.Failed"/>.</summary>
     public static async Task<SourceProofState> CompareAsync(

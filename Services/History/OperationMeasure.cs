@@ -1,6 +1,7 @@
 using HakamiqChdTool.App.Core.Queue;
 using HakamiqChdTool.App.Core.Workflow;
 using HakamiqChdTool.App.Models;
+using HakamiqChdTool.App.Models.Chd;
 using HakamiqChdTool.App.Services.Conversion;
 using HakamiqChdTool.App.Services.Recompress;
 using HakamiqChdTool.App.Services.Xbox;
@@ -56,7 +57,7 @@ internal sealed class OperationMeasure
             Integrity = result.TerminalFailureKind == QueueItemFailureKind.FailedVerify ? OperationIntegrity.CheckFailed
                 : !succeeded ? OperationIntegrity.NotChecked
                 : result.SourceDeletionProofVerified ? OperationIntegrity.MatchesSource
-                : result.StatusDetail == WorkflowConversionStage.SourceKeptKeyPrefix + SourceProofState.Different ? OperationIntegrity.Different
+                : result.StatusDetail == ConversionProof.SourceKeptKey(SourceProofState.Different) ? OperationIntegrity.Different
                 : verified ? OperationIntegrity.Verified
                 : OperationIntegrity.NotChecked,
             Sha1 = !succeeded ? string.Empty : _kind == OperationKind.Convert ? ReadChdSha1(output) : _sourceSha1

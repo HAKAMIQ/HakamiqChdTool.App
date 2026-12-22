@@ -126,8 +126,10 @@ internal static partial class Program
             .Concat(Enum.GetValues<OperationKind>().Select(OperationReport.KindKey))
             .Concat(Enum.GetValues<OperationStatus>().Select(OperationReport.StatusKey))
             .Concat(Enum.GetValues<OperationIntegrity>().Select(OperationReport.IntegrityKey))
-            .Concat(Enum.GetValues<HakamiqChdTool.App.Services.Conversion.SourceProofState>().Skip(2).Select(state => "LocConversion_SourceKept_" + state));
-        foreach (string key in keys.Where(key => !key.EndsWith('_')).Distinct())
+            .Concat(Enum.GetValues<HakamiqChdTool.App.Models.Chd.SourceProofState>().Skip(2).Select(HakamiqChdTool.App.Services.Conversion.ConversionProof.SourceKeptKey));
+        AssertEqual(6, Enum.GetValues<HakamiqChdTool.App.Models.Chd.SourceProofState>().Skip(2).Select(HakamiqChdTool.App.Services.Conversion.ConversionProof.SourceKeptKey).Distinct().Count(), "Every reason for keeping a source has its own text.");
+        AssertEqual(14, Enum.GetValues<OperationKind>().Select(OperationReport.KindKey).Concat(Enum.GetValues<OperationStatus>().Select(OperationReport.StatusKey)).Concat(Enum.GetValues<OperationIntegrity>().Select(OperationReport.IntegrityKey)).Distinct().Count(), "Every operation, result and data check has its own text.");
+        foreach (string key in keys.Distinct())
         {
             AssertTrue(english.ContainsKey(key) && arabic.ContainsKey(key), key + " has English and Arabic text.");
         }
