@@ -7,6 +7,18 @@ using System.IO;
 
 namespace HakamiqChdTool.App.Services;
 
+/// <summary>How the result dialog marks the result. The words are in <see cref="QueueVerifyView.Status"/>.</summary>
+public enum QueueVerifyOutcome
+{
+    /// <summary>The CHD passed its check.</summary>
+    Valid,
+
+    /// <summary>The CHD passed its own check, but no Redump entry confirms it.</summary>
+    Unconfirmed,
+
+    Failed
+}
+
 public sealed record QueueVerifyView(
     string Title,
     string Message,
@@ -20,7 +32,8 @@ public sealed record QueueVerifyView(
     string Caveat,
     string FailureActionTitle,
     string FailureAction,
-    ChdProbeReportView? ChdLogicalReport)
+    ChdProbeReportView? ChdLogicalReport,
+    QueueVerifyOutcome Outcome = QueueVerifyOutcome.Valid)
 {
     public bool HasCaveat => !string.IsNullOrWhiteSpace(Caveat);
 
@@ -99,6 +112,12 @@ public static class QueueVerificationResultPresenter
             return ArabicUi.Get("LocQueue_VerificationBadgeMismatch");
         }
 
+        // A check that failed stays failed, whatever Redump could say about the file.
+        if (string.Equals(finalResult, TaskFinalResultCodes.FailedVerify, StringComparison.Ordinal))
+        {
+            return ArabicUi.Get("LocQueue_VerificationBadgeInvalid");
+        }
+
         if (integrityState == IntegrityValidationState.NoRedumpMatch)
         {
             return ArabicUi.Get("LocDeepHash_StatusModified");
@@ -114,13 +133,16 @@ public static class QueueVerificationResultPresenter
             return ArabicUi.Get("LocDeepHash_StatusNoDatabase");
         }
 
-        if (string.Equals(finalResult, TaskFinalResultCodes.FailedVerify, StringComparison.Ordinal)
-            || integrityState == IntegrityValidationState.Unsupported)
+        if (integrityState == IntegrityValidationState.Unsupported)
         {
             return ArabicUi.Get("LocQueue_VerificationBadgeInvalid");
         }
 
-        if (isVerificationReport || IsVerificationLogPath(logPath))
+        // Only a check that finished well may be called valid: a stopped or unreadable one proved nothing.
+        bool finishedWell = finalResult is TaskFinalResultCodes.Healthy
+            or TaskFinalResultCodes.Moved
+            or TaskFinalResultCodes.Extracted;
+        if (finishedWell && (isVerificationReport || IsVerificationLogPath(logPath)))
         {
             return ArabicUi.Get("LocQueue_VerificationBadgeInternallyValid");
         }
@@ -181,8 +203,24 @@ public static class QueueVerificationResultPresenter
             caveat,
             ArabicUi.Get("LocQueue_VerificationResultActionTitle"),
             failureAction,
-            chdLogicalReport);
+            chdLogicalReport,
+            ResolveOutcome(isFailure, integrityState));
     }
+
+    private static QueueVerifyOutcome ResolveOutcome(bool isFailure, IntegrityValidationState integrityState)
+    {
+        if (isFailure)
+        {
+            return QueueVerifyOutcome.Failed;
+        }
+
+        return IsUnconfirmed(integrityState) ? QueueVerifyOutcome.Unconfirmed : QueueVerifyOutcome.Valid;
+    }
+
+    private static bool IsUnconfirmed(IntegrityValidationState integrityState) =>
+        integrityState is IntegrityValidationState.NoRedumpMatch
+            or IntegrityValidationState.NoDat
+            or IntegrityValidationState.NoDirectRedump;
 
     private static bool IsFailureResult(
         IntegrityValidationState integrityState,
@@ -196,6 +234,12 @@ public static class QueueVerificationResultPresenter
         }
 
         string invalid = ArabicUi.Get("LocQueue_VerificationBadgeInvalid");
+        if (IsUnconfirmed(integrityState))
+        {
+            // "Not matching" and "Mismatch" are the same words in Arabic: here they only say that Redump does not know the file.
+            return string.Equals(status, invalid, StringComparison.Ordinal);
+        }
+
         string mismatch = ArabicUi.Get("LocQueue_VerificationBadgeMismatch");
 
         return string.Equals(status, invalid, StringComparison.Ordinal)

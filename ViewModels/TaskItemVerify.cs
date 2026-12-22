@@ -231,7 +231,8 @@ public sealed partial class TaskQueueItemViewModel
             OperationLogDisplay);
 
     public bool HasVerificationResult =>
-        QueueVerificationResultPresenter.HasVerificationResult(IsVerificationReport, LogPath);
+        QueueVerificationResultPresenter.HasVerificationResult(IsVerificationReport, LogPath)
+        && VerificationResultBadgeText.Length > 0;
 
     public string VerificationResultBadgeText =>
         QueueVerificationResultPresenter.BuildVerificationResultBadgeText(

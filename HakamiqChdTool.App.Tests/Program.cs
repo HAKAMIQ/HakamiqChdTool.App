@@ -458,6 +458,7 @@ internal static partial class Program
                 new("Library window lays out without clipping in both languages and themes", () => TestLibraryWindowRealLayout(workDirectory)),
                 new("List items have names a screen reader can speak", TestListItemsHaveReadableNames),
                 new("Dialogs lay out without clipping across languages, themes and display sizes", () => TestWindowsMatrixLayout(workDirectory)),
+                new("A stopped or unreadable check is never called valid", TestVerificationResultNeedsAFinishedCheck),
                 new("Main window lays out and virtualizes 5,000 queue rows", () => TestMainWindowLayoutAndVirtualization(workDirectory)),
                 new("Tray menu rows follow the theme colours", TestTrayMenuRowsFollowTheTheme)
             ];
