@@ -22,11 +22,11 @@ public partial class OrphanedCleanupDialog : Window
             ArabicUi.Get("LocOrphanedCleanup_PromptBody"),
             scanResult.Items.Count,
             scanResult.TotalFiles,
-            reclaimableSizeText);
+            BidiText.Words(reclaimableSizeText));
 
         ItemCountText = scanResult.Items.Count.ToString("N0", CultureInfo.CurrentCulture);
         FileCountText = scanResult.TotalFiles.ToString("N0", CultureInfo.CurrentCulture);
-        ReclaimableSizeText = reclaimableSizeText;
+        ReclaimableSizeText = BidiText.Words(reclaimableSizeText);
 
         ProcessTempRootText = string.IsNullOrWhiteSpace(processTempRoot)
             ? ArabicUi.Get("LocOrphanedCleanup_TempRootUnavailable")

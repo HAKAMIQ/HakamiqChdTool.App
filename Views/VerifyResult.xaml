@@ -168,12 +168,17 @@
                 <!-- The library's default style would load its whole theme when the first dialog opens; this template needs none of it. -->
                 <Setter Property="OverridesDefaultStyle"
                         Value="True" />
+                <!-- As in the library's own style: only the text inside takes the focus, so each value is one Tab stop. -->
+                <Setter Property="Focusable"
+                        Value="False" />
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="{x:Type hk:HkTechnicalText}">
                             <TextBox Style="{x:Null}"
                                      Text="{Binding Text, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}"
                                      IsReadOnly="True"
+                                     IsReadOnlyCaretVisible="True"
+                                     CaretBrush="{TemplateBinding Foreground}"
                                      IsTabStop="{TemplateBinding IsTabStop}"
                                      Foreground="{TemplateBinding Foreground}"
                                      Background="{DynamicResource Brush.Transparent}"

@@ -1,3 +1,4 @@
+using HakamiqChdTool.App.Localization;
 using System.Collections.ObjectModel;
 using System.Globalization;
 using System.IO;
@@ -293,10 +294,7 @@ internal sealed partial class XboxViewModel : ObservableObject
             .Replace("{3}", Ltr(RunSummaryCardBuilder.FormatBytes(saved)), StringComparison.Ordinal);
     }
 
-    // WPF orders a number next to a unit or a Latin word correctly in Arabic text only when every word carries its own
-    // left-to-right mark; one mark around the whole value is not enough.
-    internal static string Ltr(string value) =>
-        string.Join(" ", value.Split(' ').Select(word => "‎" + word + "‎"));
+    internal static string Ltr(string value) => BidiText.Words(value);
 
     private bool CanEdit() => !IsRunning && !IsAdding;
 

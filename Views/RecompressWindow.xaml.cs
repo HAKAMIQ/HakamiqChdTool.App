@@ -32,6 +32,11 @@ public partial class RecompressWindow : Window, IRecompressPicker
             {
                 Dispatcher.BeginInvoke(new Action(Close));
             }
+
+            if (e.PropertyName == nameof(RecompressViewModel.CurrentItem) && viewModel.CurrentItem is { } current)
+            {
+                RecompressList.ScrollIntoView(current);
+            }
         };
     }
 

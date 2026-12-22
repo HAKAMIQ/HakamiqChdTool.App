@@ -241,8 +241,97 @@ internal static partial class Program
         }
     }
 
+    // The Arabic digits of the app's font have no decimal separator: "6.0" becomes a box between two digits. So numbers stay Latin.
+    private static void CollectDigitFindings(Window window, List<string> findings)
+    {
+        foreach (FrameworkElement element in LayoutDescendants<FrameworkElement>(window))
+        {
+            string text = element switch
+            {
+                TextBlock block => new System.Windows.Documents.TextRange(block.ContentStart, block.ContentEnd).Text,
+                TextBox box => box.Text,
+                _ => string.Empty
+            };
+            if (element.IsVisible && text.Any(char.IsAsciiDigit)
+                && element.Language.IetfLanguageTag.StartsWith("ar", StringComparison.OrdinalIgnoreCase)
+                && System.Windows.Media.NumberSubstitution.GetSubstitution(element) != System.Windows.Media.NumberSubstitutionMethod.European)
+            {
+                string finding = $"{window.GetType().Name}: '{text}' shows Arabic digits.";
+                if (!findings.Contains(finding))
+                {
+                    findings.Add(finding);
+                }
+            }
+        }
+    }
+
+    // Measured on the laid-out text, because WPF does not follow the marks the way the Unicode rules suggest: in right-to-left
+    // text the parts around " · " and "(" must follow each other, and a size must keep its number left of its unit.
+    private static void CollectOrderFindings(Window window, List<string> findings)
+    {
+        foreach (TextBlock block in LayoutDescendants<TextBlock>(window))
+        {
+            System.Windows.Documents.TextPointer start = block.ContentStart;
+            while (start is not null && start.GetPointerContext(System.Windows.Documents.LogicalDirection.Forward) != System.Windows.Documents.TextPointerContext.Text)
+            {
+                start = start.GetNextContextPosition(System.Windows.Documents.LogicalDirection.Forward);
+            }
+
+            if (start is null || !block.IsVisible || block.FlowDirection != FlowDirection.RightToLeft)
+            {
+                continue;
+            }
+
+            string text = start.GetTextInRun(System.Windows.Documents.LogicalDirection.Forward);
+            // X grows in reading direction: from the right edge to the left.
+            (double X, double Line)? Place(int index)
+            {
+                Rect from = start.GetPositionAtOffset(index)?.GetCharacterRect(System.Windows.Documents.LogicalDirection.Forward) ?? Rect.Empty;
+                Rect to = start.GetPositionAtOffset(index + 1)?.GetCharacterRect(System.Windows.Documents.LogicalDirection.Backward) ?? Rect.Empty;
+                return from.IsEmpty || to.IsEmpty || Math.Abs(from.Top - to.Top) > 1 ? null : ((from.X + to.X) / 2, Math.Round(from.Top));
+            }
+
+            var ends = new Dictionary<double, (int Part, double X)>();
+            string? problem = null;
+            int part = 0;
+            for (int i = 0; i < text.Length; i++)
+            {
+                if (text[i] is '·' or '•' or '(')
+                {
+                    part++;
+                }
+                else if (char.IsLetterOrDigit(text[i]) && Place(i) is (double x, double line))
+                {
+                    if (ends.TryGetValue(line, out (int Part, double X) end) && part > end.Part && x < end.X)
+                    {
+                        problem = "has parts out of order";
+                    }
+
+                    ends[line] = ends.ContainsKey(line) && ends[line].X > x ? (Math.Max(ends[line].Part, part), ends[line].X) : (part, x);
+                }
+            }
+
+            foreach (System.Text.RegularExpressions.Match size in System.Text.RegularExpressions.Regex.Matches(text, @"([0-9])\u200E? \u200E?([KMGT]?B)\b"))
+            {
+                if (Place(size.Groups[1].Index) is (double number, double numberLine) && Place(size.Groups[2].Index) is (double unit, double unitLine)
+                    && numberLine == unitLine && number < unit)
+                {
+                    problem ??= "shows a unit before its number";
+                }
+            }
+
+            string finding = $"{window.GetType().Name}: '{text}' {problem}.";
+            if (problem is not null && !findings.Contains(finding))
+            {
+                findings.Add(finding);
+            }
+        }
+    }
+
     private static void CollectLayoutFindings(Window window, string context, List<string> findings, List<string> notes)
     {
+        CollectDigitFindings(window, findings);
+        CollectOrderFindings(window, findings);
         notes.Add($"{context}: window {window.ActualWidth:F0}x{window.ActualHeight:F0}, min {window.MinWidth:F0}x{window.MinHeight:F0}, flow {window.FlowDirection}");
 
         foreach (ScrollViewer scroller in LayoutDescendants<ScrollViewer>(window))

@@ -2,9 +2,12 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using HakamiqChdTool.App.Services;
 using HakamiqChdTool.App.Services.Recompress;
+using Serilog;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Threading;
@@ -17,6 +20,7 @@ public delegate Task<RecompressResult> RecompressRunner(
     string sourcePath,
     RecompressOptions options,
     IProgress<int> progress,
+    IProgress<RecompressStage> stages,
     CancellationToken cancellationToken);
 
 /// <summary>File and folder pickers, so the view model stays free of dialogs.</summary>
@@ -33,47 +37,10 @@ public sealed record RecompressPresetOption(string Key, string Label)
     public override string ToString() => Label;
 }
 
-public sealed partial class RecompressItem : ObservableObject
-{
-    public RecompressItem(string path, long originalBytes, string waitingText)
-    {
-        Path = path;
-        FileName = System.IO.Path.GetFileName(path);
-        OriginalBytes = originalBytes;
-        _statusText = waitingText;
-        _sizeText = RunSummaryCardBuilder.FormatBytes(originalBytes);
-    }
-
-    public string Path { get; }
-
-    public string FileName { get; }
-
-    /// <summary>Screen readers speak this as the name of the list item.</summary>
-    public override string ToString() => FileName;
-
-    public long OriginalBytes { get; }
-
-    [ObservableProperty]
-    private string _statusText;
-
-    [ObservableProperty]
-    private string _sizeText;
-
-    [ObservableProperty]
-    private int _progress;
-
-    [ObservableProperty]
-    private bool _isWorking;
-
-    [ObservableProperty]
-    private RecompressOutcome? _outcome;
-
-    public long NewBytes { get; set; }
-}
-
 /// <summary>
 /// The Recompress CHD window: a list of CHD files, a compression choice, and either a target folder or
 /// "replace the originals". Files run one at a time; Stop cancels the current file and leaves the rest waiting.
+/// Start runs waiting, failed and stopped files, and files without gain when a choice changed.
 /// </summary>
 public sealed partial class RecompressViewModel : ObservableObject
 {
@@ -106,12 +73,17 @@ public sealed partial class RecompressViewModel : ObservableObject
     public IReadOnlyList<RecompressPresetOption> PresetOptions { get; }
 
     [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(StartCommand))]
     private RecompressPresetOption _selectedPreset;
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(StartCommand))]
     [NotifyPropertyChangedFor(nameof(IsOutputFolderEnabled))]
     private bool _replaceOriginal;
+
+    [ObservableProperty]
+    [NotifyCanExecuteChangedFor(nameof(StartCommand))]
+    private bool _keepBelowMinimum;
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(StartCommand))]
@@ -128,6 +100,10 @@ public sealed partial class RecompressViewModel : ObservableObject
 
     [ObservableProperty]
     private string _summaryText;
+
+    /// <summary>The file that runs now; the list scrolls to it.</summary>
+    [ObservableProperty]
+    private RecompressItem? _currentItem;
 
     public void AddPaths(IEnumerable<string> paths)
     {
@@ -166,7 +142,7 @@ public sealed partial class RecompressViewModel : ObservableObject
                 continue;
             }
 
-            Items.Add(new RecompressItem(full, size, _text("LocRecompress_Waiting")));
+            Items.Add(new RecompressItem(full, size, _text));
         }
 
         StartCommand.NotifyCanExecuteChanged();
@@ -216,69 +192,112 @@ public sealed partial class RecompressViewModel : ObservableObject
     [RelayCommand(CanExecute = nameof(CanStart))]
     private async Task StartAsync()
     {
+        RecompressOptions options = CurrentOptions();
+        RecompressItem[] queue = [.. Items.Where(item => item.ShouldRun(options))];
         IsRunning = true;
-        SummaryText = string.Empty;
         _cts = new CancellationTokenSource();
-        var options = new RecompressOptions(SelectedPreset.Key, ReplaceOriginal, ReplaceOriginal ? null : OutputFolder.Trim());
+        var elapsed = Stopwatch.StartNew();
         try
         {
-            foreach (RecompressItem item in Items.Where(item => item.Outcome is null or RecompressOutcome.Cancelled or RecompressOutcome.Failed).ToList())
+            for (int i = 0; i < queue.Length && !_cts.IsCancellationRequested; i++)
             {
-                if (_cts.IsCancellationRequested)
-                {
-                    break;
-                }
-
-                item.IsWorking = true;
-                item.Progress = 0;
-                item.StatusText = _text("LocRecompress_Working");
-                var progress = new Progress<int>(value => item.Progress = Math.Clamp(value, 0, 100));
-                RecompressResult result;
-                try
-                {
-                    result = await _runner(item.Path, options, progress, _cts.Token).ConfigureAwait(true);
-                }
-                catch (OperationCanceledException)
-                {
-                    result = new RecompressResult(RecompressOutcome.Cancelled, item.Path, null, item.OriginalBytes, 0, ChdRecompressService.CancelledKey);
-                }
-
-                item.IsWorking = false;
-                item.Outcome = result.Outcome;
-                item.StatusText = _text(result.MessageKey);
-                if (result.Outcome is RecompressOutcome.Saved or RecompressOutcome.Replaced)
-                {
-                    item.NewBytes = result.NewBytes;
-                    item.SizeText = $"{RunSummaryCardBuilder.FormatBytes(result.OriginalBytes)} → {RunSummaryCardBuilder.FormatBytes(result.NewBytes)}";
-                }
+                RecompressItem item = queue[i];
+                SummaryText = Fill("LocRecompress_RunPosition", Number(i + 1), Number(queue.Length));
+                item.Begin(options);
+                CurrentItem = item;
+                item.Finish(await RunOneAsync(item, options, _cts.Token).ConfigureAwait(true));
             }
         }
         finally
         {
             _cts.Dispose();
             _cts = null;
+            CurrentItem = null;
             IsRunning = false;
-            SummaryText = BuildSummary();
+            SummaryText = BuildSummary() + RecompressItem.Separator(_text) + Fill("LocRecompress_Time", RunSummaryCardBuilder.FormatElapsed(elapsed.Elapsed));
+        }
+    }
+
+    private async Task<RecompressResult> RunOneAsync(RecompressItem item, RecompressOptions options, CancellationToken token)
+    {
+        try
+        {
+            return await _runner(item.Path, options, new UiProgress<int>(item.ReportProgress), new UiProgress<RecompressStage>(item.ReportStage), token).ConfigureAwait(true);
+        }
+        catch (OperationCanceledException)
+        {
+            return new RecompressResult(RecompressOutcome.Cancelled, item.Path, null, item.OriginalBytes, 0, ChdRecompressService.CancelledKey);
+        }
+        catch (Exception ex)
+        {
+            // One file must not end the run or the app; the row shows the reason.
+            Log.Error(ex, "Recompressing {Source} failed unexpectedly.", item.Path);
+            return new RecompressResult(RecompressOutcome.Failed, item.Path, null, item.OriginalBytes, 0, ChdRecompressService.FailedKey) { Detail = ex.Message };
+        }
+    }
+
+    /// <summary>Posts to the window's thread in order; without one (tests) it runs at once.</summary>
+    private sealed class UiProgress<T>(Action<T> handler) : IProgress<T>
+    {
+        private readonly SynchronizationContext? _context = SynchronizationContext.Current;
+
+        public void Report(T value)
+        {
+            if (_context is null)
+            {
+                handler(value);
+            }
+            else
+            {
+                _context.Post(_ => handler(value), null);
+            }
         }
     }
 
     [RelayCommand(CanExecute = nameof(IsRunning))]
     private void Stop() => _cts?.Cancel();
 
-    /// <summary>"{0} of {1} files are smaller · {2} saved", with the failed count when there are failures.</summary>
+    /// <summary>"{0} of {1} files are smaller · {2} saved", then the other outcomes that occurred.</summary>
     public string BuildSummary()
     {
         RecompressItem[] smaller = [.. Items.Where(item => item.Outcome is RecompressOutcome.Saved or RecompressOutcome.Replaced)];
         long saved = smaller.Sum(item => Math.Max(0, item.OriginalBytes - item.NewBytes));
-        int failed = Items.Count(item => item.Outcome == RecompressOutcome.Failed);
-        string summary = _text("LocRecompress_Summary")
-            .Replace("{0}", "‎" + smaller.Length.ToString(System.Globalization.CultureInfo.InvariantCulture) + "‎", StringComparison.Ordinal)
-            .Replace("{1}", "‎" + Items.Count(item => item.Outcome is not null).ToString(System.Globalization.CultureInfo.InvariantCulture) + "‎", StringComparison.Ordinal)
-            .Replace("{2}", "‎" + RunSummaryCardBuilder.FormatBytes(saved) + "‎", StringComparison.Ordinal);
-        return failed > 0
-            ? summary + " · " + _text("LocRecompress_SummaryFailed").Replace("{0}", "‎" + failed.ToString(System.Globalization.CultureInfo.InvariantCulture) + "‎", StringComparison.Ordinal)
-            : summary;
+        string summary = Fill(
+            "LocRecompress_Summary",
+            Number(smaller.Length),
+            Number(Items.Count(item => item.Outcome is not null)),
+            RecompressItem.FormatSize(saved));
+        return summary
+            + Count("LocRecompress_SummaryKept", RecompressOutcome.KeptBelowMinimum)
+            + Count("LocRecompress_SummarySkipped", RecompressOutcome.NoGain, RecompressOutcome.SkippedExists)
+            + Count("LocRecompress_SummaryStopped", RecompressOutcome.Cancelled)
+            + Count("LocRecompress_SummaryFailed", RecompressOutcome.Failed);
     }
+
+    private string Count(string key, params RecompressOutcome[] outcomes)
+    {
+        int count = Items.Count(item => item.Outcome is RecompressOutcome outcome && outcomes.Contains(outcome));
+        return count > 0 ? RecompressItem.Separator(_text) + Fill(key, Number(count)) : string.Empty;
+    }
+
+    private static string Number(int value) => value.ToString(CultureInfo.InvariantCulture);
+
+    private string Fill(string key, params string[] values)
+    {
+        string text = _text(key);
+        for (int i = 0; i < values.Length; i++)
+        {
+            text = text.Replace("{" + Number(i) + "}", RecompressItem.Ltr(values[i]), StringComparison.Ordinal);
+        }
+
+        return text;
+    }
+
+    private RecompressOptions CurrentOptions() => new(
+        SelectedPreset.Key,
+        ReplaceOriginal,
+        ReplaceOriginal ? null : OutputFolder.Trim(),
+        KeepBelowMinimum && !ReplaceOriginal);
 
     private bool CanEdit() => !IsRunning;
 
@@ -288,6 +307,7 @@ public sealed partial class RecompressViewModel : ObservableObject
 
     private bool CanStart() =>
         !IsRunning
-        && Items.Count > 0
-        && (ReplaceOriginal || !string.IsNullOrWhiteSpace(OutputFolder));
+        && (ReplaceOriginal || !string.IsNullOrWhiteSpace(OutputFolder))
+        && CurrentOptions() is var options
+        && Items.Any(item => item.ShouldRun(options));
 }

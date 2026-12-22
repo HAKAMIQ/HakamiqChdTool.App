@@ -11,6 +11,7 @@ using System.Threading;
 using System.Windows;
 using System.Windows.Automation.Peers;
 using System.Windows.Controls;
+using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using HakamiqChdTool.App.ViewModels.Dialogs;
@@ -63,7 +64,8 @@ internal static partial class Program
                     ("RedumpDetails", () => new RedumpDetailsDialog(new RedumpDetailsDialogViewModel(
                         new TaskQueueItemViewModel(NamedQueueRow("Some Game (Europe) (En,Fr,De,Es,It).chd")), true, new NoCopy(), new NoTimer()))),
                     ("QuickRun", () => CreateQuickRunMatrixWindow(workDirectory)),
-                    ("Xbox", CreateXboxMatrixWindow)
+                    ("Xbox", CreateXboxMatrixWindow),
+                    ("Recompress", () => CreateRecompressMatrixWindow(workDirectory))
                 };
 
                 (double Scale, double W, double H)[] displays =
@@ -223,9 +225,16 @@ internal static partial class Program
         fileBox.SelectAll();
         AssertEqual(view.FileName, fileBox.SelectedText, $"{context}: the selected file name must equal the original text.");
         AssertTrue(fileBox.IsReadOnly && KeyboardNavigation.GetIsTabStop(fileBox), $"{context}: the file name must be read-only and reachable with Tab.");
+        AssertTrue(!fileName.Focusable, $"{context}: the control around the text must not take a second Tab press.");
+        fileBox.Select(0, 0);
+        EditingCommands.MoveToLineEnd.Execute(null, fileBox);
+        AssertEqual(view.FileName.Length, fileBox.CaretIndex, $"{context}: the End key must reach the end of the file name.");
+        fileBox.SelectAll();
         AssertEqual(FlowDirection.LeftToRight, fileBox.FlowDirection, $"{context}: the file name must stay left-to-right.");
         AssertEqual(view.FileName, fileName.ToolTip as string, $"{context}: the tooltip must show the full file name.");
         AssertEqual((Color)app.FindResource("Color.Text.Primary"), ((SolidColorBrush)fileBox.Foreground).Color, $"{context}: the file name must use the app palette.");
+        // Without a caret brush WPF paints the inverse of the transparent background: black, also on the dark contrast themes.
+        AssertEqual((Color)app.FindResource("Color.Text.Primary"), (fileBox.CaretBrush as SolidColorBrush)?.Color, $"{context}: the caret must have the colour of the text.");
         var selectionBrush = (SolidColorBrush)fileBox.SelectionBrush;
         Color selection = selectionBrush.Color;
         AssertEqual((Color)app.FindResource("Color.Accent"), selection, $"{context}: the selection must use the app palette.");
@@ -538,7 +547,7 @@ internal static partial class Program
             new LibraryStatusFilter(null, "All"),
             new LibraryResultRow("a.chd", default, "Matched", "", "", "", "", "", "", "", "", "", "", ""),
             new RecompressPresetOption("k", "Label"),
-            new RecompressItem("C:/Games/a.chd", 1, "Waiting"),
+            new RecompressItem("C:/Games/a.chd", 1, key => key),
             new XboxFormatOption(default, "Label"),
             new XboxItem("C:/Games/a.iso", default, "Xbox"),
             new HakamiqChdTool.App.Services.ChdLogicalProbeReportMetric("Label", "Value"),

@@ -185,9 +185,9 @@ public partial class MainWindow
             string chdman = _chdmanPathResolver.ResolvePath(_settings);
             window = new RecompressWindow { Owner = this };
             var viewModel = new RecompressViewModel(
-                (path, options, progress, token) =>
+                (path, options, progress, stages, token) =>
                     new HakamiqChdTool.App.Services.Recompress.ChdRecompressService(chdman, new ChdInfoService(), new ChdVerificationService())
-                        .RecompressAsync(path, options, progress, token),
+                        .RecompressAsync(path, options, progress, token, stages),
                 window,
                 ArabicUi.Get,
                 _settings.CompressionCodecs);

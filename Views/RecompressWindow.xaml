@@ -3,10 +3,10 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
         Title="{DynamicResource LocRecompress_Title}"
-        Width="720"
-        Height="600"
+        Width="760"
+        Height="680"
         MinWidth="600"
-        MinHeight="480"
+        MinHeight="540"
         WindowStartupLocation="CenterOwner"
         ResizeMode="CanResize"
         WindowStyle="None"
@@ -27,6 +27,15 @@
                 <ResourceDictionary Source="pack://application:,,,/HakamiqChdTool;component/Resources/Style/OptsStyles.xaml" />
             </ResourceDictionary.MergedDictionaries>
             <BooleanToVisibilityConverter x:Key="RecompressBoolToVisibility" />
+            <Style x:Key="RecompressDetailText" TargetType="TextBlock">
+                <Setter Property="TextWrapping" Value="Wrap" />
+                <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Secondary}" />
+                <Style.Triggers>
+                    <Trigger Property="Text" Value="">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
         </ResourceDictionary>
     </Window.Resources>
 
@@ -156,46 +165,103 @@
                                 <Style TargetType="ListViewItem">
                                     <Setter Property="HorizontalContentAlignment" Value="Stretch" />
                                     <Setter Property="Padding" Value="{DynamicResource Inset.8.4}" />
-                                    <Setter Property="AutomationProperties.Name" Value="{Binding FileName}" />
+                                    <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
                                 </Style>
                             </ListView.ItemContainerStyle>
                             <ListView.ItemTemplate>
                                 <DataTemplate>
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="{DynamicResource Grid.Space.12}" />
-                                            <ColumnDefinition Width="Auto" />
-                                        </Grid.ColumnDefinitions>
-                                        <Grid.RowDefinitions>
-                                            <RowDefinition Height="Auto" />
-                                            <RowDefinition Height="Auto" />
-                                        </Grid.RowDefinitions>
+                                    <StackPanel Margin="{DynamicResource Inset.0.4.0.6}">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="{DynamicResource Grid.Space.12}" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding FileName}"
+                                                       FlowDirection="LeftToRight"
+                                                       HorizontalAlignment="Left"
+                                                       FontWeight="SemiBold"
+                                                       TextTrimming="CharacterEllipsis"
+                                                       ToolTip="{Binding Path}" />
+                                            <TextBlock Grid.Column="2"
+                                                       Text="{Binding StateText}"
+                                                       FontWeight="SemiBold">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Secondary}" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Tone}" Value="Working">
+                                                                <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Primary}" />
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding Tone}" Value="Success">
+                                                                <Setter Property="Foreground" Value="{DynamicResource Brush.Success}" />
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding Tone}" Value="Skipped">
+                                                                <Setter Property="Foreground" Value="{DynamicResource Brush.Warning}" />
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding Tone}" Value="Failed">
+                                                                <Setter Property="Foreground" Value="{DynamicResource Brush.Error}" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </Grid>
 
-                                        <TextBlock Text="{Binding FileName}"
-                                                   FlowDirection="LeftToRight"
-                                                   HorizontalAlignment="Left"
-                                                   TextTrimming="CharacterEllipsis"
-                                                   ToolTip="{Binding Path}" />
-                                        <TextBlock Grid.Column="2"
-                                                   Text="{Binding SizeText}"
-                                                   FlowDirection="LeftToRight"
-                                                   Foreground="{DynamicResource Brush.Text.Secondary}" />
-                                        <TextBlock Grid.Row="1"
-                                                   Grid.ColumnSpan="3"
-                                                   Text="{Binding StatusText}"
-                                                   TextWrapping="Wrap"
-                                                   Foreground="{DynamicResource Brush.Text.Secondary}" />
-                                        <ProgressBar Grid.Row="1"
-                                                     Grid.Column="2"
-                                                     Width="120"
-                                                     Height="4"
-                                                     VerticalAlignment="Center"
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="{DynamicResource Grid.Space.12}" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding StatusText}"
+                                                       Style="{StaticResource RecompressDetailText}" />
+                                            <TextBlock Grid.Column="2"
+                                                       Text="{Binding ProgressText}"
+                                                       Style="{StaticResource RecompressDetailText}" />
+                                        </Grid>
+                                        <ProgressBar Height="4"
+                                                     Margin="{DynamicResource Inset.0.4.0.6}"
                                                      Minimum="0"
                                                      Maximum="100"
-                                                     Value="{Binding Progress}"
+                                                     Value="{Binding Progress, Mode=OneWay}"
+                                                     AutomationProperties.Name="{Binding StatusText}"
                                                      Visibility="{Binding IsWorking, Converter={StaticResource RecompressBoolToVisibility}}" />
-                                    </Grid>
+                                        <TextBlock Text="{Binding DetailText}"
+                                                   FlowDirection="LeftToRight"
+                                                   HorizontalAlignment="Left"
+                                                   Style="{StaticResource RecompressDetailText}" />
+                                        <TextBlock Text="{Binding SizeText}"
+                                                   Style="{StaticResource RecompressDetailText}" />
+                                        <TextBlock Text="{Binding IntegrityText}"
+                                                   Style="{StaticResource RecompressDetailText}" />
+                                        <DockPanel>
+                                            <DockPanel.Style>
+                                                <Style TargetType="DockPanel">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding OutputPath}" Value="">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </DockPanel.Style>
+                                            <TextBlock Text="{DynamicResource LocRecompress_OutputFile}"
+                                                       Style="{StaticResource RecompressDetailText}" />
+                                            <TextBox Text="{Binding OutputPath, Mode=OneWay}"
+                                                     Margin="{DynamicResource Inset.8.0.0.0}"
+                                                     FlowDirection="LeftToRight"
+                                                     HorizontalAlignment="Left"
+                                                     IsReadOnly="True"
+                                                     IsReadOnlyCaretVisible="True"
+                                                     BorderThickness="0"
+                                                     Padding="{DynamicResource Inset.None}"
+                                                     MinHeight="0"
+                                                     Background="{DynamicResource Brush.Transparent}"
+                                                     Foreground="{DynamicResource Brush.Text.Primary}"
+                                                     TextWrapping="Wrap"
+                                                     AutomationProperties.Name="{DynamicResource LocRecompress_OutputFile}" />
+                                        </DockPanel>
+                                    </StackPanel>
                                 </DataTemplate>
                             </ListView.ItemTemplate>
                         </ListView>
@@ -208,6 +274,9 @@
                         <RowDefinition Height="{DynamicResource Grid.Space.8}" />
                         <RowDefinition Height="Auto" />
                         <RowDefinition Height="{DynamicResource Grid.Space.8}" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="{DynamicResource Grid.Space.8}" />
+                        <RowDefinition Height="Auto" />
                         <RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
                     <Grid.ColumnDefinitions>
@@ -240,23 +309,38 @@
                         <TextBlock Text="{DynamicResource LocRecompress_Replace}" TextWrapping="Wrap" />
                     </CheckBox>
 
-                    <TextBlock Grid.Row="4"
+                    <CheckBox x:Name="RecompressKeepBelowCheckBox"
+                              Grid.Row="4"
+                              Grid.ColumnSpan="5"
+                              IsChecked="{Binding KeepBelowMinimum, Mode=TwoWay}"
+                              IsEnabled="{Binding IsOutputFolderEnabled}"
+                              ToolTip="{DynamicResource LocRecompress_KeepBelowDesc}"
+                              AutomationProperties.Name="{DynamicResource LocRecompress_KeepBelow}">
+                        <TextBlock Text="{DynamicResource LocRecompress_KeepBelow}" TextWrapping="Wrap" />
+                    </CheckBox>
+
+                    <TextBlock Grid.Row="6"
                                Text="{DynamicResource LocRecompress_OutputFolder}"
                                VerticalAlignment="Center" />
                     <TextBox x:Name="RecompressOutputTextBox"
-                             Grid.Row="4"
+                             Grid.Row="6"
                              Grid.Column="2"
                              Text="{Binding OutputFolder, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                              FlowDirection="LeftToRight"
                              IsEnabled="{Binding IsOutputFolderEnabled}"
                              AutomationProperties.Name="{DynamicResource LocRecompress_OutputFolder}" />
-                    <Button Grid.Row="4"
+                    <Button Grid.Row="6"
                             Grid.Column="4"
                             Command="{Binding BrowseOutputCommand}"
                             IsEnabled="{Binding IsOutputFolderEnabled}"
                             Style="{StaticResource SecondaryButtonStyle}"
                             AutomationProperties.Name="{DynamicResource LocCommon_Browse}"
                             Content="{DynamicResource LocCommon_Browse}" />
+                    <TextBlock Grid.Row="7"
+                               Grid.Column="2"
+                               Grid.ColumnSpan="3"
+                               Text="{DynamicResource LocRecompress_SameFolderHint}"
+                               Style="{StaticResource RecompressDetailText}" />
                 </Grid>
             </Grid>
 
