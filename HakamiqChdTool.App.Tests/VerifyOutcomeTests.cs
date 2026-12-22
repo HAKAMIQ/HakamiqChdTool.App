@@ -23,6 +23,24 @@ internal static partial class Program
         var failed = new TaskQueueItemViewModel { RequestedAction = TaskActionCodes.VerifyChd, FinalResult = TaskFinalResultCodes.FailedVerify };
         AssertEqual(ArabicUi.Get("LocQueue_VerificationBadgeInvalid"), failed.VerificationResultBadgeText, "A failed check is invalid.");
         AssertTrue(failed.HasVerificationResult, "A failed check has a result.");
+
+        // The queue sets the state of a finished row before its result code, and the code may stay empty.
+        foreach ((string state, string badge) in new[]
+        {
+            (TaskQueueStateCodes.Completed, ArabicUi.Get("LocQueue_VerificationBadgeInternallyValid")),
+            (TaskQueueStateCodes.Failed, ArabicUi.Get("LocQueue_VerificationBadgeInvalid")),
+            (TaskQueueStateCodes.Cancelled, string.Empty),
+            (TaskQueueStateCodes.ReadingFile, string.Empty)
+        })
+        {
+            var raised = new List<string?>();
+            var row = new TaskQueueItemViewModel { RequestedAction = TaskActionCodes.VerifyChd };
+            row.PropertyChanged += (_, change) => raised.Add(change.PropertyName);
+            row.CurrentState = state;
+            AssertEqual(badge, row.VerificationResultBadgeText, "The result of a check in the state '" + state + "' without a code.");
+            AssertEqual(badge.Length > 0, row.HasVerificationResult, "The result button in the state '" + state + "' without a code.");
+            AssertTrue(raised.Contains(nameof(row.HasVerificationResult)), "The row must hear about the result button.");
+        }
     }
 
     // Runs in the UI child: the outcome depends on the real words.
