@@ -83,6 +83,12 @@ public sealed class AppSettings
 
     public string WatchFolderPath { get; set; } = string.Empty;
 
+    /// <summary>Keeps finished operations on this computer; see OperationHistory.</summary>
+    public bool OperationHistoryEnabled { get; set; } = true;
+
+    /// <summary>Days an operation stays in the history; 0 keeps it until the size limit.</summary>
+    public int OperationHistoryDays { get; set; } = 90;
+
     public bool EnableDeepIntegrityCheck { get; set; } = false;
 
     public bool ApplyStandardNamingBasedOnHash { get; set; } = false;
@@ -196,6 +202,8 @@ public sealed class AppSettings
         ExplorerOpensQuickWindow = other.ExplorerOpensQuickWindow;
         WatchFolderEnabled = other.WatchFolderEnabled;
         WatchFolderPath = other.WatchFolderPath;
+        OperationHistoryEnabled = other.OperationHistoryEnabled;
+        OperationHistoryDays = other.OperationHistoryDays;
         EnableDeepIntegrityCheck = other.EnableDeepIntegrityCheck;
         ApplyStandardNamingBasedOnHash = other.ApplyStandardNamingBasedOnHash;
         RedumpDatabaseDownloadUrl = other.RedumpDatabaseDownloadUrl;
@@ -262,6 +270,8 @@ public sealed class AppSettings
             ExplorerOpensQuickWindow = ExplorerOpensQuickWindow,
             WatchFolderEnabled = WatchFolderEnabled,
             WatchFolderPath = WatchFolderPath,
+            OperationHistoryEnabled = OperationHistoryEnabled,
+            OperationHistoryDays = OperationHistoryDays,
             EnableDeepIntegrityCheck = EnableDeepIntegrityCheck,
             ApplyStandardNamingBasedOnHash = ApplyStandardNamingBasedOnHash,
             RedumpDatabaseDownloadUrl = RedumpDatabaseDownloadUrl,

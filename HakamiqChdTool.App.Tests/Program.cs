@@ -47,6 +47,11 @@ internal static partial class Program
             return mutexError is null && !acquired ? 0 : 1;
         }
 
+        if (args is ["--history-writer", string historyDirectory])
+        {
+            return RunHistoryWriter(historyDirectory);
+        }
+
         string appAssemblyPath = ReadRequiredArgument(args, "--app-assembly");
         if (!File.Exists(appAssemblyPath))
         {
@@ -425,6 +430,11 @@ internal static partial class Program
                 new("Recompress with real chdman keeps the data, saves space and leaves no temporary files", TestRecompressWithRealChdman),
                 new("Conversion proof: a source is deleted only when all its data is in the CHD", TestSourceIsDeletedOnlyWhenItsDataIsInTheChd),
                 new("Conversion proof: a verified CHD with a missing track keeps the source", TestVerifiedChdWithMissingTrackKeepsTheSource),
+                new("History: every operation and outcome gives the same kind of result", TestEveryOperationGivesOneKindOfResult),
+                new("History: a queue run is recorded as it goes", TestQueueRunIsRecorded),
+                new("History: retention, limit, cut lines, off and clear", TestOperationHistoryKeepsLimitsAndPrivacy),
+                new("History: a killed run loses only the running operation", TestKilledRunLosesOnlyTheRunningOperation),
+                new("History: CSV and JSON reports", TestOperationReports),
                 new("Conversion proof: TOC and NRG sources are compared", TestTocAndNrgAreComparedWithTheirChd),
                 new("Recompress window list, start rules, results, summary and retry", TestRecompressViewModel),
                 new("Recompress texts exist in both languages and controls have names", TestRecompressStringsAndWindow),

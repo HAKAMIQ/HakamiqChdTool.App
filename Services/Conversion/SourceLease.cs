@@ -101,6 +101,21 @@ internal static class SourceDependencySet
                 case ".gdi" when GdiSheet.TryRead(fullPath, out _, out List<GdiTrackLine> tracks):
                     AddNames(files, directory, tracks.Select(track => track.FileName));
                     break;
+                case ".toc" when new FileInfo(fullPath).Length <= MaxDescriptorBytes:
+                    _ = Conversion.TocSheet.Rewrite(
+                        fullPath,
+                        reference =>
+                        {
+                            string? track = Conversion.ChdmanInputStage.ResolveTrack(fullPath, reference);
+                            if (track is not null)
+                            {
+                                AddExisting(files, track);
+                            }
+
+                            return track;
+                        },
+                        out _);
+                    break;
                 case ".ccd":
                     AddExisting(files, Path.ChangeExtension(fullPath, ".img"));
                     AddExisting(files, Path.ChangeExtension(fullPath, ".sub"));
@@ -122,6 +137,7 @@ internal static class SourceDependencySet
                                   or UnauthorizedAccessException
                                   or ArgumentException
                                   or NotSupportedException
+                                  or System.Text.RegularExpressions.RegexMatchTimeoutException
                                   or System.Security.SecurityException)
         {
             // The input alone is still leased; the format checks report a broken descriptor.

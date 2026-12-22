@@ -29,6 +29,9 @@ internal sealed class WorkflowConversionStage(
     private const string SavingCreatedChdStageKey = "LocConversion_SavingCreatedChd";
     private const string ArchiveConversionSuccessDetailKey = "LocConversion_ArchiveSuccess";
     private const string ConversionSuccessDetailKey = "LocConversion_Success";
+    /// <summary>Followed by the <see cref="SourceProofState"/> that kept the source.</summary>
+    internal const string SourceKeptKeyPrefix = "LocConversion_SourceKept_";
+
     private const string ComparingWithSourceStageKey = "LocConversion_ComparingWithSource";
     private const string FinalOutputExistsDetailKey = "LocStatus_FinalOutputExists";
     private const string DeepHashSafetyStageKey = "LocConversionSafety_DeepHashChecking";
@@ -1507,7 +1510,7 @@ internal sealed class WorkflowConversionStage(
 
             string successDetail =
                 compareWithSource && sourceProof != SourceProofState.Proven
-                    ? "LocConversion_SourceKept_" + sourceProof
+                    ? SourceKeptKeyPrefix + sourceProof
                     : request.IsArchive
                         ? ArchiveConversionSuccessDetailKey
                         : ConversionSuccessDetailKey;
