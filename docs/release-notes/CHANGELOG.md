@@ -8,10 +8,20 @@ Each version starts with a short `### Release notes` list written for users.
 Only that list is published as the GitHub Release text; the subsections after
 it are the detailed record.
 
-## v2.0.2 - Unreleased
+## v3.0.0 - Unreleased
+
+Version 2.0.2 was a local build and was never published; its changes are here.
 
 ### Release notes
 
+- Recompress CHD files now works when you save into the folder of the original:
+  the new file is named `Game (Recompressed).chd` and nothing is overwritten.
+  Earlier versions reported every such file as failed.
+- The Recompress window now shows the step and percentage of the running file,
+  and for each file the result and its reason, the original and new sizes, the
+  space saved, the time, the integrity check and the path of the new file.
+- Recompress has a new option, off by default, to keep a verified copy even if it
+  saves less than 1%. It never replaces an original.
 - The CHD verification result: you can now select and copy the file name and the
   report values with the mouse or the keyboard.
 - The sections of the verification result and About windows now have names for
@@ -40,18 +50,34 @@ it are the detailed record.
 
 ### Added
 
+- Recompress: `RecompressOptions.KeepBelowMinimum` and the window's check box keep a
+  verified copy below the 1% minimum. Replace always needs the 1%.
+- Recompress: results carry the integrity outcome, the time and the reason of a
+  failure (chdman's last line or the Windows message). A folder that cannot be
+  written and a full drive have their own messages.
 - Windows High Contrast support. The named colours in `Light.xaml` and `Dark.xaml`
   are replaced by the contrast theme's colours according to their role
   (`Ui/WpfAdapters/HighContrastPalette.cs`); templates and layout are unchanged,
   and the normal themes keep their colours.
 - Verification result: the file name and report values use `HkTechnicalText`
-  from HkDesignSystem.WPF 0.3.0-beta.2, vendored in `vendor/nuget` and restored
+  from HkDesignSystem.WPF 0.3.0-beta.5, vendored in `vendor/nuget` and restored
   through package source mapping. Paths and names keep left-to-right order in
   Arabic, and the file name is a keyboard stop with a name for screen readers.
   The dialog brings its own small template, so the library's theme is not loaded.
 
 ### Fixed
 
+- Recompress refused the source's own folder unless Replace was on, and reported
+  each file as failed. The new file now gets ` (Recompressed)` and, if that name is
+  taken, a number; the name is checked again just before saving.
+- Recompress: files without gain could not run again after a choice was changed.
+- Recompress: an unexpected error in one file ended the run; it now fails that file.
+- Arabic: sizes, times and paths in the main window's counter, Recompress, Library,
+  cleanup and result windows used Arabic digits, and the decimal point was drawn as
+  an empty box. Every window now shows Latin digits (`AppLangSvc.cs`).
+- Arabic: `6.0 MB` was drawn as `MB 6.0` in Recompress, the run summary, cleanup and
+  disk-space messages, and a count after a size swapped places with it
+  (`BidiText.Words`).
 - Conversion logs ignored portable mode and were written to
   `%LOCALAPPDATA%\HakamiqChdTool\Logs`.
 - A failed restore of the previous output was silent; it is now logged with the

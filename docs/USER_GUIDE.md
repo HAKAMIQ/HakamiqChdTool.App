@@ -58,7 +58,23 @@ the list), pick a compression level and either a folder for the new files or
 **Replace the original files**. For each file, CHD Tool runs `chdman copy`,
 then `chdman verify`, and compares the SHA-1 values with the original. A new
 file is kept only if it matches and saves at least 1%; otherwise it is deleted
-and the original stays as it was. Without Replace, nothing is overwritten.
+and the original stays as it was.
+
+Without Replace, nothing is overwritten:
+
+- In another folder the new file keeps the original's name. If that name is
+  already there, the file is skipped.
+- In the original's own folder the new file is named
+  `Game (Recompressed).chd`, then `Game (Recompressed) (2).chd`, and so on.
+
+**Keep the new file even if it saves less than 1%** keeps a verified copy
+whatever it saves, even one that is larger. It is off by default and never
+replaces an original.
+
+While a file runs, its row shows the step and the percentage of that step.
+Afterwards it shows whether the file was completed, skipped or failed and why,
+the original and new sizes, the space saved, the time, the integrity result and
+the path of the new file.
 
 ## Xbox and Xbox 360
 

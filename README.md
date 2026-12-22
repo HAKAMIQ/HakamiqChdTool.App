@@ -31,22 +31,26 @@ available in Arabic and English, with light and dark themes.
 
 ## Download
 
-**Latest: v2.0.2.** If you are not sure which file to pick, download the first one.
+**Latest: v3.0.0.** If you are not sure which file to pick, download the first one.
 
 | File | When to use it |
 | --- | --- |
-| [`HakamiqChdTool-v2.0.2-win-x64-self-contained.zip`](https://github.com/HAKAMIQ/HakamiqChdTool.App/releases/download/v2.0.2/HakamiqChdTool-v2.0.2-win-x64-self-contained.zip) | **Recommended.** Includes the .NET 10 runtime; nothing else to install. |
-| [`HakamiqChdTool-v2.0.2-win-x64-runtime-required.zip`](https://github.com/HAKAMIQ/HakamiqChdTool.App/releases/download/v2.0.2/HakamiqChdTool-v2.0.2-win-x64-runtime-required.zip) | Smaller. Needs the [.NET 10 Desktop Runtime x64](https://dotnet.microsoft.com/download/dotnet/10.0). |
+| [`HakamiqChdTool-v3.0.0-win-x64-self-contained.zip`](https://github.com/HAKAMIQ/HakamiqChdTool.App/releases/download/v3.0.0/HakamiqChdTool-v3.0.0-win-x64-self-contained.zip) | **Recommended.** Includes the .NET 10 runtime; nothing else to install. |
+| [`HakamiqChdTool-v3.0.0-win-x64-runtime-required.zip`](https://github.com/HAKAMIQ/HakamiqChdTool.App/releases/download/v3.0.0/HakamiqChdTool-v3.0.0-win-x64-runtime-required.zip) | Smaller. Needs the [.NET 10 Desktop Runtime x64](https://dotnet.microsoft.com/download/dotnet/10.0). |
 
 The release page also lists `igir-5.8.1-source.tar.gz`, the GPL-3.0 source of
 the bundled igir; you do not need it to use the app. GitHub shows the SHA-256
 of each file next to it. All versions are on the
 [Releases page](https://github.com/HAKAMIQ/HakamiqChdTool.App/releases).
 
-### What's new in v2.0.2
+### What's new in v3.0.0
 
-A small update for v2.0.1:
+Changes since v2.0.1:
 
+- Recompress CHD files works when you save into the folder of the original: the
+  new file is named `Game (Recompressed).chd` and nothing is overwritten.
+- The Recompress window shows progress, sizes, space saved, time, the integrity
+  check and the new file for each game, and can keep copies that save under 1%.
 - The CHD verification result: you can now select and copy the file name and the
   report values with the mouse or the keyboard.
 - The sections of the verification result and About windows now have names for
@@ -89,8 +93,9 @@ A fix release for v2.0.0:
 
 - Xbox section: converts Xbox games to XISO and Xbox 360 games to Games on
   Demand or ZAR, checked against the source before they are kept.
-- Recompress CHD files: makes existing CHDs smaller, verified, and kept only
-  when they save at least 1%.
+- Recompress CHD files: makes existing CHDs smaller and verified, beside the
+  original or in another folder, kept only when they save at least 1% unless you
+  choose otherwise.
 - Optional Explorer right-click menu with a small quick window, a watch folder,
   and command-line options for scripts (`--start`, `--exit-when-done`).
 - A result bar after each run with counts, space saved and time, and "When

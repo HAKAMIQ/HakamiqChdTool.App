@@ -98,7 +98,8 @@ rights, and writes or deletes only keys whose name starts with `HakamiqChdTool`.
 (`ChdmanCliRunner` allows `copy`, still without `--force`). The source is
 leased read-only until the result is decided; the new file is written under a
 temporary name next to its final path, verified, matched by SHA-1 against the
-source when the source stores SHA-1 values, and moved without overwriting.
+source when the source stores SHA-1 values, and moved without overwriting. In
+the source's own folder the new file always gets a different, free name.
 Replacing the source uses `File.Replace` and only happens when the user asks.
 
 ### Network data
