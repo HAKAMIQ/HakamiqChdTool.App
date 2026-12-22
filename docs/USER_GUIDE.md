@@ -96,6 +96,28 @@ app and compared file by file. The originals are never changed or deleted, and a
 existing output is skipped. **Stop** stops the current game and removes its
 temporary files.
 
+## History
+
+**Tools > History** lists every finished conversion, check, extraction,
+recompression and Xbox conversion: the result and its reason, the date, the time it
+took, the sizes, the data check and the new file. **Show** limits the list to the
+last run or to what failed or was stopped, and **Show in folder** opens the place of
+the selected file.
+
+**Export report** saves what the list shows as a CSV table for Excel or as JSON.
+Turn on **Leave folder paths out of the report** before you share one; it then has
+file names only.
+
+The history stays on your computer, in `%LOCALAPPDATA%\HakamiqChdTool\History` or in
+`.portable\History` in portable mode, and is never sent anywhere. It keeps
+operations for 90 days, at most 10,000. Choose another time, turn off **Record
+finished operations**, or use **Clear history**; none of these touches your files.
+
+If CHD Tool closes unexpectedly during a run, the next start asks whether to add the
+files that did not finish to the list again. A file cannot continue from the middle,
+so it starts over, and nothing starts until you press **Start processing**. This
+needs recording to be on.
+
 ## Watch folder
 
 Turn on **Settings > Windows > Watch a folder and convert new files to CHD**
@@ -169,6 +191,21 @@ The app refuses missing or unsafe references instead of guessing the disc layout
 Use a stable local drive when possible. Avoid protected, cloud-synced, failing, or nearly full storage for large conversions.
 
 Each queue item ends with a distinct result such as success, failure, skip, or cancellation. An existing destination may be skipped to protect it from accidental replacement.
+
+### Deleting the original after conversion
+
+This is off by default (**Settings > General**). When it is on, a verified CHD is
+also compared with the original before anything is deleted:
+
+- ISO as DVD and hard-disk images: the SHA-1 of the original against the CHD.
+- CUE, GDI, TOC, NRG and CD images: the tracks are read back from the CHD into the
+  temporary folder and compared with the original files. This takes longer and needs
+  about as much free space as the disc.
+
+The original is kept, and the row says why, when the data differs, when the format
+cannot be compared, when a track sheet has details a CHD does not store (catalog
+number, ISRC, flags, more index points), when there is no room, or when an archive
+has other files that were not converted.
 
 Canceling a running job can leave a partial temporary or output file. Review the destination before retrying the same item.
 

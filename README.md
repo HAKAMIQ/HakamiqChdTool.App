@@ -19,6 +19,7 @@ available in Arabic and English, with light and dark themes.
 - **Verify** existing CHD files, with optional Redump DAT matching that you
   provide.
 - **Extract** CHD back to CUE/BIN (CD), GDI (Dreamcast GD-ROM), ISO (DVD) or IMG (hard disk).
+- **History** of finished operations on your computer, with CSV and JSON reports.
 - **Batch queue** with progress, cancel and retry for single files or whole
   folders.
 - **Checks before work starts**: unreadable files, unsafe CUE paths, missing
@@ -47,6 +48,14 @@ of each file next to it. All versions are on the
 
 Changes since v2.0.1:
 
+- The original is deleted after conversion only when all its data was read back
+  from the new CHD; otherwise it is kept and the row says why. Off by default.
+- New History window with every finished operation, kept only on your computer, and
+  CSV or JSON reports with or without folder paths.
+- After an unexpected close, the next start offers to add the files that did not
+  finish.
+- Folders with paths longer than 260 characters work.
+- Esc closes the tool windows when nothing is running in them.
 - Recompress CHD files works when you save into the folder of the original: the
   new file is named `Game (Recompressed).chd` and nothing is overwritten.
 - The Recompress window shows progress, sizes, space saved, time, the integrity

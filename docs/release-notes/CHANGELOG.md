@@ -14,6 +14,21 @@ Version 2.0.2 was a local build and was never published; its changes are here.
 
 ### Release notes
 
+- The original is deleted after conversion only when all its data was read back
+  from the new CHD. `chdman verify` alone proves that a CHD agrees with itself, not
+  that it has every track. A source that cannot be compared is kept, and the row
+  says why. Deleting stays off by default; with it on, CD images take longer and
+  need temporary space.
+- New History window: every finished conversion, check, extraction, recompression
+  and Xbox conversion with its result, reason, sizes, time and data check. It stays
+  on your computer, and can be turned off, limited in days or cleared.
+- History exports a CSV table for Excel or a JSON file, with or without folder
+  paths.
+- If the app closes unexpectedly during a run, the next start offers to add the
+  files that did not finish. Nothing starts on its own.
+- Esc closes the tool windows when nothing is running in them.
+- Discs in folders with paths longer than 260 characters convert, verify and
+  extract.
 - Recompress CHD files now works when you save into the folder of the original:
   the new file is named `Game (Recompressed).chd` and nothing is overwritten.
   Earlier versions reported every such file as failed.
@@ -50,6 +65,19 @@ Version 2.0.2 was a local build and was never published; its changes are here.
 
 ### Added
 
+- Conversion proof (`Services/Conversion/ConversionProof.cs`), run only when the
+  source may be deleted. DVD, hard-disk and raw CHDs: the source's SHA-1 against the
+  one in the CHD. CD and GD-ROM: the tracks are extracted to the temporary folder
+  and compared byte by byte with the source files, together with the track list.
+  Kept with a reason: data that differs, CATALOG, ISRC, FLAGS or INDEX 02 and up,
+  WAVE and MOTOROLA tracks, NRG files that are not one block of tracks, archives
+  with other files, and a comparison without enough temporary space.
+- One result record for the queue, Recompress and Xbox (`OperationResult`).
+- Operation history (`Services/History`): one JSON line per operation in `History`
+  under the app's data folder (`.portable` in portable mode), at most 10,000, kept
+  for 90 days by default. `History\runs` lists the items of a run while it is active.
+- History reports as CSV (UTF-8 with the list separator of the Windows region; cells
+  that look like formulas are kept as text) and JSON.
 - Recompress: `RecompressOptions.KeepBelowMinimum` and the window's check box keep a
   verified copy below the 1% minimum. Replace always needs the 1%.
 - Recompress: results carry the integrity outcome, the time and the reason of a
@@ -67,6 +95,16 @@ Version 2.0.2 was a local build and was never published; its changes are here.
 
 ### Fixed
 
+- Source deletion trusted `chdman verify`, which passes for a CHD with a missing
+  track.
+- The track files of a TOC were not held open during conversion like those of a CUE.
+- chdman could not open paths of 260 characters or more; they now get the Windows
+  extended-length prefix.
+- Screen readers read the queue's cells as "Column Display Index" in English; they
+  now hear the state of the item.
+- The first CHD verification result of a session opened later than in 2.0.1, because
+  its first text box prepares the text editor. The name is now shown first and
+  becomes selectable right after.
 - Recompress refused the source's own folder unless Replace was on, and reported
   each file as failed. The new file now gets ` (Recompressed)` and, if that name is
   taken, a number; the name is checked again just before saving.

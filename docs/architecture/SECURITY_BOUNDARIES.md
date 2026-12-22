@@ -102,6 +102,22 @@ source when the source stores SHA-1 values, and moved without overwriting. In
 the source's own folder the new file always gets a different, free name.
 Replacing the source uses `File.Replace` and only happens when the user asks.
 
+### Deleting a source
+
+A converted source is deleted only when `chdman verify` passed and
+`Services/Conversion/ConversionProof.cs` read all its data back from the CHD. The
+proof reads descriptors with the app's own code, never chdman's, while the source
+files are leased against writers. Anything it does not know, any failure and any
+cancellation keep the source.
+
+### Operation history
+
+`Services/History` writes only under the app's data folder. It holds the paths of the
+user's files, so it can be turned off and cleared, and nothing sends it anywhere.
+Its lines are read as untrusted data: a line that does not parse is skipped, and an
+interrupted run is only offered; the paths go through normal queue intake after the
+user agrees. CSV cells that a spreadsheet would run as a formula are written as text.
+
 ### Network data
 
 Update metadata and Redump catalogs are untrusted remote data. Downloads require
