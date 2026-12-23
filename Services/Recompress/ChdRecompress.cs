@@ -85,6 +85,7 @@ internal sealed class ChdRecompressService
     public const string DiskFullKey = "LocRecompress_DiskFull";
     public const string ExistsKey = "LocRecompress_Exists";
     public const string VerifyFailedKey = "LocRecompress_VerifyFailed";
+    public const string VerifyStalledKey = "LocRecompress_VerifyStalled";
     public const string HashMismatchKey = "LocRecompress_HashMismatch";
     public const string NoGainKey = "LocRecompress_NoGain";
     public const string SavedKey = "LocRecompress_Saved";
@@ -313,6 +314,11 @@ internal sealed class ChdRecompressService
             if (verify.WasCancelled)
             {
                 return Result(RecompressOutcome.Cancelled, CancelledKey);
+            }
+
+            if (verify.Status == ChdVerificationStatus.Stalled)
+            {
+                return Result(RecompressOutcome.Failed, VerifyStalledKey);
             }
 
             if (!verify.IsSuccess)

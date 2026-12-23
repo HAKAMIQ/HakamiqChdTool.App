@@ -32,6 +32,11 @@ internal static partial class Program
             return RunCsoKitStubFixture(csoKitStubDescriptor, args);
         }
 
+        if (File.Exists(Path.Combine(AppContext.BaseDirectory, ChdmanStubDescriptorName)))
+        {
+            return RunChdmanStub(args);
+        }
+
         // Every test, however it is started, uses a profile of its own; never the settings and logs of the user.
         if (!TestProfile.IsActive)
         {
@@ -440,6 +445,10 @@ internal static partial class Program
                 new("Tray balloon after a run shows the run summary with the space saved", TestTrayBalloonUsesRunSummary),
                 new("Recompress picks codecs by media type and never targets an existing file", TestRecompressPlanning),
                 new("Recompress with real chdman keeps the data, saves space and leaves no temporary files", TestRecompressWithRealChdman),
+                new("Verify watch: what counts as stuck", TestVerifyStallRule),
+                new("Verify watch: a stuck chdman is stopped, slow ones are not", () => TestStuckVerifyIsStoppedAndSlowOnesAreNot(workDirectory)),
+                new("Verify watch: a file that hangs chdman does not stop the batch", () => TestStuckVerifyDoesNotStopTheBatch(workDirectory)),
+                new("Verify watch: an unfinished check never removes a source", () => TestUnfinishedVerifyNeverRemovesTheSource(workDirectory)),
                 new("Conversion proof: a source is deleted only when all its data is in the CHD", TestSourceIsDeletedOnlyWhenItsDataIsInTheChd),
                 new("Conversion proof: a verified CHD with a missing track keeps the source", TestVerifiedChdWithMissingTrackKeepsTheSource),
                 new("History: every operation and outcome gives the same kind of result", TestEveryOperationGivesOneKindOfResult),

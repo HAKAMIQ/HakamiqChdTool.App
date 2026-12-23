@@ -507,6 +507,7 @@
     <sys:String x:Key="LocChdVerify_Invalid">فشل التحقق من ملف CHD.</sys:String>
     <sys:String x:Key="LocChdVerify_ToolStartFailed">تعذر تشغيل أداة chdman.</sys:String>
     <sys:String x:Key="LocChdVerify_ToolExecutionFailed">تعذر تنفيذ عملية التحقق.</sys:String>
+    <sys:String x:Key="LocChdVerify_Stalled">لم يكتمل الفحص: توقفت أداة chdman عن التقدم فأنهاها التطبيق. قد يكون الملف تالفا، لكن هذا غير مؤكد. بقي الملف المصدر كما هو.</sys:String>
     <sys:String x:Key="LocChdVerify_InvalidInputPath">مسار ملف CHD غير صالح.</sys:String>
     <sys:String x:Key="LocChdVerify_InputFileNotFound">تعذر العثور على ملف CHD.</sys:String>
     <sys:String x:Key="LocChdVerify_UnsupportedFileType">نوع الملف غير مدعوم للتحقق.</sys:String>
@@ -591,6 +592,7 @@
     <sys:String x:Key="LocRecompress_UnknownMedia">نوع CHD غير معروف؛ لم يتغير الملف.</sys:String>
     <sys:String x:Key="LocRecompress_Exists">يوجد ملف بالاسم نفسه في مجلد الحفظ.</sys:String>
     <sys:String x:Key="LocRecompress_VerifyFailed">فشل التحقق من الملف الجديد فحذف. لم يتغير الملف الأصلي.</sys:String>
+    <sys:String x:Key="LocRecompress_VerifyStalled">لم يكتمل فحص الملف الجديد لأن أداة chdman توقفت عن التقدم، فحذف. لم يتغير الملف الأصلي.</sys:String>
     <sys:String x:Key="LocRecompress_HashMismatch">الملف الجديد لا يطابق الأصل فحذف. لم يتغير الملف الأصلي.</sys:String>
     <sys:String x:Key="LocRecompress_NoGain">التوفير أقل من واحد بالمئة بهذا الإعداد. حذف الملف الجديد وبقي الأصل.</sys:String>
     <sys:String x:Key="LocRecompress_Saved">حفظت نسخة أصغر بعد التحقق منها.</sys:String>

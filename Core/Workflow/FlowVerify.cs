@@ -153,6 +153,18 @@ internal sealed class WorkflowVerificationStage
                 lastLogPath);
         }
 
+        if (verificationResult.Status == ChdVerificationStatus.Stalled)
+        {
+            _log.Warning("CHD verification could not finish because chdman was stuck. File={File}", chdPath);
+            sink.ReportTerminalFailure(QueueItemFailureKind.FailedVerify, ChdVerificationService.StalledMessageKey);
+
+            return WorkflowResultBuilder.Failure(
+                QueueItemFailureKind.FailedVerify,
+                ChdVerificationService.StalledMessageKey,
+                chdPath,
+                lastLogPath);
+        }
+
         if (!verificationResult.IsSuccess || verificationResult.Status != ChdVerificationStatus.Valid)
         {
             _log.Warning(

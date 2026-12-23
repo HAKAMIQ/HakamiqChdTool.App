@@ -25,11 +25,14 @@ public static class ChdmanProcessRunner
 
     public const int CanceledExitCode = -1073741510;
 
+    /// <summary>Reported for a process that the app ended because it was stuck.</summary>
+    public const int StalledExitCode = -1073741511;
+
     private static readonly TimeSpan ProcessExitTimeout = TimeSpan.FromSeconds(10);
     private static readonly TimeSpan PumpCompletionTimeout = TimeSpan.FromSeconds(5);
     private static readonly TimeSpan PerformanceCompletionTimeout = TimeSpan.FromSeconds(5);
 
-    public static async Task<(int ExitCode, string StandardOutput, string StandardError, bool WasCancelled)> RunAsync(
+    internal static async Task<(int ExitCode, string StandardOutput, string StandardError, bool WasCancelled)> RunAsync(
         string executablePath,
         IReadOnlyList<string> arguments,
         bool parseProgressPercent,
@@ -38,7 +41,8 @@ public static class ChdmanProcessRunner
         CancellationToken cancellationToken,
         string? monitoredOutputPath = null,
         IProgress<PerformanceSample>? performanceProgress = null,
-        ChdmanProcessPriorityMode priorityMode = ChdmanProcessPriorityMode.Quiet)
+        ChdmanProcessPriorityMode priorityMode = ChdmanProcessPriorityMode.Quiet,
+        ChdmanStallWatch? stallWatch = null)
     {
         ArgumentNullException.ThrowIfNull(arguments);
 
@@ -124,6 +128,7 @@ public static class ChdmanProcessRunner
         Task performanceTask = Task.CompletedTask;
         Task stdoutPump = Task.CompletedTask;
         Task stderrPump = Task.CompletedTask;
+        Task stallTask = Task.CompletedTask;
         Task? exitTask = null;
         bool completedWithResult = false;
 
@@ -152,6 +157,7 @@ public static class ChdmanProcessRunner
                 rollingOut,
                 captureLock,
                 emitter,
+                stallWatch,
                 cancellationToken);
 
             stderrPump = PumpUtf8StreamAsync(
@@ -161,6 +167,7 @@ public static class ChdmanProcessRunner
                 rollingErr,
                 captureLock,
                 emitter,
+                stallWatch,
                 cancellationToken);
 
             exitTask = process.WaitForExitAsync(CancellationToken.None);
@@ -177,7 +184,52 @@ public static class ChdmanProcessRunner
                 },
                 new CancellationPayload(process, cancellationSignal));
 
-            Task winner = await Task.WhenAny(exitTask, cancellationSignal.Task).ConfigureAwait(false);
+            stallTask = stallWatch?.WatchAsync(process, performanceCts.Token) ?? Task.CompletedTask;
+            Task winner = stallWatch is null
+                ? await Task.WhenAny(exitTask, cancellationSignal.Task).ConfigureAwait(false)
+                : await Task.WhenAny(exitTask, cancellationSignal.Task, stallWatch.Stalled).ConfigureAwait(false);
+
+            // A process that ended or was cancelled at the same moment keeps its own result.
+            if (stallWatch is not null
+                && ReferenceEquals(winner, stallWatch.Stalled)
+                && !exitTask.IsCompleted
+                && !cancellationToken.IsCancellationRequested)
+            {
+                Logger.Warning(
+                    "chdman is stuck and is stopped. ProcessId={ProcessId}, Command={Command}, Reason={Reason}",
+                    SafeProcessId(process),
+                    arguments[0],
+                    stallWatch.Stall);
+
+                TryKillProcessTree(process, "no progress");
+
+                await WaitForProcessExitAfterKillAsync(
+                        exitTask,
+                        process,
+                        "stall")
+                    .ConfigureAwait(false);
+
+                await performanceCts.CancelAsync().ConfigureAwait(false);
+
+                await WaitForPumpCompletionWithTimeoutAsync(
+                        Task.WhenAll(stdoutPump, stderrPump, performanceTask),
+                        stdoutPump,
+                        stderrPump,
+                        performanceTask,
+                        PumpCompletionTimeout,
+                        "stall",
+                        SafeProcessId(process))
+                    .ConfigureAwait(false);
+
+                emitter?.FlushFinal();
+                completedWithResult = true;
+                return (StalledExitCode, stdout.ToString().Trim(), stderr.ToString().Trim(), false);
+            }
+
+            if (stallWatch is not null && ReferenceEquals(winner, stallWatch.Stalled))
+            {
+                winner = await Task.WhenAny(exitTask, cancellationSignal.Task).ConfigureAwait(false);
+            }
 
             if (ReferenceEquals(winner, cancellationSignal.Task))
             {
@@ -311,6 +363,13 @@ public static class ChdmanProcessRunner
         }
         finally
         {
+            // The watch reads the process, so it ends before the process object goes.
+            if (performanceCts is not null)
+            {
+                await performanceCts.CancelAsync().ConfigureAwait(false);
+            }
+
+            await stallTask.ConfigureAwait(false);
             performanceCts?.Dispose();
         }
     }
@@ -549,6 +608,7 @@ public static class ChdmanProcessRunner
         StringBuilder rolling,
         object captureLock,
         ThrottledProgressEmitter? emitter,
+        ChdmanStallWatch? stallWatch,
         CancellationToken cancellationToken)
     {
         var decoder = Encoding.UTF8.GetDecoder();
@@ -566,6 +626,7 @@ public static class ChdmanProcessRunner
                     break;
                 }
 
+                stallWatch?.AddOutput(read);
                 int charCount = decoder.GetChars(buffer, 0, read, charBuffer, 0, flush: false);
                 if (charCount <= 0)
                 {

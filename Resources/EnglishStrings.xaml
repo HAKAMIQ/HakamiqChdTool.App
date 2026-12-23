@@ -507,6 +507,7 @@
     <sys:String x:Key="LocChdVerify_Invalid">Could not verify the CHD file.</sys:String>
     <sys:String x:Key="LocChdVerify_ToolStartFailed">Could not start chdman.</sys:String>
     <sys:String x:Key="LocChdVerify_ToolExecutionFailed">Could not run verification.</sys:String>
+    <sys:String x:Key="LocChdVerify_Stalled">The check did not finish: chdman stopped making progress, so the app ended it. The file may be damaged, but this is not proven. The source file was left as it is.</sys:String>
     <sys:String x:Key="LocChdVerify_InvalidInputPath">The CHD input path is invalid.</sys:String>
     <sys:String x:Key="LocChdVerify_InputFileNotFound">Could not access the CHD file.</sys:String>
     <sys:String x:Key="LocChdVerify_UnsupportedFileType">This file type is not supported for verification.</sys:String>
@@ -591,6 +592,7 @@
     <sys:String x:Key="LocRecompress_UnknownMedia">Unknown CHD type; it was not changed.</sys:String>
     <sys:String x:Key="LocRecompress_Exists">A file with this name is already in the output folder.</sys:String>
     <sys:String x:Key="LocRecompress_VerifyFailed">The new file failed verification and was deleted. The original was not changed.</sys:String>
+    <sys:String x:Key="LocRecompress_VerifyStalled">The check of the new file did not finish because chdman stopped making progress, so it was deleted. The original was not changed.</sys:String>
     <sys:String x:Key="LocRecompress_HashMismatch">The new file did not match the original and was deleted. The original was not changed.</sys:String>
     <sys:String x:Key="LocRecompress_NoGain">Saves less than 1% with this setting. The new file was deleted and the original was kept.</sys:String>
     <sys:String x:Key="LocRecompress_Saved">Smaller copy saved and verified.</sys:String>

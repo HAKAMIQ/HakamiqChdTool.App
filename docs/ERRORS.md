@@ -60,6 +60,16 @@ Some actions need chdman, 7-Zip, or CsoKit.
 
 If a tool is missing, blocked by security software, or incompatible, the app should report that as a tool problem.
 
+## A check that does not finish
+
+chdman 0.289 can run forever on some damaged CHD files with FLAC data. It uses a processor core, reads nothing and shows no progress.
+
+During Verify, and the check after a conversion or recompression, the app watches the chdman it started. It stops that chdman only after 60 seconds of **processor time** without one byte read and without any progress. A slow disk or a busy computer uses no processor time, so it does not count, however long it takes.
+
+The file is then marked as failed with the reason "did not finish", and the rest of the queue goes on. This does not prove that the file is damaged. The source is never deleted or replaced after such a check.
+
+Extracting or recompressing such a file can still stand still. Stop it with Cancel.
+
 ## Cancellation
 
 Cancelled jobs are shown separately from failed jobs.

@@ -54,7 +54,8 @@ internal sealed class OperationMeasure
         {
             OutputPath = output,
             OutputBytes = MeasureBytes(output),
-            Integrity = result.TerminalFailureKind == QueueItemFailureKind.FailedVerify ? OperationIntegrity.CheckFailed
+            Integrity = result.TerminalFailureKind == QueueItemFailureKind.FailedVerify && result.StatusDetail != ChdVerificationService.StalledMessageKey
+                ? OperationIntegrity.CheckFailed
                 : !succeeded ? OperationIntegrity.NotChecked
                 : result.SourceDeletionProofVerified ? OperationIntegrity.MatchesSource
                 : result.StatusDetail == ConversionProof.SourceKeptKey(SourceProofState.Different) ? OperationIntegrity.Different
