@@ -109,6 +109,12 @@ Version 2.0.2 was a local build and was never published; its changes are here.
   through package source mapping. Paths and names keep left-to-right order in
   Arabic, and the file name is a keyboard stop with a name for screen readers.
   The dialog brings its own small template, so the library's theme is not loaded.
+- The library's controls are now used in every window they fit: values that can be
+  selected and copied (Redump hashes and name, output path, version, library
+  details), status lines, counts, and named regions for screen readers. Colours,
+  buttons and lists stay the app's own (`Resources/Style/HkControls.xaml`).
+- The compiled HkDesignSystem.WPF package is licensed under the MIT License
+  (`docs/legal/3P_NOTICE.txt`); its source code is not published.
 
 ### Fixed
 
