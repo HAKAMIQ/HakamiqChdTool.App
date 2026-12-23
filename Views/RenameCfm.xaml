@@ -1,6 +1,7 @@
 <Window x:Class="HakamiqChdTool.App.Views.RenameConfirmationDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:hk="clr-namespace:HkDesignSystem.Wpf.Controls;assembly=HkDesignSystem.WPF"
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -108,36 +109,6 @@
                 <Setter Property="UseLayoutRounding"
                         Value="True" />
             </Style>
-
-            <Style x:Key="RenameDialog.TechnicalFileNameText"
-                   TargetType="{x:Type TextBlock}">
-                <Setter Property="FontFamily"
-                        Value="{DynamicResource FontFamily.Mono}" />
-                <Setter Property="FontSize"
-                        Value="{DynamicResource FontSize.CaptionSmall}" />
-                <Setter Property="FontWeight"
-                        Value="{DynamicResource FontWeight.SemiBold}" />
-                <Setter Property="Foreground"
-                        Value="{DynamicResource Brush.Text.Primary}" />
-                <Setter Property="HorizontalAlignment"
-                        Value="Stretch" />
-                <Setter Property="VerticalAlignment"
-                        Value="Center" />
-                <Setter Property="FlowDirection"
-                        Value="{DynamicResource TechnicalText.FlowDirection}" />
-                <Setter Property="Language"
-                        Value="{DynamicResource TechnicalText.Language}" />
-                <Setter Property="TextAlignment"
-                        Value="Left" />
-                <Setter Property="TextWrapping"
-                        Value="NoWrap" />
-                <Setter Property="TextTrimming"
-                        Value="CharacterEllipsis" />
-                <Setter Property="SnapsToDevicePixels"
-                        Value="True" />
-                <Setter Property="UseLayoutRounding"
-                        Value="True" />
-            </Style>
         </ResourceDictionary>
     </Window.Resources>
 
@@ -216,20 +187,17 @@
                     <Border Grid.Row="0"
                             Style="{StaticResource RenameDialog.FileNameSurface}">
 
-                        <TextBlock Text="{Binding FileName, Mode=OneWay}"
-                                   d:Text="Final Fantasy X (USA).chd"
-                                   Style="{StaticResource RenameDialog.TechnicalFileNameText}">
-
-                            <TextBlock.ToolTip>
-                                <TextBlock Text="{Binding FileName, Mode=OneWay}"
-                                           d:Text="Final Fantasy X (USA).chd"
-                                           FontFamily="{DynamicResource FontFamily.Mono}"
-                                           FlowDirection="{DynamicResource TechnicalText.FlowDirection}"
-                                           Language="{DynamicResource TechnicalText.Language}"
-                                           TextAlignment="Left"
-                                           TextWrapping="NoWrap" />
-                            </TextBlock.ToolTip>
-                        </TextBlock>
+                        <hk:HkTechnicalText x:Name="RenameFileName"
+                                            Text="{Binding FileName, Mode=OneWay}"
+                                            ToolTip="{Binding FileName, Mode=OneWay}"
+                                            HorizontalAlignment="Stretch"
+                                            VerticalAlignment="Center"
+                                            FontFamily="{DynamicResource FontFamily.Mono}"
+                                            FontSize="{DynamicResource FontSize.CaptionSmall}"
+                                            FontWeight="{DynamicResource FontWeight.SemiBold}"
+                                            AutomationProperties.AutomationId="RenameFileName"
+                                            AutomationProperties.Name="{Binding Title, Mode=OneWay}"
+                                            Style="{StaticResource Hk.Technical.SelectLine}" />
                     </Border>
 
                     <TextBlock Grid.Row="2"

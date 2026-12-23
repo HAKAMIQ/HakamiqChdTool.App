@@ -1,6 +1,7 @@
 <UserControl x:Class="HakamiqChdTool.App.Views.Main.FooterStatusStripView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:hk="clr-namespace:HkDesignSystem.Wpf.Controls;assembly=HkDesignSystem.WPF"
              FlowDirection="{DynamicResource App.FlowDirection}"
              Language="{DynamicResource App.XmlLanguage}"
              SnapsToDevicePixels="True"
@@ -91,7 +92,9 @@
             Style="{StaticResource FluentFooterSessionCapsule}"
             Padding="{StaticResource Footer.Root.Padding}">
 
-        <Grid VerticalAlignment="Center">
+        <hk:HkRegion VerticalAlignment="Center"
+                     AutomationProperties.AutomationId="FooterRegion"
+                     AutomationProperties.Name="{DynamicResource LocUi_Column_State}">
 
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" />
@@ -218,6 +221,6 @@
                            Style="{StaticResource FooterMessageText}"
                            Visibility="Collapsed" />
             </Grid>
-        </Grid>
+        </hk:HkRegion>
     </Border>
 </UserControl>

@@ -364,14 +364,14 @@
                                         BorderBrush="{DynamicResource Brush.Accent.SelectedBorder}"
                                         BorderThickness="{DynamicResource Inset.1.All}"
                                         CornerRadius="{DynamicResource Radius.Pill}">
-                                    <TextBlock Text="{Binding VersionLabel, Mode=OneWay}"
-                                               FontFamily="{DynamicResource FontFamily.Monospace}"
-                                               FlowDirection="LeftToRight"
-                                               Language="en-US"
-                                               TextAlignment="Center"
-                                               Foreground="{DynamicResource Brush.Accent.Text}"
-                                               Style="{StaticResource Text.Caption}"
-                                               d:Text="vX.Y.Z" />
+                                    <hk:HkTechnicalText x:Name="AboutVersion"
+                                                        Text="{Binding VersionLabel, Mode=OneWay}"
+                                                        FontFamily="{DynamicResource FontFamily.Monospace}"
+                                                        FontSize="{DynamicResource FontSize.Caption}"
+                                                        Foreground="{DynamicResource Brush.Accent.Text}"
+                                                        AutomationProperties.AutomationId="AboutVersion"
+                                                        AutomationProperties.Name="{DynamicResource LocAbout_VersionLabel}"
+                                                        Style="{StaticResource Hk.Technical.SelectLine}" />
                                 </Border>
                             </Grid>
 

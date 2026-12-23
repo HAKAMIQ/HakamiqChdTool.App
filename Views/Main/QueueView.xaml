@@ -2,6 +2,7 @@
              x:Name="QueueWorkspaceRoot"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:hk="clr-namespace:HkDesignSystem.Wpf.Controls;assembly=HkDesignSystem.WPF"
              xmlns:main="clr-namespace:HakamiqChdTool.App.Views.Main"
              FlowDirection="{DynamicResource App.FlowDirection}"
              Language="{DynamicResource App.XmlLanguage}"
@@ -19,7 +20,9 @@
             Background="{DynamicResource Brush.Layer.Surface}"
             ClipToBounds="True">
 
-        <Grid Background="{DynamicResource Brush.Layer.Surface}">
+        <hk:HkRegion Background="{DynamicResource Brush.Layer.Surface}"
+                     AutomationProperties.AutomationId="QueueRegion"
+                     AutomationProperties.Name="{DynamicResource LocUi_QueueSection_Title}">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
@@ -277,6 +280,6 @@
                     </Border>
                 </Grid>
             </Border>
-        </Grid>
+        </hk:HkRegion>
     </Border>
 </UserControl>

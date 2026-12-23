@@ -1,6 +1,7 @@
 <Window x:Class="HakamiqChdTool.App.Views.OptionsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:hk="clr-namespace:HkDesignSystem.Wpf.Controls;assembly=HkDesignSystem.WPF"
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
         xmlns:options="clr-namespace:HakamiqChdTool.App.Views.Options"
         xmlns:conv="clr-namespace:HakamiqChdTool.App.Converters"
@@ -479,34 +480,58 @@
                           ClipToBounds="True"
                           FlowDirection="{DynamicResource App.FlowDirection}">
 
-                        <options:PathsSettingsView x:Name="PathsPanel"
-                                                   HorizontalAlignment="Stretch"
-                                                   VerticalAlignment="Stretch" />
+                        <hk:HkRegion Visibility="{Binding Visibility, ElementName=PathsPanel}"
+                                     AutomationProperties.AutomationId="PathsRegion"
+                                     AutomationProperties.Name="{DynamicResource LocOptions_TabPaths}">
+                            <options:PathsSettingsView x:Name="PathsPanel"
+                                                       HorizontalAlignment="Stretch"
+                                                       VerticalAlignment="Stretch" />
+                        </hk:HkRegion>
 
-                        <options:RedumpSettingsView x:Name="RedumpPanel"
-                                                    HorizontalAlignment="Stretch"
-                                                    VerticalAlignment="Stretch"
-                                                    Visibility="Collapsed" />
-
-                        <options:ProcessingSettingsView x:Name="ProcessingPanel"
+                        <hk:HkRegion Visibility="{Binding Visibility, ElementName=RedumpPanel}"
+                                     AutomationProperties.AutomationId="RedumpRegion"
+                                     AutomationProperties.Name="{DynamicResource LocOptions_TabRedump}">
+                            <options:RedumpSettingsView x:Name="RedumpPanel"
                                                         HorizontalAlignment="Stretch"
                                                         VerticalAlignment="Stretch"
                                                         Visibility="Collapsed" />
+                        </hk:HkRegion>
 
-                        <options:ExternalToolsSettingsView x:Name="ExternalToolsPanel"
-                                                          HorizontalAlignment="Stretch"
-                                                          VerticalAlignment="Stretch"
-                                                          Visibility="Collapsed" />
+                        <hk:HkRegion Visibility="{Binding Visibility, ElementName=ProcessingPanel}"
+                                     AutomationProperties.AutomationId="ProcessingRegion"
+                                     AutomationProperties.Name="{DynamicResource LocOptions_TabProcessing}">
+                            <options:ProcessingSettingsView x:Name="ProcessingPanel"
+                                                            HorizontalAlignment="Stretch"
+                                                            VerticalAlignment="Stretch"
+                                                            Visibility="Collapsed" />
+                        </hk:HkRegion>
 
-                        <options:WindowsSettingsView x:Name="WindowsPanel"
-                                                     HorizontalAlignment="Stretch"
-                                                     VerticalAlignment="Stretch"
-                                                     Visibility="Collapsed" />
+                        <hk:HkRegion Visibility="{Binding Visibility, ElementName=ExternalToolsPanel}"
+                                     AutomationProperties.AutomationId="ExternalToolsRegion"
+                                     AutomationProperties.Name="{DynamicResource LocOptions_TabAddons}">
+                            <options:ExternalToolsSettingsView x:Name="ExternalToolsPanel"
+                                                              HorizontalAlignment="Stretch"
+                                                              VerticalAlignment="Stretch"
+                                                              Visibility="Collapsed" />
+                        </hk:HkRegion>
 
-                        <options:PerformanceSettingsView x:Name="PerformancePanel"
-                                                        HorizontalAlignment="Stretch"
-                                                        VerticalAlignment="Stretch"
-                                                        Visibility="Collapsed" />
+                        <hk:HkRegion Visibility="{Binding Visibility, ElementName=WindowsPanel}"
+                                     AutomationProperties.AutomationId="WindowsRegion"
+                                     AutomationProperties.Name="{DynamicResource LocOptions_TabWindows}">
+                            <options:WindowsSettingsView x:Name="WindowsPanel"
+                                                         HorizontalAlignment="Stretch"
+                                                         VerticalAlignment="Stretch"
+                                                         Visibility="Collapsed" />
+                        </hk:HkRegion>
+
+                        <hk:HkRegion Visibility="{Binding Visibility, ElementName=PerformancePanel}"
+                                     AutomationProperties.AutomationId="PerformanceRegion"
+                                     AutomationProperties.Name="{DynamicResource LocOptions_TabPerformance}">
+                            <options:PerformanceSettingsView x:Name="PerformancePanel"
+                                                            HorizontalAlignment="Stretch"
+                                                            VerticalAlignment="Stretch"
+                                                            Visibility="Collapsed" />
+                        </hk:HkRegion>
                     </Grid>
                 </Border>
             </Grid>

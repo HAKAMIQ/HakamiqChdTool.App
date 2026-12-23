@@ -1,0 +1,220 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:hk="clr-namespace:HkDesignSystem.Wpf.Controls;assembly=HkDesignSystem.WPF">
+
+    <!-- The controls of HkDesignSystem.WPF in the look of this app. The library gives the behaviour: Latin digits, left-to-right
+         values, names and announcements for screen readers. OverridesDefaultStyle keeps its own theme from being loaded. -->
+
+    <Thickness x:Key="Hk.Technical.EditorInset">-2,0</Thickness>
+
+    <!-- Plain technical value: one line, "..." when it does not fit (give it a tooltip). -->
+    <ControlTemplate x:Key="Hk.Technical.LineTemplate"
+                     TargetType="{x:Type hk:HkTechnicalText}">
+        <TextBlock Style="{x:Null}"
+                   Text="{Binding Text, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}"
+                   Foreground="{TemplateBinding Foreground}"
+                   TextAlignment="{TemplateBinding TextAlignment}"
+                   TextTrimming="{TemplateBinding TextTrimming}"
+                   TextWrapping="NoWrap"
+                   FlowDirection="LeftToRight"
+                   Language="en-US"
+                   NumberSubstitution.Substitution="European" />
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="Hk.Technical.WrapTemplate"
+                     TargetType="{x:Type hk:HkTechnicalText}">
+        <TextBlock Style="{x:Null}"
+                   Text="{Binding Text, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}"
+                   Foreground="{TemplateBinding Foreground}"
+                   TextAlignment="{TemplateBinding TextAlignment}"
+                   TextWrapping="Wrap"
+                   FlowDirection="LeftToRight"
+                   Language="en-US"
+                   NumberSubstitution.Substitution="European" />
+    </ControlTemplate>
+
+    <!-- Selectable value: copy with the mouse or Ctrl+C. A line longer than its place scrolls; the wrapping one shows all of it. -->
+    <Style x:Key="Hk.Technical.SelectBox"
+           TargetType="{x:Type TextBox}">
+        <Setter Property="IsReadOnly" Value="True" />
+        <Setter Property="IsReadOnlyCaretVisible" Value="True" />
+        <Setter Property="Background" Value="{DynamicResource Brush.Transparent}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource Inset.None}" />
+        <Setter Property="Padding" Value="{DynamicResource Inset.None}" />
+        <Setter Property="FlowDirection" Value="LeftToRight" />
+        <Setter Property="Language" Value="en-US" />
+        <Setter Property="NumberSubstitution.Substitution" Value="European" />
+        <Setter Property="SelectionBrush" Value="{DynamicResource Brush.Accent}" />
+        <Setter Property="SelectionOpacity" Value="0.45" />
+        <Setter Property="OverridesDefaultStyle" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type TextBox}">
+                    <!-- Its own direction: the app-wide ScrollViewer style sets the page direction, which mirrors the letters in Arabic. -->
+                    <!-- The text of a TextBox starts 2 pixels in; the margin puts it where a plain text starts. -->
+                    <ScrollViewer x:Name="PART_ContentHost"
+                                  Margin="{StaticResource Hk.Technical.EditorInset}"
+                                  Style="{x:Null}"
+                                  Background="{TemplateBinding Background}"
+                                  Focusable="False"
+                                  FlowDirection="LeftToRight" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <ControlTemplate x:Key="Hk.Technical.SelectLineTemplate"
+                     TargetType="{x:Type hk:HkTechnicalText}">
+        <TextBox Style="{StaticResource Hk.Technical.SelectBox}"
+                 Text="{Binding Text, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}"
+                 Foreground="{TemplateBinding Foreground}"
+                 CaretBrush="{TemplateBinding Foreground}"
+                 TextAlignment="{TemplateBinding TextAlignment}"
+                 IsTabStop="{TemplateBinding IsTabStop}"
+                 HorizontalScrollBarVisibility="Hidden"
+                 VerticalScrollBarVisibility="Hidden"
+                 AutomationProperties.AutomationId="{Binding Path=(AutomationProperties.AutomationId), RelativeSource={RelativeSource TemplatedParent}, StringFormat={}{0}.Value}"
+                 AutomationProperties.Name="{Binding Path=(AutomationProperties.Name), RelativeSource={RelativeSource TemplatedParent}}" />
+    </ControlTemplate>
+
+    <ControlTemplate x:Key="Hk.Technical.SelectWrapTemplate"
+                     TargetType="{x:Type hk:HkTechnicalText}">
+        <TextBox Style="{StaticResource Hk.Technical.SelectBox}"
+                 Text="{Binding Text, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}"
+                 Foreground="{TemplateBinding Foreground}"
+                 CaretBrush="{TemplateBinding Foreground}"
+                 TextAlignment="{TemplateBinding TextAlignment}"
+                 TextWrapping="Wrap"
+                 IsTabStop="{TemplateBinding IsTabStop}"
+                 HorizontalScrollBarVisibility="Disabled"
+                 VerticalScrollBarVisibility="Hidden"
+                 AutomationProperties.AutomationId="{Binding Path=(AutomationProperties.AutomationId), RelativeSource={RelativeSource TemplatedParent}, StringFormat={}{0}.Value}"
+                 AutomationProperties.Name="{Binding Path=(AutomationProperties.Name), RelativeSource={RelativeSource TemplatedParent}}" />
+    </ControlTemplate>
+
+    <Style x:Key="Hk.Technical"
+           TargetType="{x:Type hk:HkTechnicalText}">
+        <Setter Property="OverridesDefaultStyle" Value="True" />
+        <!-- Only the text inside a selectable value takes the focus, so each value is one Tab stop. -->
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="FlowDirection" Value="{DynamicResource TechnicalText.FlowDirection}" />
+        <Setter Property="FontFamily" Value="{DynamicResource FontFamily.Text}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Primary}" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="Template" Value="{StaticResource Hk.Technical.LineTemplate}" />
+        <Style.Triggers>
+            <Trigger Property="Text" Value="">
+                <Setter Property="Visibility" Value="Collapsed" />
+            </Trigger>
+            <Trigger Property="Text" Value="{x:Null}">
+                <Setter Property="Visibility" Value="Collapsed" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="Hk.Technical.Wrap"
+           TargetType="{x:Type hk:HkTechnicalText}"
+           BasedOn="{StaticResource Hk.Technical}">
+        <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Secondary}" />
+        <Setter Property="Template" Value="{StaticResource Hk.Technical.WrapTemplate}" />
+    </Style>
+
+    <Style x:Key="Hk.Technical.SelectLine"
+           TargetType="{x:Type hk:HkTechnicalText}"
+           BasedOn="{StaticResource Hk.Technical}">
+        <Setter Property="IsTextSelectionEnabled" Value="True" />
+        <Setter Property="Template" Value="{StaticResource Hk.Technical.SelectLineTemplate}" />
+    </Style>
+
+    <Style x:Key="Hk.Technical.SelectWrap"
+           TargetType="{x:Type hk:HkTechnicalText}"
+           BasedOn="{StaticResource Hk.Technical}">
+        <Setter Property="IsTextSelectionEnabled" Value="True" />
+        <Setter Property="Template" Value="{StaticResource Hk.Technical.SelectWrapTemplate}" />
+    </Style>
+
+    <!-- A label with its value. The value takes the font and colour of the control. -->
+    <Style x:Key="Hk.Status"
+           TargetType="{x:Type hk:HkStatusSegment}">
+        <Setter Property="OverridesDefaultStyle" Value="True" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="FlowDirection" Value="{DynamicResource App.FlowDirection}" />
+        <Setter Property="Language" Value="{DynamicResource App.XmlLanguage}" />
+        <Setter Property="FontFamily" Value="{DynamicResource FontFamily.Text}" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSize.BodySmall}" />
+        <Setter Property="FontWeight" Value="{DynamicResource FontWeight.SemiBold}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Primary}" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type hk:HkStatusSegment}">
+                    <DockPanel>
+                        <TextBlock x:Name="LabelText"
+                                   Style="{x:Null}"
+                                   DockPanel.Dock="Left"
+                                   VerticalAlignment="Center"
+                                   Text="{TemplateBinding Label}"
+                                   FontSize="{DynamicResource FontSize.CaptionSmall}"
+                                   FontWeight="{DynamicResource FontWeight.SemiBold}"
+                                   Foreground="{DynamicResource Brush.Text.Secondary}" />
+                        <TextBlock x:Name="ValueText"
+                                   Style="{x:Null}"
+                                   Margin="{DynamicResource Inset.8.0.0.0}"
+                                   HorizontalAlignment="Left"
+                                   VerticalAlignment="Center"
+                                   Text="{TemplateBinding Value}"
+                                   Foreground="{TemplateBinding Foreground}"
+                                   TextTrimming="{TemplateBinding TextTrimming}"
+                                   FlowDirection="LeftToRight"
+                                   Language="en-US"
+                                   NumberSubstitution.Substitution="European" />
+                    </DockPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Label" Value="">
+                            <Setter TargetName="LabelText" Property="Visibility" Value="Collapsed" />
+                            <Setter TargetName="ValueText" Property="Margin" Value="{DynamicResource Inset.None}" />
+                        </Trigger>
+                        <Trigger Property="ValueKind" Value="Text">
+                            <Setter TargetName="ValueText" Property="FlowDirection" Value="{DynamicResource App.FlowDirection}" />
+                            <Setter TargetName="ValueText" Property="Language" Value="{DynamicResource App.XmlLanguage}" />
+                        </Trigger>
+                        <Trigger Property="Severity" Value="Warning">
+                            <Setter TargetName="ValueText" Property="Foreground" Value="{DynamicResource Brush.Warning}" />
+                        </Trigger>
+                        <Trigger Property="Severity" Value="Error">
+                            <Setter TargetName="ValueText" Property="Foreground" Value="{DynamicResource Brush.Error}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="Hk.Count"
+           TargetType="{x:Type hk:HkCountBadge}">
+        <Setter Property="OverridesDefaultStyle" Value="True" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="UseGrouping" Value="True" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="FontFamily" Value="{DynamicResource FontFamily.Text}" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSize.BodyStrong}" />
+        <Setter Property="FontWeight" Value="{DynamicResource FontWeight.SemiBold}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Primary}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type hk:HkCountBadge}">
+                    <TextBlock Style="{x:Null}"
+                               Text="{TemplateBinding DisplayText}"
+                               Foreground="{TemplateBinding Foreground}"
+                               FlowDirection="LeftToRight"
+                               Language="en-US"
+                               NumberSubstitution.Substitution="European" />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

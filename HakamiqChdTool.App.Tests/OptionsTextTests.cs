@@ -1,5 +1,6 @@
 using System.IO;
 using System.Text.RegularExpressions;
+using System.Xml.Linq;
 
 namespace HakamiqChdTool.App.Tests;
 
@@ -212,8 +213,14 @@ internal static partial class Program
             "The watch folder box appears only when the option is on.");
 
         string tools = File.ReadAllText(FindRepoFile(Path.Combine("Views", "Options", "ExtTools.xaml")));
-        AssertTrue(tools.Contains("Text=\"{Binding ExternalToolsIgirVersion}\" Visibility=\"{Binding ExternalToolsIgirIsAvailable", StringComparison.Ordinal)
-            && tools.Contains("NumberSubstitution.Substitution=\"European\"", StringComparison.Ordinal),
+        XElement[] versions = [.. XDocument.Parse(tools).Descendants().Where(static e => (string?)e.Attribute("Text") == "{Binding ExternalToolsIgirVersion}")];
+        AssertEqual(1, versions.Length, "The igir version is written once.");
+        XElement template = XDocument.Load(FindRepoFile(Path.Combine("Resources", "Style", "HkControls.xaml"))).Descendants()
+            .Single(static e => e.Name.LocalName == "ControlTemplate" && e.Attributes().Any(static a => a.Name.LocalName == "Key" && a.Value == "Hk.Technical.LineTemplate"));
+        AssertTrue(versions[0].Name.LocalName == "HkTechnicalText"
+            && ((string?)versions[0].Attribute("Visibility") ?? string.Empty).StartsWith("{Binding ExternalToolsIgirIsAvailable,", StringComparison.Ordinal)
+            && (string?)versions[0].Attribute("Style") == "{StaticResource Hk.Technical}"
+            && template.ToString().Contains("Substitution=\"European\"", StringComparison.Ordinal),
             "The igir version uses Latin digits and is hidden when igir is unavailable, so 'unavailable' is not shown twice.");
     }
     // Numbers in Options text ("Windows 11", counts, sizes) use Latin digits in Arabic, like the rest of the app.

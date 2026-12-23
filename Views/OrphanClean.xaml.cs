@@ -24,8 +24,8 @@ public partial class OrphanedCleanupDialog : Window
             scanResult.TotalFiles,
             BidiText.Words(reclaimableSizeText));
 
-        ItemCountText = scanResult.Items.Count.ToString("N0", CultureInfo.CurrentCulture);
-        FileCountText = scanResult.TotalFiles.ToString("N0", CultureInfo.CurrentCulture);
+        ItemCount = scanResult.Items.Count;
+        FileCount = scanResult.TotalFiles;
         ReclaimableSizeText = BidiText.Words(reclaimableSizeText);
 
         ProcessTempRootText = string.IsNullOrWhiteSpace(processTempRoot)
@@ -41,9 +41,9 @@ public partial class OrphanedCleanupDialog : Window
 
     public string SummaryText { get; }
 
-    public string ItemCountText { get; }
+    public int ItemCount { get; }
 
-    public string FileCountText { get; }
+    public int FileCount { get; }
 
     public string ReclaimableSizeText { get; }
 

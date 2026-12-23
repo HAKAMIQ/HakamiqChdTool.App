@@ -1,6 +1,7 @@
 <Window x:Class="HakamiqChdTool.App.Views.OrphanedCleanupDialog"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:hk="clr-namespace:HkDesignSystem.Wpf.Controls;assembly=HkDesignSystem.WPF"
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
         Title="{DynamicResource LocOrphanedCleanup_PromptTitle}"
         Width="640"
@@ -235,34 +236,6 @@
                 <Setter Property="TextTrimming"
                         Value="CharacterEllipsis" />
             </Style>
-
-            <Style x:Key="OrphanedCleanupDialog.TechnicalText"
-                   TargetType="{x:Type TextBlock}">
-                <Setter Property="FontFamily"
-                        Value="{DynamicResource FontFamily.Mono}" />
-                <Setter Property="FontSize"
-                        Value="{DynamicResource FontSize.CaptionSmall}" />
-                <Setter Property="FontWeight"
-                        Value="{DynamicResource FontWeight.Regular}" />
-                <Setter Property="Foreground"
-                        Value="{DynamicResource Brush.Text.Secondary}" />
-                <Setter Property="FlowDirection"
-                        Value="{DynamicResource TechnicalText.FlowDirection}" />
-                <Setter Property="Language"
-                        Value="{DynamicResource TechnicalText.Language}" />
-                <Setter Property="TextAlignment"
-                        Value="Left" />
-                <Setter Property="TextWrapping"
-                        Value="Wrap" />
-                <Setter Property="TextTrimming"
-                        Value="None" />
-                <Setter Property="HorizontalAlignment"
-                        Value="Stretch" />
-                <Setter Property="SnapsToDevicePixels"
-                        Value="True" />
-                <Setter Property="UseLayoutRounding"
-                        Value="True" />
-            </Style>
         </ResourceDictionary>
     </Window.Resources>
 
@@ -373,7 +346,8 @@
                         <Border Margin="{DynamicResource Inset.0.12.0.0}"
                                 Style="{StaticResource OrphanedCleanupDialog.Card}">
 
-                            <Grid>
+                            <hk:HkRegion AutomationProperties.AutomationId="CleanupSummaryRegion"
+                                         AutomationProperties.Name="{DynamicResource LocOrphanedCleanup_ScanSummaryTitle}">
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto" />
                                     <RowDefinition Height="{DynamicResource Grid.Space.12}" />
@@ -401,9 +375,9 @@
                                             <TextBlock Text="{DynamicResource LocOrphanedCleanup_ItemsLabel}"
                                                        Style="{StaticResource OrphanedCleanupDialog.MetricLabelText}" />
 
-                                            <TextBlock Margin="{DynamicResource Inset.0.4.0.0}"
-                                                       Text="{Binding ItemCountText, Mode=OneWay}"
-                                                       Style="{StaticResource OrphanedCleanupDialog.MetricValueText}" />
+                                            <hk:HkCountBadge Margin="{DynamicResource Inset.0.4.0.0}"
+                                                             Count="{Binding ItemCount, Mode=OneWay}"
+                                                             Style="{StaticResource Hk.Count}" />
                                         </StackPanel>
                                     </Border>
 
@@ -413,9 +387,9 @@
                                             <TextBlock Text="{DynamicResource LocOrphanedCleanup_FilesLabel}"
                                                        Style="{StaticResource OrphanedCleanupDialog.MetricLabelText}" />
 
-                                            <TextBlock Margin="{DynamicResource Inset.0.4.0.0}"
-                                                       Text="{Binding FileCountText, Mode=OneWay}"
-                                                       Style="{StaticResource OrphanedCleanupDialog.MetricValueText}" />
+                                            <hk:HkCountBadge Margin="{DynamicResource Inset.0.4.0.0}"
+                                                             Count="{Binding FileCount, Mode=OneWay}"
+                                                             Style="{StaticResource Hk.Count}" />
                                         </StackPanel>
                                     </Border>
 
@@ -440,12 +414,18 @@
                                                    HorizontalAlignment="Stretch"
                                                    TextAlignment="Left" />
 
-                                        <TextBlock Margin="{DynamicResource Inset.0.6.0.0}"
-                                                   Text="{Binding ProcessTempRootText, Mode=OneWay}"
-                                                   Style="{StaticResource OrphanedCleanupDialog.TechnicalText}" />
+                                        <hk:HkTechnicalText Margin="{DynamicResource Inset.0.6.0.0}"
+                                                            Text="{Binding ProcessTempRootText, Mode=OneWay}"
+                                                            HorizontalAlignment="Stretch"
+                                                            FontFamily="{DynamicResource FontFamily.Mono}"
+                                                            FontSize="{DynamicResource FontSize.CaptionSmall}"
+                                                            Foreground="{DynamicResource Brush.Text.Secondary}"
+                                                            AutomationProperties.AutomationId="CleanupTempFolder"
+                                                            AutomationProperties.Name="{DynamicResource LocOrphanedCleanup_TempRootLabel}"
+                                                            Style="{StaticResource Hk.Technical.SelectWrap}" />
                                     </StackPanel>
                                 </Border>
-                            </Grid>
+                            </hk:HkRegion>
                         </Border>
 
                         <Border Margin="{DynamicResource Inset.0.12.0.0}"

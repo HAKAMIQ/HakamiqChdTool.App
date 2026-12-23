@@ -95,6 +95,9 @@ internal static partial class Program
                 case "redump-results" or "arabic-names" or "failure-texts" or "verdicts":
                     RunResultTexts(name);
                     return 0;
+                case "hk-controls":
+                    RunHkControlsUi(workDirectory);
+                    return 0;
                 case "shots":
                     RunScreenshots(workDirectory);
                     return 0;

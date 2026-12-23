@@ -1,6 +1,7 @@
 <UserControl x:Class="HakamiqChdTool.App.Views.Main.OperationModePanel"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:hk="clr-namespace:HkDesignSystem.Wpf.Controls;assembly=HkDesignSystem.WPF"
              xmlns:input="clr-namespace:System.Windows.Input;assembly=PresentationCore"
              FlowDirection="{DynamicResource App.FlowDirection}"
              Language="{DynamicResource App.XmlLanguage}"
@@ -300,7 +301,8 @@
             BorderBrush="{DynamicResource Brush.Transparent}"
             BorderThickness="{DynamicResource Inset.None}">
 
-        <Grid>
+        <hk:HkRegion AutomationProperties.AutomationId="OperationModeRegion"
+                     AutomationProperties.Name="{DynamicResource LocUi_Card_Mode_Title}">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="{DynamicResource Grid.Space.8}" />
@@ -387,6 +389,6 @@
                          ToolTip="{StaticResource AppTip.OpMode.5}"
                          Style="{StaticResource OperationModePanelModeChip}"
                          Click="OnOperationModeRadioClick" />
-        </Grid>
+        </hk:HkRegion>
     </Border>
 </UserControl>

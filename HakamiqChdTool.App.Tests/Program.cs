@@ -480,6 +480,7 @@ internal static partial class Program
                 new("List items have names a screen reader can speak", TestListItemsHaveReadableNames),
                 new("Dialogs lay out without clipping across languages, themes and display sizes", () => TestWindowsMatrixLayout(workDirectory)),
                 new("A stopped or unreadable check is never called valid", TestVerificationResultNeedsAFinishedCheck),
+                new("The library's controls: named regions, readable and selectable values in every window", () => RunIsolatedUiChild("hk-controls", workDirectory)),
                 new("Redump results: every status in both languages, with all known values once", () => RunIsolatedUiChild("redump-results", workDirectory)),
                 new("Names like 7-Zip and SHA-1 are drawn in the right order in Arabic", () => RunIsolatedUiChild("arabic-names", workDirectory)),
                 new("A failed row gives its reason in both languages", () => RunIsolatedUiChild("failure-texts", workDirectory)),
