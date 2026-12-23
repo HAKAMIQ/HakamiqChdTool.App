@@ -262,6 +262,13 @@ internal static partial class Program
 
         Expander report = VisualChildren<Expander>(window).Single();
         ScrollViewer scroller = VisualChildren<ScrollViewer>(window).First(viewer => viewer.MaxHeight == 330);
+
+        // The fields share one card and one label column, so the dialog in its default state
+        // shows every field at once: no scrollbar, and nothing cut off at the bottom.
+        window.UpdateLayout();
+        AssertEqual(0d, Math.Round(scroller.ScrollableHeight),
+            $"{context}: the dialog must show every field without scrolling.");
+
         report.IsExpanded = true;
         PumpDispatcher(window.Dispatcher, TimeSpan.FromMilliseconds(60));
         window.UpdateLayout();
@@ -282,13 +289,32 @@ internal static partial class Program
         AssertTrue(values.Select(value => value.SelectedText).SequenceEqual(view.ChdLogicalReport!.Metrics.Select(metric => metric.Value)),
             $"{context}: the selected report values must equal the original values.");
 
-        AssertTrue(scroller.ScrollableHeight > 0, $"{context}: the expanded report must make the dialog scrollable for this check.");
-        scroller.ScrollToTop();
-        window.UpdateLayout();
-        fileBox.RaiseEvent(new MouseWheelEventArgs(Mouse.PrimaryDevice, Environment.TickCount, -120) { RoutedEvent = UIElement.MouseWheelEvent });
-        window.UpdateLayout();
-        AssertTrue(scroller.VerticalOffset > 0, $"{context}: the mouse wheel over a selectable value must still scroll the dialog.");
-        scroller.ScrollToTop();
+        // What matters here is that a selectable value does not swallow the wheel, not how tall
+        // the dialog happens to be. The dense layout can fit even the expanded report, so cap the
+        // viewport to guarantee something to scroll instead of relying on the content overflowing.
+        double viewportLimit = scroller.MaxHeight;
+        try
+        {
+            if (scroller.ScrollableHeight <= 0)
+            {
+                scroller.MaxHeight = Math.Max(40, scroller.ActualHeight - 60);
+                window.UpdateLayout();
+            }
+
+            AssertTrue(scroller.ScrollableHeight > 0, $"{context}: the capped viewport must leave something to scroll for this check.");
+            scroller.ScrollToTop();
+            window.UpdateLayout();
+            fileBox.RaiseEvent(new MouseWheelEventArgs(Mouse.PrimaryDevice, Environment.TickCount, -120) { RoutedEvent = UIElement.MouseWheelEvent });
+            window.UpdateLayout();
+            AssertTrue(scroller.VerticalOffset > 0, $"{context}: the mouse wheel over a selectable value must still scroll the dialog.");
+            scroller.ScrollToTop();
+        }
+        finally
+        {
+            scroller.MaxHeight = viewportLimit;
+            window.UpdateLayout();
+        }
+
         report.IsExpanded = false;
         PumpDispatcher(window.Dispatcher, TimeSpan.FromMilliseconds(60));
     }

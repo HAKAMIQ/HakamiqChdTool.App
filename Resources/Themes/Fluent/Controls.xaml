@@ -113,7 +113,7 @@
            TargetType="{x:Type Button}">
         <Setter Property="MinHeight" Value="{DynamicResource Space.32}" />
         <Setter Property="MinWidth" Value="{DynamicResource Space.80}" />
-        <Setter Property="Padding" Value="12,5" />
+        <Setter Property="Padding" Value="{DynamicResource Inset.12.5}" />
         <Setter Property="Background" Value="{DynamicResource Brush.Control.Fill.Rest}" />
         <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Primary}" />
         <Setter Property="BorderBrush" Value="{DynamicResource Brush.Control.Stroke.Default}" />
@@ -179,7 +179,7 @@
            TargetType="{x:Type primitives:ToggleButton}">
         <Setter Property="MinHeight" Value="{DynamicResource Space.32}" />
         <Setter Property="MinWidth" Value="{DynamicResource Space.80}" />
-        <Setter Property="Padding" Value="12,5" />
+        <Setter Property="Padding" Value="{DynamicResource Inset.12.5}" />
         <Setter Property="Background" Value="{DynamicResource Brush.Control.Fill.Rest}" />
         <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Primary}" />
         <Setter Property="BorderBrush" Value="{DynamicResource Brush.Control.Stroke.Default}" />

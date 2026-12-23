@@ -137,7 +137,10 @@
         <Style x:Key="MainHeaderTitleText"
                TargetType="{x:Type TextBlock}"
                BasedOn="{StaticResource MainHeaderGeneralText}">
-            <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Primary}" />
+            <!-- The app name is the identity, not an action: it carries the logo crimson.
+                 The colour keeps the L* of the blue it replaces, so the contrast ratio
+                 against the header surface is unchanged. -->
+            <Setter Property="Foreground" Value="{DynamicResource BrandChdTitleBrush}" />
             <Setter Property="FontSize" Value="15" />
             <Setter Property="FontWeight" Value="{DynamicResource FontWeight.SemiBold}" />
             <Setter Property="TextTrimming" Value="CharacterEllipsis" />

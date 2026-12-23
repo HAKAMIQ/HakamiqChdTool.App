@@ -175,7 +175,7 @@
                 <Setter Property="Background"
                         Value="{DynamicResource Brush.Transparent}" />
                 <Setter Property="Padding"
-                        Value="8,4" />
+                        Value="{DynamicResource Inset.8.4}" />
                 <Setter Property="MinHeight"
                         Value="40" />
                 <Setter Property="VerticalAlignment"
@@ -209,7 +209,7 @@
                 <Setter Property="CornerRadius"
                         Value="{DynamicResource Radius.Control}" />
                 <Setter Property="Padding"
-                        Value="10,8" />
+                        Value="{DynamicResource Inset.10.8}" />
                 <Setter Property="MinHeight"
                         Value="56" />
                 <Setter Property="MaxHeight"
@@ -363,7 +363,7 @@
                 <Setter Property="MinHeight"
                         Value="28" />
                 <Setter Property="Padding"
-                        Value="10,4" />
+                        Value="{DynamicResource Inset.10.4}" />
                 <Setter Property="Background"
                         Value="{DynamicResource Brush.Layer.Surface}" />
                 <Setter Property="BorderBrush"

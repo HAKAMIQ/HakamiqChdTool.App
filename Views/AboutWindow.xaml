@@ -175,7 +175,7 @@
                    BasedOn="{StaticResource SecondaryButtonStyle}">
                 <Setter Property="Height" Value="36" />
                 <Setter Property="MinHeight" Value="36" />
-                <Setter Property="Padding" Value="10,6" />
+                <Setter Property="Padding" Value="{DynamicResource Inset.10.6}" />
                 <Setter Property="HorizontalContentAlignment" Value="Stretch" />
                 <Setter Property="VerticalContentAlignment" Value="Center" />
             </Style>
@@ -183,7 +183,7 @@
             <Style x:Key="About.ContributorCard"
                    TargetType="{x:Type Border}"
                    BasedOn="{StaticResource InnerCardStyle}">
-                <Setter Property="Padding" Value="8,6" />
+                <Setter Property="Padding" Value="{DynamicResource Inset.8.6}" />
                 <Setter Property="Margin" Value="2" />
             </Style>
 

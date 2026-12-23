@@ -11,7 +11,7 @@
 		<Setter Property="OverridesDefaultStyle" Value="True" />
 		<Setter Property="MinHeight" Value="{DynamicResource Space.32}" />
 		<Setter Property="MinWidth" Value="{DynamicResource Space.80}" />
-		<Setter Property="Padding" Value="12,5" />
+		<Setter Property="Padding" Value="{DynamicResource Inset.12.5}" />
 		<Setter Property="BorderThickness" Value="{DynamicResource Inset.1.All}" />
 		<Setter Property="Cursor" Value="{x:Static input:Cursors.Arrow}" />
 		<Setter Property="FontFamily" Value="{DynamicResource FontFamily.Base}" />

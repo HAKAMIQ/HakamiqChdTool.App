@@ -86,32 +86,32 @@
     <Color x:Key="Fluent.Grey.White">#FFFFFFFF</Color>
 
     <Color x:Key="Fluent.Brand.10">#FF061724</Color>
-    <Color x:Key="Fluent.Brand.20">#FF082338</Color>
-    <Color x:Key="Fluent.Brand.30">#FF0A2E4A</Color>
-    <Color x:Key="Fluent.Brand.40">#FF0C3B5E</Color>
-    <Color x:Key="Fluent.Brand.50">#FF0E4775</Color>
-    <Color x:Key="Fluent.Brand.60">#FF0F548C</Color>
-    <Color x:Key="Fluent.Brand.70">#FF115EA3</Color>
-    <Color x:Key="Fluent.Brand.80">#FF0F6CBD</Color>
-    <Color x:Key="Fluent.Brand.90">#FF2886DE</Color>
-    <Color x:Key="Fluent.Brand.100">#FF479EF5</Color>
-    <Color x:Key="Fluent.Brand.110">#FF62ABF5</Color>
-    <Color x:Key="Fluent.Brand.120">#FF77B7F7</Color>
-    <Color x:Key="Fluent.Brand.130">#FF96C6FA</Color>
-    <Color x:Key="Fluent.Brand.140">#FFB4D6FA</Color>
-    <Color x:Key="Fluent.Brand.150">#FFCFE4FA</Color>
+    <Color x:Key="Fluent.Brand.20">#FF00262B</Color>
+    <Color x:Key="Fluent.Brand.30">#FF003138</Color>
+    <Color x:Key="Fluent.Brand.40">#FF003F47</Color>
+    <Color x:Key="Fluent.Brand.50">#FF004C55</Color>
+    <Color x:Key="Fluent.Brand.60">#FF005A65</Color>
+    <Color x:Key="Fluent.Brand.70">#FF006672</Color>
+    <Color x:Key="Fluent.Brand.80">#FF007683</Color>
+    <Color x:Key="Fluent.Brand.90">#FF0091A1</Color>
+    <Color x:Key="Fluent.Brand.100">#FF00AABD</Color>
+    <Color x:Key="Fluent.Brand.110">#FF00B7CB</Color>
+    <Color x:Key="Fluent.Brand.120">#FF22C3D8</Color>
+    <Color x:Key="Fluent.Brand.130">#FF6AD0E1</Color>
+    <Color x:Key="Fluent.Brand.140">#FF9CDDE8</Color>
+    <Color x:Key="Fluent.Brand.150">#FFC2E8EF</Color>
     <Color x:Key="Fluent.Brand.160">#FFEBF3FC</Color>
 
     <Color x:Key="Fluent.Brand.Tint60">#FFEBF3FC</Color>
-    <Color x:Key="Fluent.Brand.Tint40">#FFB4D6FA</Color>
-    <Color x:Key="Fluent.Brand.Tint30">#FF96C6FA</Color>
-    <Color x:Key="Fluent.Brand.Tint20">#FF77B7F7</Color>
-    <Color x:Key="Fluent.Brand.Tint10">#FF2886DE</Color>
-    <Color x:Key="Fluent.Brand.Primary">#FF115EA3</Color>
-    <Color x:Key="Fluent.Brand.Shade10">#FF0F6CBD</Color>
-    <Color x:Key="Fluent.Brand.Shade20">#FF0F548C</Color>
-    <Color x:Key="Fluent.Brand.Shade30">#FF0C3B5E</Color>
-    <Color x:Key="Fluent.Brand.Shade40">#FF082338</Color>
+    <Color x:Key="Fluent.Brand.Tint40">#FF9CDDE8</Color>
+    <Color x:Key="Fluent.Brand.Tint30">#FF6AD0E1</Color>
+    <Color x:Key="Fluent.Brand.Tint20">#FF22C3D8</Color>
+    <Color x:Key="Fluent.Brand.Tint10">#FF0091A1</Color>
+    <Color x:Key="Fluent.Brand.Primary">#FF006672</Color>
+    <Color x:Key="Fluent.Brand.Shade10">#FF007683</Color>
+    <Color x:Key="Fluent.Brand.Shade20">#FF005A65</Color>
+    <Color x:Key="Fluent.Brand.Shade30">#FF003F47</Color>
+    <Color x:Key="Fluent.Brand.Shade40">#FF00262B</Color>
     <Color x:Key="Fluent.Brand.Shade50">#FF061724</Color>
 
     <Color x:Key="Color.Fluent.Neutral.Foreground.1">#FFFFFFFF</Color>
@@ -150,16 +150,16 @@
     <Color x:Key="Color.Fluent.Neutral.Stroke.3">#FF3D3D3D</Color>
     <Color x:Key="Color.Fluent.Neutral.Stroke.Subtle">#FF0A0A0A</Color>
 
-    <Color x:Key="Color.Fluent.Brand.Background">#FF115EA3</Color>
-    <Color x:Key="Color.Fluent.Brand.Background.Hover">#FF0F6CBD</Color>
-    <Color x:Key="Color.Fluent.Brand.Background.Pressed">#FF0C3B5E</Color>
-    <Color x:Key="Color.Fluent.Brand.Background.Selected">#FF0F548C</Color>
-    <Color x:Key="Color.Fluent.Brand.Background.2">#FF082338</Color>
-    <Color x:Key="Color.Fluent.Brand.Foreground.1">#FF479EF5</Color>
-    <Color x:Key="Color.Fluent.Brand.Foreground.2">#FF62ABF5</Color>
-    <Color x:Key="Color.Fluent.Brand.Foreground.OnLight">#FF1E78D7</Color>
-    <Color x:Key="Color.Fluent.Brand.Stroke.1">#FF479EF5</Color>
-    <Color x:Key="Color.Fluent.Brand.Stroke.2">#FF0E4775</Color>
+    <Color x:Key="Color.Fluent.Brand.Background">#FF006672</Color>
+    <Color x:Key="Color.Fluent.Brand.Background.Hover">#FF007683</Color>
+    <Color x:Key="Color.Fluent.Brand.Background.Pressed">#FF003F47</Color>
+    <Color x:Key="Color.Fluent.Brand.Background.Selected">#FF005A65</Color>
+    <Color x:Key="Color.Fluent.Brand.Background.2">#FF00262B</Color>
+    <Color x:Key="Color.Fluent.Brand.Foreground.1">#FF00AABD</Color>
+    <Color x:Key="Color.Fluent.Brand.Foreground.2">#FF00B7CB</Color>
+    <Color x:Key="Color.Fluent.Brand.Foreground.OnLight">#FF008493</Color>
+    <Color x:Key="Color.Fluent.Brand.Stroke.1">#FF00AABD</Color>
+    <Color x:Key="Color.Fluent.Brand.Stroke.2">#FF004C55</Color>
 
     <Color x:Key="Fluent.Status.Success.Background1">#FF052505</Color>
     <Color x:Key="Fluent.Status.Success.Background2">#FF094509</Color>
@@ -202,29 +202,29 @@
     <Color x:Key="Color.HoverSurface">#FF2C3036</Color>
     <Color x:Key="Color.PressedSurface">#FF1A1A1A</Color>
 
-    <Color x:Key="Color.Accent">#FF1D76D4</Color>
-    <Color x:Key="Color.Accent.Hover">#FF2A86E7</Color>
-    <Color x:Key="Color.Accent.Pressed">#FF165EA9</Color>
-    <Color x:Key="Color.Accent.Text">#FF8FCBFF</Color>
+    <Color x:Key="Color.Accent">#FF008290</Color>
+    <Color x:Key="Color.Accent.Hover">#FF0092A3</Color>
+    <Color x:Key="Color.Accent.Pressed">#FF006773</Color>
+    <Color x:Key="Color.Accent.Text">#FF67D4E5</Color>
     <Color x:Key="Color.Accent.Foreground">#FFFFFFFF</Color>
-    <Color x:Key="Color.Accent.Subtle">#FF10263A</Color>
-    <Color x:Key="Color.Brand">#FF115EA3</Color>
-    <Color x:Key="Color.Selection">#FF12395D</Color>
-    <Color x:Key="Color.SelectionBorder">#FF1E78D7</Color>
+    <Color x:Key="Color.Accent.Subtle">#FF00292F</Color>
+    <Color x:Key="Color.Brand">#FF006672</Color>
+    <Color x:Key="Color.Selection">#FF003E45</Color>
+    <Color x:Key="Color.SelectionBorder">#FF008493</Color>
 
     <Color x:Key="Color.CheckBox.Fill.Rest">#FF2B2B2B</Color>
     <Color x:Key="Color.CheckBox.Fill.Hover">#FF323232</Color>
     <Color x:Key="Color.CheckBox.Fill.Pressed">#FF1A1A1A</Color>
-    <Color x:Key="Color.CheckBox.Fill.Checked">#FF115EA3</Color>
-    <Color x:Key="Color.CheckBox.Fill.Checked.Hover">#FF0F6CBD</Color>
-    <Color x:Key="Color.CheckBox.Fill.Checked.Pressed">#FF0C3B5E</Color>
+    <Color x:Key="Color.CheckBox.Fill.Checked">#FF006672</Color>
+    <Color x:Key="Color.CheckBox.Fill.Checked.Hover">#FF007683</Color>
+    <Color x:Key="Color.CheckBox.Fill.Checked.Pressed">#FF003F47</Color>
     <Color x:Key="Color.CheckBox.Fill.Disabled">#FF202020</Color>
     <Color x:Key="Color.CheckBox.Stroke.Rest">#FF8A8A8A</Color>
     <Color x:Key="Color.CheckBox.Stroke.Hover">#FFB8B8B8</Color>
     <Color x:Key="Color.CheckBox.Stroke.Pressed">#FFD6D6D6</Color>
-    <Color x:Key="Color.CheckBox.Stroke.Checked">#FF115EA3</Color>
-    <Color x:Key="Color.CheckBox.Stroke.Checked.Hover">#FF0F6CBD</Color>
-    <Color x:Key="Color.CheckBox.Stroke.Checked.Pressed">#FF0C3B5E</Color>
+    <Color x:Key="Color.CheckBox.Stroke.Checked">#FF006672</Color>
+    <Color x:Key="Color.CheckBox.Stroke.Checked.Hover">#FF007683</Color>
+    <Color x:Key="Color.CheckBox.Stroke.Checked.Pressed">#FF003F47</Color>
     <Color x:Key="Color.CheckBox.Stroke.Disabled">#FF5C5C5C</Color>
     <Color x:Key="Color.CheckBox.Glyph.Checked">#FFFFFFFF</Color>
     <Color x:Key="Color.CheckBox.Glyph.Disabled">#FF5C5C5C</Color>
@@ -255,13 +255,13 @@
     <Color x:Key="Color.Control.Fill.Disabled">#FF17191C</Color>
     <Color x:Key="Color.Control.Stroke.Default">#FF3B4047</Color>
     <Color x:Key="Color.Control.Stroke.Strong">#FF707986</Color>
-    <Color x:Key="Color.Control.Stroke.Focus">#FF1E78D7</Color>
+    <Color x:Key="Color.Control.Stroke.Focus">#FF008493</Color>
 
-    <Color x:Key="Color.Brand.Accent">#FF1D76D4</Color>
-    <Color x:Key="Color.Brand.Accent.Hover">#FF2A86E7</Color>
-    <Color x:Key="Color.Brand.Accent.Pressed">#FF165EA9</Color>
-    <Color x:Key="Color.Brand.Accent.Subtle">#FF10263A</Color>
-    <Color x:Key="Color.Brand.Accent.Selected">#FF1B3850</Color>
+    <Color x:Key="Color.Brand.Accent">#FF008290</Color>
+    <Color x:Key="Color.Brand.Accent.Hover">#FF0092A3</Color>
+    <Color x:Key="Color.Brand.Accent.Pressed">#FF006773</Color>
+    <Color x:Key="Color.Brand.Accent.Subtle">#FF00292F</Color>
+    <Color x:Key="Color.Brand.Accent.Selected">#FF003C43</Color>
 
     <Color x:Key="Color.Status.Success">#FF54B054</Color>
     <Color x:Key="Color.Status.Warning">#FFFAA06B</Color>
@@ -277,7 +277,7 @@
     <Color x:Key="Color.Layer.Card">#FF25282D</Color>
     <Color x:Key="Color.Layer.Elevated">#FF303030</Color>
     <Color x:Key="Color.Foreground.OnAccent">#FFFFFFFF</Color>
-    <Color x:Key="Color.Accent.SelectedBackground">#FF143048</Color>
+    <Color x:Key="Color.Accent.SelectedBackground">#FF00343A</Color>
     <Color x:Key="Color.Accent.SelectedBorder">#00000000</Color>
     <Color x:Key="Color.Accent.SelectedForeground">#FFFFFFFF</Color>
     <Color x:Key="Color.Success">#FF54B054</Color>
@@ -300,10 +300,10 @@
     <Color x:Key="Color.SecondaryText">#FFD6D6D6</Color>
     <Color x:Key="Color.TertiaryText">#FFA3A3A3</Color>
     <Color x:Key="Color.AccentForeground">#FFFFFFFF</Color>
-    <Color x:Key="Color.AccentSoft">#FF10263A</Color>
-    <Color x:Key="Color.AccentBorder">#FF1D76D4</Color>
-    <Color x:Key="Color.BrandAccent">#FF1E78D7</Color>
-    <Color x:Key="Color.BrandChdTitle">#FF62ABF5</Color>
+    <Color x:Key="Color.AccentSoft">#FF00292F</Color>
+    <Color x:Key="Color.AccentBorder">#FF008290</Color>
+    <Color x:Key="Color.BrandAccent">#FF008493</Color>
+    <Color x:Key="Color.BrandChdTitle">#FFFF8271</Color>
 
     <Color x:Key="Color.PipelineSuccessForeground">#FF54B054</Color>
     <Color x:Key="Color.SuccessSoft">#FF052505</Color>
@@ -315,23 +315,23 @@
 
     <Color x:Key="Color.QueueHeader">#FF252525</Color>
     <Color x:Key="Color.QueueRowHover">#FF323232</Color>
-    <Color x:Key="Color.QueueRowSelected">#FF12395D</Color>
+    <Color x:Key="Color.QueueRowSelected">#FF003E45</Color>
     <Color x:Key="Color.QueueRowSelectedForeground">#FFFFFFFF</Color>
     <Color x:Key="Color.QueueRowSeparator">#FF333333</Color>
     <Color x:Key="Color.Progress.Track">#FF3D3D3D</Color>
-    <Color x:Key="Color.Progress.Fill">#FF115EA3</Color>
+    <Color x:Key="Color.Progress.Fill">#FF006672</Color>
     <Color x:Key="Color.QueueProgressTrack">#FF3D3D3D</Color>
     <Color x:Key="Color.QueueProgressTrackBorder">#FF3B4047</Color>
-    <Color x:Key="Color.QueueProgressFill">#FF115EA3</Color>
+    <Color x:Key="Color.QueueProgressFill">#FF006672</Color>
 
     <Color x:Key="Color.DropZone">#FF202020</Color>
     <Color x:Key="Color.DropZoneBorder">#FF3B4047</Color>
     <Color x:Key="Color.StatusBar">#FF252525</Color>
     <Color x:Key="Color.SubtleButton">#FF2B2B2B</Color>
     <Color x:Key="Color.SubtleButtonBorder">#FF3B4047</Color>
-    <Color x:Key="Color.ButtonPrimary">#FF115EA3</Color>
-    <Color x:Key="Color.ButtonPrimaryHover">#FF0F6CBD</Color>
-    <Color x:Key="Color.ButtonPrimaryPressed">#FF0C3B5E</Color>
+    <Color x:Key="Color.ButtonPrimary">#FF006672</Color>
+    <Color x:Key="Color.ButtonPrimaryHover">#FF007683</Color>
+    <Color x:Key="Color.ButtonPrimaryPressed">#FF003F47</Color>
     <Color x:Key="Color.ButtonPrimaryForeground">#FFFFFFFF</Color>
     <Color x:Key="Color.ButtonSecondary">#FF2B2B2B</Color>
     <Color x:Key="Color.ButtonSecondaryHover">#FF323232</Color>
@@ -351,15 +351,15 @@
     <Color x:Key="Color.Indicator.Stroke.Hover">#FFB8B8B8</Color>
     <Color x:Key="Color.Indicator.Stroke.Disabled">#FF5C5C5C</Color>
 
-    <Color x:Key="Color.TabSelected">#FF12395D</Color>
+    <Color x:Key="Color.TabSelected">#FF003E45</Color>
     <Color x:Key="Color.TabHover">#FF323232</Color>
     <Color x:Key="Color.SidebarSoft">#FF252525</Color>
 
     <Color x:Key="Color.HeaderSoftBackground">#FF202020</Color>
     <Color x:Key="Color.HeaderChromeForeground">#FFFFFFFF</Color>
     <Color x:Key="Color.HeaderChromeMutedForeground">#FFD6D6D6</Color>
-    <Color x:Key="Color.HeaderLogoPlateBackground">#FF082338</Color>
-    <Color x:Key="Color.HeaderLogoPlateBorder">#FF1E78D7</Color>
+    <Color x:Key="Color.HeaderLogoPlateBackground">#FF212121</Color>
+    <Color x:Key="Color.HeaderLogoPlateBorder">#FFD6433A</Color>
     <Color x:Key="Color.HeaderChromeDivider">#FF333333</Color>
     <Color x:Key="Color.Header.ThemeGlyph">#FF94A3B8</Color>
     <Color x:Key="Color.TopNavHoverBackground">#FF323232</Color>
@@ -369,12 +369,12 @@
     <Color x:Key="Color.DashboardHubCardBorder">#FF31353B</Color>
     <Color x:Key="Color.DashboardHubIconForeground">#FFFFFFFF</Color>
     <Color x:Key="Color.DashboardHubLabelForeground">#FFD6D6D6</Color>
-    <Color x:Key="Color.DashboardNavAccentLine">#FF1E78D7</Color>
+    <Color x:Key="Color.DashboardNavAccentLine">#FFD6433A</Color>
 
     <Color x:Key="Color.NeutralBadge">#FF2B2B2B</Color>
     <Color x:Key="Color.NeutralBadgeForeground">#FFD6D6D6</Color>
-    <Color x:Key="Color.ActiveBadge">#FF082338</Color>
-    <Color x:Key="Color.ActiveBadgeForeground">#FF62ABF5</Color>
+    <Color x:Key="Color.ActiveBadge">#FF00262B</Color>
+    <Color x:Key="Color.ActiveBadgeForeground">#FF00B7CB</Color>
     <Color x:Key="Color.SuccessBadge">#FF052505</Color>
     <Color x:Key="Color.SuccessBadgeForeground">#FF54B054</Color>
     <Color x:Key="Color.WarningBadge">#FF4A1E04</Color>
@@ -385,7 +385,7 @@
     <Color x:Key="Color.ComboBoxPopupBackground">#FF303030</Color>
     <Color x:Key="Color.ComboBoxPopupBorder">#FF3B4047</Color>
     <Color x:Key="Color.ComboBoxItemHover">#FF323232</Color>
-    <Color x:Key="Color.ComboBoxItemSelected">#FF12395D</Color>
+    <Color x:Key="Color.ComboBoxItemSelected">#FF003E45</Color>
 
     <Color x:Key="Color.SuccessPillBackground">#FF052505</Color>
     <Color x:Key="Color.SuccessPillForeground">#FF54B054</Color>
