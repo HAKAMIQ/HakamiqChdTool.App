@@ -100,6 +100,7 @@ try {
     # The tests write logs and a catalog database. A throwaway profile keeps them out of the user's data.
     $TestProfile = Join-Path ([System.IO.Path]::GetTempPath()) ('hakamiq-chd-tests-' + [System.Guid]::NewGuid().ToString('N'))
     $ProfileValues = [ordered]@{
+        HAKAMIQ_CHD_TEST_PROFILE = $TestProfile
         USERPROFILE = $TestProfile
         LOCALAPPDATA = Join-Path $TestProfile 'AppData\Local'
         APPDATA = Join-Path $TestProfile 'AppData\Roaming'

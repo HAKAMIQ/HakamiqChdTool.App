@@ -32,6 +32,17 @@ internal static partial class Program
             return RunCsoKitStubFixture(csoKitStubDescriptor, args);
         }
 
+        // Every test, however it is started, uses a profile of its own; never the settings and logs of the user.
+        if (!TestProfile.IsActive)
+        {
+            return TestProfile.RunInNewProfile(args);
+        }
+
+        if (args is ["--profile-probe"])
+        {
+            return RunProfileProbe();
+        }
+
         if (Array.Exists(args, argument => string.Equals(argument, "--mutex-probe", StringComparison.Ordinal)))
         {
             string mutexName = Array.Exists(args, argument => string.Equals(argument, "--mutex-probe-invalid-name", StringComparison.Ordinal))
@@ -104,6 +115,7 @@ internal static partial class Program
         {
             TestCase[] tests =
             [
+                new("Tests never use the profile of the user", () => TestRunnerNeverUsesTheProfileOfTheUser(workDirectory)),
                 new("Redump CSO consent and compliance preserve conversion state", () => RunIsolatedUiChild("redump-cso-consent", workDirectory)),
                 new("Redump CSO V2 verifies real decompressed content and cleans up", () => TestRedumpCsoV2(app, workDirectory).GetAwaiter().GetResult()),
                 new("SYSTEM.CNF is read from ISO 2048", () => TestIsoSystemCnfScan(app, workDirectory)),
