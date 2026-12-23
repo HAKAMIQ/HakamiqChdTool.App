@@ -121,6 +121,33 @@ public static class ArabicUi
         return Get("LocStatus_GenericActivity");
     }
 
+    /// <summary>
+    /// The reason of something that ended. Text that cannot be shown in this language becomes <paramref name="fallbackKey"/>;
+    /// "the operation is running" is never a reason.
+    /// </summary>
+    public static string EndReason(string? keyOrText, string fallbackKey)
+    {
+        string text = keyOrText?.Trim() ?? string.Empty;
+        if (text.Length == 0 || text == "-")
+        {
+            return Get(fallbackKey);
+        }
+
+        if (System.Windows.Application.Current?.TryFindResource(text) is string fromKey)
+        {
+            return LegacyStatusLineLocalizer.StripEmbeddedTechnicalSuffix(fromKey);
+        }
+
+        if (LegacyStatusLineLocalizer.TryResolveToResourceKey(text, out string legacyKey))
+        {
+            return LegacyStatusLineLocalizer.StripEmbeddedTechnicalSuffix(Get(legacyKey));
+        }
+
+        return !IsLocalizationResourceKey(text) && HasArabicLetters(text) == IsCurrentUiRightToLeft()
+            ? text
+            : Get(fallbackKey);
+    }
+
     public static string QueueCardTechnicalTokens(string? english)
     {
         return LegacyStatusLineLocalizer.ExtractTechnicalTokens(english);
@@ -275,6 +302,12 @@ public static class ArabicUi
         };
     }
 
+    /// <summary>Text for a status code. Anything that is not a resource key is text already.</summary>
+    public static string IntegrityStatusText(string? codeOrText) =>
+        string.IsNullOrWhiteSpace(codeOrText) ? string.Empty
+        : IsLocalizationResourceKey(codeOrText.Trim()) ? Get(codeOrText.Trim())
+        : codeOrText;
+
     public static string IntegrityColumnDisplay(
         IntegrityValidationState state,
         string statusMessage)
@@ -301,9 +334,9 @@ public static class ArabicUi
             return IsolateForCurrentLanguage(MissingText());
         }
 
-        if (HasArabicLetters(msg))
+        if (HasArabicLetters(msg) == IsCurrentUiRightToLeft())
         {
-            return IsolateForCurrentLanguage(IsCurrentUiRightToLeft() ? msg : Get("LocStatus_GenericActivity"));
+            return IsolateForCurrentLanguage(msg);
         }
 
         string resolved = ResolveDisplayString(msg);

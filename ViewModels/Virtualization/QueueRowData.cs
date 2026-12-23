@@ -64,7 +64,13 @@ public sealed class QueueRowData
     public ConversionPerformanceReport? ConversionPerformanceReport { get; set; }
 
     public IntegrityValidationState IntegrityState { get; set; } = IntegrityValidationState.None;
+    /// <summary>A text resource key, or text that is already in words.</summary>
     public string IntegrityMessage { get; set; } = "-";
+
+    public string IntegrityDetail { get; set; } = string.Empty;
+
+    /// <summary>Kept with the row, so the details are still there after the row leaves the screen.</summary>
+    public DeepHashAnalysisResult? RedumpResult { get; set; }
 
     public bool IsNamingCompliant { get; set; } = true;
     public string SuggestedStandardName { get; set; } = string.Empty;

@@ -235,12 +235,16 @@ public sealed partial class TaskQueueItemViewModel
         QueueVerificationResultPresenter.HasVerificationResult(IsVerificationReport, LogPath)
         && VerificationResultBadgeText.Length > 0;
 
-    public string VerificationResultBadgeText =>
-        QueueVerificationResultPresenter.BuildVerificationResultBadgeText(
+    public QueueVerifyBadge VerificationBadge =>
+        QueueVerificationResultPresenter.ResolveBadge(
             IntegrityState,
             FinishedResultCode,
             IsVerificationReport,
-            LogPath);
+            LogPath,
+            StatusDetail);
+
+    public string VerificationResultBadgeText =>
+        QueueVerificationResultPresenter.BadgeText(VerificationBadge);
 
     // A run can end with the state of the row set and its result code still empty; the state then says how it ended.
     private string FinishedResultCode => FinalResult != TaskFinalResultCodes.None

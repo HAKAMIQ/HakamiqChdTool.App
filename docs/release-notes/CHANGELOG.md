@@ -68,6 +68,15 @@ Version 2.0.2 was a local build and was never published; its changes are here.
   a stopped check no longer says "Internally valid".
 - Error messages in Settings, Library and About can be read again; they had almost
   the colour of the page.
+- Verify: a damaged CHD that makes chdman run forever no longer blocks the queue.
+  The app stops that chdman, says that the check did not finish, and goes on. It
+  does not call the file damaged, and never deletes or replaces a source for it.
+- Redump details: the result, its reason, the size and the console are right in
+  English too, and the hashes of a file are listed once.
+- "7-Zip", "SHA-1" and other names with numbers are drawn in the right order in
+  Arabic.
+- A failed row always gives a reason; in English some said that the operation was
+  still running.
 - Smaller windows and high scaling: the buttons and the "When done" choice are no
   longer cut off, and the queue scrolls to its last file.
 

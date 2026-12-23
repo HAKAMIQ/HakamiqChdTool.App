@@ -745,26 +745,12 @@ Path:
     <sys:String x:Key="LocDeepHash_TipUnmatchedFilesHeader">Unmatched files:</sys:String>
     <sys:String x:Key="LocDeepHash_TipNoRedumpMatch">The file didn't match the local Redump database.</sys:String>
     <sys:String x:Key="LocDeepHash_TipNoHashableFiles">No files that can be hashed were found.</sys:String>
-    <sys:String x:Key="LocDeepHash_TipHashFilesHeader">Scanned files:</sys:String>
-    <sys:String x:Key="LocDeepHash_TipTotalFiles">Total files: {0:N0}</sys:String>
-    <sys:String x:Key="LocDeepHash_TipTotalSize">Total size: {0}</sys:String>
-    <sys:String x:Key="LocDeepHash_TipFileSize">Size: {0}</sys:String>
-    <sys:String x:Key="LocDeepHash_TipHitResultsHeader">Match results:</sys:String>
-    <sys:String x:Key="LocDeepHash_TipPlatform">Platform: {0}</sys:String>
-    <sys:String x:Key="LocDeepHash_TipStandardName">Standard name: {0}</sys:String>
-    <sys:String x:Key="LocDeepHash_TipRecordName">Record name: {0}</sys:String>
-    <sys:String x:Key="LocDeepHash_TipMatchSource">Verification method: {0}</sys:String>
-    <sys:String x:Key="LocDeepHash_TipCrc">CRC: {0}</sys:String>
-    <sys:String x:Key="LocDeepHash_TipRegion">Region: {0}</sys:String>
-    <sys:String x:Key="LocDeepHash_TipVersion">Version: {0}</sys:String>
     <sys:String x:Key="LocDeepHash_MissingOutsideDescriptorFolder">{0} is outside the descriptor folder</sys:String>
     <sys:String x:Key="LocDeepHash_DescriptorMissingPaths">The descriptor references missing paths:
 {0}
 
 {1}</sys:String>
 
-    <sys:String x:Key="LocDeepHash_ByteCount">{0:N0} {1}</sys:String>
-    <sys:String x:Key="LocDeepHash_ByteSize">{0:0.##} {1} ({2:N0} {3})</sys:String>
     <sys:String x:Key="LocValue_Unavailable">Unavailable</sys:String>
     <sys:String x:Key="LocUnit_Byte">bytes</sys:String>
     <sys:String x:Key="LocWorkflow_ArchiveStageRequestedButInputIsNotArchive">Archive preparation was requested, but the selected file is not an archive.</sys:String>
@@ -1225,7 +1211,6 @@ Path:
     <sys:String x:Key="LocQueue_RawConflictBadge">RAW conflict</sys:String>
 
     <sys:String x:Key="LocRedump_NoSuggestedName">No suggested name.</sys:String>
-    <sys:String x:Key="LocRedump_NoDetails">No details.</sys:String>
 
 
 
@@ -1668,10 +1653,7 @@ Path:
     <sys:String x:Key="LocRedumpDetails_NoSuggestedName">No matching Redump name was found for this file.</sys:String>
     <sys:String x:Key="LocRedumpDetails_NoUsefulHashes">This scan did not produce displayable hash values.</sys:String>
     <sys:String x:Key="LocRedumpDetails_HashesPending">Hash values are being calculated and will appear when the scan completes.</sys:String>
-    <sys:String x:Key="LocRedumpDetails_UnnamedFile">Unnamed file</sys:String>
 
-    <sys:String x:Key="LocRedumpDetails_DefaultNotesNone">No additional notes.</sys:String>
-    <sys:String x:Key="LocRedumpDetails_DefaultNotesNoDatabase">Load or import the local Redump database from Settings, then scan again.</sys:String>
 
     <sys:String x:Key="LocRedumpDetails_StatusNoteMatched">This item matches the local Redump database. Review the standard name and hashes.</sys:String>
     <sys:String x:Key="LocRedumpDetails_StatusNotePartial">Only a partial match was found. Review the related files or the CUE/GDI file.</sys:String>
@@ -1815,6 +1797,8 @@ Path:
     <sys:String x:Key="LocQueue_VerificationBadgeRedumpMatched">Matches Redump</sys:String>
     <sys:String x:Key="LocQueue_VerificationBadgeMismatch">Mismatch</sys:String>
     <sys:String x:Key="LocQueue_VerificationBadgeInvalid">Invalid</sys:String>
+    <sys:String x:Key="LocQueue_VerificationBadgeNotFinished">Check not finished</sys:String>
+    <sys:String x:Key="LocQueue_VerificationBadgeNotCompared">Redump comparison not finished</sys:String>
 
     <sys:String x:Key="LocQueue_VerificationResultScopeInternalOnly">The CHD file is internally valid and usable.&#x0A;No damage was found in the container structure during verification.</sys:String>
     <sys:String x:Key="LocQueue_VerificationResultScopeRedumpMatched">The file matched the local Redump database. This is the most accurate verification result the app can provide.</sys:String>
@@ -1823,6 +1807,7 @@ Path:
     <sys:String x:Key="LocQueue_VerificationResultScopeNoDirectRedump">This input type is not matched directly with Redump. Use an extracted ISO/CUE/GDI image for Redump matching.</sys:String>
     <sys:String x:Key="LocQueue_VerificationResultScopeNoRedumpMatch">The file did not match the local Redump database. This is a warning, not a read failure or a reason to block conversion.</sys:String>
     <sys:String x:Key="LocQueue_VerificationResultScopeUnsupported">This file type does not currently support a detailed verification report.</sys:String>
+    <sys:String x:Key="LocQueue_VerificationResultScopeNotCompared">The comparison with the Redump database did not finish, so it says nothing about whether the file is good or damaged.</sys:String>
     <sys:String x:Key="LocQueue_VerificationResultPlayableCaveat">A successful check does not guarantee that the game will run on every emulator or device; compatibility depends on platform support, settings, and launch method.</sys:String>
 
 
@@ -1938,6 +1923,7 @@ Path:
     <sys:String x:Key="LocQueue_VerificationResultFileLabel">File</sys:String>
     <sys:String x:Key="LocQueue_VerificationResultStatusLabel">Status</sys:String>
     <sys:String x:Key="LocQueue_VerificationResultFailureAction">Recreate the CHD file from the original source, or try another copy.</sys:String>
+    <sys:String x:Key="LocQueue_VerificationResultNotFinishedAction">Run the check again. If it stops again, keep the source file and recreate the CHD from it, or try another copy.</sys:String>
     <sys:String x:Key="LocQueue_VerificationResultInternalDetails">The CHD file is internally valid and usable.&#x0A;No damage was found in the container structure during verification.</sys:String>
     <sys:String x:Key="LocExternalTools_SelectCsoKitToolTitle">Select csokit.exe</sys:String>
     <sys:String x:Key="LocExternalTools_InvalidCsoKitToolSelection">Select csokit.exe only and keep CsoKit.Native.dll beside it.</sys:String>

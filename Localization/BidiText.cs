@@ -1,6 +1,7 @@
 using System;
 using System.Globalization;
 using System.Linq;
+using System.Text;
 using System.Windows;
 
 namespace HakamiqChdTool.App.Localization;
@@ -35,7 +36,7 @@ public static class BidiText
     public static string Technical(string? value)
     {
         string text = Clean(value);
-        return text.Length == 0 ? string.Empty : Wrap(text, LeftToRightIsolate);
+        return text.Length == 0 ? string.Empty : Wrap(MarkNumbers(text) + LeftToRightMark, LeftToRightIsolate);
     }
 
     /// <summary>
@@ -43,7 +44,43 @@ public static class BidiText
     /// Arabic text only when every word carries its own left-to-right mark; one mark around the whole value is not enough.
     /// </summary>
     public static string Words(string value) =>
-        string.Join(' ', value.Split(' ').Select(static word => LeftToRightMark + word + LeftToRightMark));
+        string.Join(' ', value.Split(' ').Select(static word => LeftToRightMark + MarkNumbers(word) + LeftToRightMark));
+
+    /// <summary>
+    /// WPF ignores the isolate characters and shows "7-Zip" as "Zip-7" and "SHA-1" as "1-SHA" inside Arabic text.
+    /// A left-to-right mark on both sides of the number keeps the parts of such a name in order.
+    /// </summary>
+    private static string MarkNumbers(string value)
+    {
+        if (!value.Any(char.IsAsciiDigit) || !value.Any(char.IsAsciiLetter))
+        {
+            return value;
+        }
+
+        var text = new StringBuilder(value.Length + 8);
+        for (int i = 0; i < value.Length; i++)
+        {
+            bool digit = char.IsAsciiDigit(value[i]);
+            if (digit && (i == 0 || !IsInNumber(value, i - 1)))
+            {
+                text.Append(LeftToRightMark);
+            }
+
+            text.Append(value[i]);
+            if (digit && !(i + 1 < value.Length && IsInNumber(value, i + 1)))
+            {
+                text.Append(LeftToRightMark);
+            }
+        }
+
+        return text.ToString();
+    }
+
+    // A digit, or a separator between two digits as in 26.06 and 1,024.
+    private static bool IsInNumber(string value, int index) =>
+        char.IsAsciiDigit(value[index])
+        || (value[index] is '.' or ',' or ':' && index > 0 && index + 1 < value.Length
+            && char.IsAsciiDigit(value[index - 1]) && char.IsAsciiDigit(value[index + 1]));
 
     public static string FileName(string? value)
     {

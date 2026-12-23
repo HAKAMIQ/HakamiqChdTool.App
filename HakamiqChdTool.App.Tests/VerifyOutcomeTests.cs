@@ -49,8 +49,7 @@ internal static partial class Program
     {
         static QueueVerifyOutcome Outcome(IntegrityValidationState state, string finalResult)
         {
-            string badge = QueueVerificationResultPresenter.BuildVerificationResultBadgeText(state, finalResult, isVerificationReport: true, logPath: null);
-            return QueueVerificationResultPresenter.BuildVerifyView("Game.chd", "Game", badge, state, null, string.Empty, null).Outcome;
+            return VerifyViewFor(state, finalResult).Outcome;
         }
 
         AssertEqual(QueueVerifyOutcome.Valid, Outcome(IntegrityValidationState.None, TaskFinalResultCodes.Healthy), "A finished check without Redump.");
@@ -69,8 +68,7 @@ internal static partial class Program
             (IntegrityValidationState.None, TaskFinalResultCodes.FailedVerify, "Icon.Error", "Brush.Error", "Brush.Error")
         })
         {
-            string badge = QueueVerificationResultPresenter.BuildVerificationResultBadgeText(state, result, isVerificationReport: true, logPath: null);
-            var dialog = new VerificationResultDialog(QueueVerificationResultPresenter.BuildVerifyView("Game.chd", "Game", badge, state, null, string.Empty, null));
+            var dialog = new VerificationResultDialog(VerifyViewFor(state, result));
             AssertTrue(ReferenceEquals(dialog.FindResource(icon), dialog.ResultStatusIcon.Data), result + "/" + state + ": the icon.");
             AssertTrue(ReferenceEquals(dialog.FindResource(iconBrush), dialog.ResultStatusIcon.Fill), result + "/" + state + ": the icon colour.");
             AssertTrue(ReferenceEquals(dialog.FindResource(textBrush), dialog.ResultStatusValue.Foreground), result + "/" + state + ": the text colour.");

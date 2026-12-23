@@ -109,7 +109,7 @@ internal static partial class Program
         Dictionary<string, string> arabic = LoadStrings("ArabicStrings.xaml");
         foreach (string key in new[] { "LocAdv_HunkPresetSmallDescription", "LocAdv_HunkPresetBalancedDescription", "LocAdv_HunkPresetLargeDescription" })
         {
-            AssertTrue(english[key].Contains("PS2 DVD and PSP", StringComparison.Ordinal) && arabic[key].Contains("PS2 DVD", StringComparison.Ordinal),
+            AssertTrue(english[key].Contains("PS2 DVD and PSP", StringComparison.Ordinal) && PlainText(arabic[key]).Contains("PS2 DVD", StringComparison.Ordinal),
                 $"{key} says the preset is not applied to PS2 DVD and PSP images.");
         }
     }

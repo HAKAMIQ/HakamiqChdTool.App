@@ -70,8 +70,8 @@ public partial class MainWindow
                 ApplyIntegrityAndSync(
                     item,
                     IntegrityValidationState.Error,
-                    ArabicUi.Get(MainWindowMessages.IntegrityErrorShort),
-                    ArabicUi.Get(MainWindowMessages.IntegrityNoDiskFileBody));
+                    MainWindowMessages.IntegrityErrorShort,
+                    MainWindowMessages.IntegrityNoDiskFileBody);
 
                 ApplyRedumpProgressAndSync(
                     item,
@@ -95,8 +95,8 @@ public partial class MainWindow
                 ApplyIntegrityAndSync(
                     item,
                     IntegrityValidationState.None,
-                    ArabicUi.Get(MainWindowMessages.DeepIntegrityDisabledShort),
-                    ArabicUi.Get(MainWindowMessages.DeepIntegrityDisabledDetail));
+                    MainWindowMessages.DeepIntegrityDisabledShort,
+                    MainWindowMessages.DeepIntegrityDisabledDetail);
 
                 ApplyRedumpProgressAndSync(
                     item,
@@ -157,7 +157,7 @@ public partial class MainWindow
                         ApplyIntegrityAndSync(
                             item,
                             IntegrityValidationState.Validating,
-                            validatingMessage,
+                            MainWindowMessages.DeepIntegrityScanning,
                             probePath);
 
                         ApplyRedumpProgressAndSync(
@@ -251,12 +251,12 @@ public partial class MainWindow
 
                 ApplyRedumpResultAndSync(item, result);
 
-                DeepHashAnalysisView presentation = DeepHashAnalysisPresenter.Format(result);
+                string status = DeepHashAnalysisPresenter.Status(result);
 
                 ApplyRedumpProgressAndSync(
                     item,
                     RedumpOperationState.Completed,
-                    presentation.StatusMessage,
+                    status,
                     100d,
                     isIndeterminate: false,
                     currentBytes: 0L,
@@ -266,7 +266,7 @@ public partial class MainWindow
 
                 SetFooterStatus(ArabicUi.Format(
                     MainWindowMessages.Fmt_DeepIntegrityDone,
-                    presentation.StatusMessage));
+                    status));
             }).ConfigureAwait(false);
         }
         catch (OperationCanceledException ex)
@@ -281,8 +281,8 @@ public partial class MainWindow
                 ApplyIntegrityAndSync(
                     item,
                     IntegrityValidationState.None,
-                    ArabicUi.Get(MainWindowMessages.IntegrityCancelledDetail),
-                    ArabicUi.Get(MainWindowMessages.IntegrityCancelledDetail));
+                    MainWindowMessages.IntegrityCancelledDetail,
+                    MainWindowMessages.IntegrityCancelledDetail);
 
                 ApplyRedumpProgressAndSync(
                     item,
@@ -627,8 +627,8 @@ public partial class MainWindow
             ApplyIntegrityAndSync(
                 item,
                 IntegrityValidationState.Error,
-                ArabicUi.Get(MainWindowMessages.IntegrityErrorShort),
-                ArabicUi.Get("LocDeepHash_TipHashFailed"));
+                MainWindowMessages.IntegrityErrorShort,
+                "LocDeepHash_TipHashFailed");
         });
     }
 

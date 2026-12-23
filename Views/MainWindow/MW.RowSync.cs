@@ -84,32 +84,35 @@ public partial class MainWindow
     private void ApplyIntegrityAndSync(
         TaskQueueItemViewModel item,
         IntegrityValidationState state,
-        string statusMessage,
-        string detailTooltip)
+        string statusCode,
+        string detail,
+        DeepHashAnalysisResult? result = null)
     {
         _queueRowStore.Mutate(item.QueueItemId, row =>
         {
             row.IntegrityState = state;
-            row.IntegrityMessage = statusMessage;
+            row.IntegrityMessage = statusCode;
+            row.IntegrityDetail = detail;
+            row.RedumpResult = result;
         });
 
         item.SetIntegrityView(
             state,
-            statusMessage,
-            detailTooltip);
+            statusCode,
+            detail,
+            result);
     }
 
     private void ApplyRedumpResultAndSync(
         TaskQueueItemViewModel item,
         DeepHashAnalysisResult result)
     {
-        DeepHashAnalysisView presentation = DeepHashAnalysisPresenter.Format(result);
-
         ApplyIntegrityAndSync(
             item,
             result.State,
-            presentation.StatusMessage,
-            presentation.DetailTooltip);
+            result.StatusMessageKey,
+            result.DetailTooltipKey,
+            result);
 
         if (result.State == IntegrityValidationState.Verified &&
             !string.IsNullOrWhiteSpace(result.SuggestedStandardName))
@@ -202,7 +205,9 @@ public partial class MainWindow
             row.SbiCopiedCount = vm.SbiCopiedCount;
             row.PostProcessingFailureCount = vm.PostProcessingFailureCount;
             row.IntegrityState = vm.IntegrityState;
-            row.IntegrityMessage = vm.IntegrityStatusMessage;
+            row.IntegrityMessage = vm.IntegrityStatusCode;
+            row.IntegrityDetail = vm.IntegrityDetailCode;
+            row.RedumpResult = vm.RedumpResult;
             row.IsNamingCompliant = vm.IsNamingCompliant;
             row.SuggestedStandardName = vm.SuggestedStandardName;
             row.HasActiveQueueBinding = vm.HasActiveQueueBinding;

@@ -734,31 +734,17 @@
     <sys:String x:Key="LocRedumpV2_NormalizeChd">قراءة بيانات القرص من ملف CHD...</sys:String>
     <sys:String x:Key="LocRedumpV2_NormalizeArchive">استخراج بيانات الأرشيف للفحص...</sys:String>
     <sys:String x:Key="LocRedumpV2_NormalizeDolphinUnavailable">هذه الصيغة تحتاج تطبيعا مؤقتا إلى ISO/GCM، لكن أداة التطبيع غير متاحة حاليا.</sys:String>
-    <sys:String x:Key="LocRedumpV2_Ps3JbIrdOnly">مجلد PS3 JB لا يتحول إلى Redump ISO؛ هذا مسار IRD فقط.</sys:String>
+    <sys:String x:Key="LocRedumpV2_Ps3JbIrdOnly">مجلد PS&#x200E;3&#x200E; JB لا يتحول إلى Redump ISO؛ هذا مسار IRD فقط.</sys:String>
     <sys:String x:Key="LocRedumpV2_Ps3DecryptedNotOriginal">نسخة PS3 مفكوكة التشفير. استخدم ملف IRD للتحقق من المحتوى.</sys:String>
     <sys:String x:Key="LocRedumpV2_SpecializedPlatform">طابق الملف سجلا في Redump لمنصة {0}، لكن لا يفترض التطابق مع Redump لهذه المنصة أو نوع القرص دون مسار تحقق مخصص، لذلك لا يعرض كملف موثق.</sys:String>
     <sys:String x:Key="LocRedumpV2_MediaSystemMismatch">سجل Redump المطابق ({0}) لا يتوافق مع بنية هذا القرص ({1})، لذلك لا تقبل المطابقة كتحقق.</sys:String>
-    <sys:String x:Key="LocRedumpV2_ProofIncomplete">هذه ليست مطابقة كاملة مع Redump. يجب أن تكون جميع مسارات القرص موجودة وأن تتطابق في الحجم وMD5 وSHA-1 وCRC32 (تطابق {0} من أصل {1}).</sys:String>
+    <sys:String x:Key="LocRedumpV2_ProofIncomplete">هذه ليست مطابقة كاملة مع Redump. يجب أن تكون جميع مسارات القرص موجودة وأن تتطابق في الحجم وMD5 وSHA-&#x200E;1&#x200E; وCRC32 (تطابق {0} من أصل {1}).</sys:String>
     <sys:String x:Key="LocRedumpV2_StatusVerifiedFastPath">مطابق عبر بصمة بيانات CHD</sys:String>
-    <sys:String x:Key="LocRedumpV2_DetailFastPath">تمت المطابقة من قيمة SHA-1 لبيانات CHD الخام وحجمها المنطقي دون استخراجها. لا يستخدم هذا الفحص إلا للمنصات التي ثبتت صحته عليها بأقراص حقيقية.</sys:String>
+    <sys:String x:Key="LocRedumpV2_DetailFastPath">تمت المطابقة من قيمة SHA-&#x200E;1&#x200E; لبيانات CHD الخام وحجمها المنطقي دون استخراجها. لا يستخدم هذا الفحص إلا للمنصات التي ثبتت صحته عليها بأقراص حقيقية.</sys:String>
     <sys:String x:Key="LocDeepHash_TipNoHashableFiles">لا توجد ملفات قابلة للفحص.</sys:String>
-    <sys:String x:Key="LocDeepHash_TipHashFilesHeader">الملفات التي تم فحصها:</sys:String>
-    <sys:String x:Key="LocDeepHash_TipTotalFiles">إجمالي الملفات: {0:N0}</sys:String>
-    <sys:String x:Key="LocDeepHash_TipTotalSize">إجمالي الحجم: {0}</sys:String>
-    <sys:String x:Key="LocDeepHash_TipFileSize">الحجم: {0}</sys:String>
-    <sys:String x:Key="LocDeepHash_TipHitResultsHeader">نتائج المطابقة:</sys:String>
-    <sys:String x:Key="LocDeepHash_TipPlatform">المنصة: {0}</sys:String>
-    <sys:String x:Key="LocDeepHash_TipStandardName">الاسم القياسي: {0}</sys:String>
-    <sys:String x:Key="LocDeepHash_TipRecordName">اسم السجل: {0}</sys:String>
-    <sys:String x:Key="LocDeepHash_TipMatchSource">طريقة التحقق: {0}</sys:String>
-    <sys:String x:Key="LocDeepHash_TipCrc">CRC: {0}</sys:String>
-    <sys:String x:Key="LocDeepHash_TipRegion">المنطقة: {0}</sys:String>
-    <sys:String x:Key="LocDeepHash_TipVersion">الإصدار: {0}</sys:String>
     <sys:String x:Key="LocDeepHash_MissingOutsideDescriptorFolder">{0} خارج مجلد ملف الوصف</sys:String>
     <sys:String x:Key="LocDeepHash_DescriptorMissingPaths">ملف الوصف يشير إلى مسارات مفقودة:&#x0a;{0}&#x0a;&#x0a;{1}</sys:String>
 
-    <sys:String x:Key="LocDeepHash_ByteCount">{0:N0} {1}</sys:String>
-    <sys:String x:Key="LocDeepHash_ByteSize">{0:0.##} {1} ({2:N0} {3})</sys:String>
     <sys:String x:Key="LocValue_Unavailable">غير متوفر</sys:String>
     <sys:String x:Key="LocUnit_Byte">بايت</sys:String>
     <sys:String x:Key="LocWorkflow_ArchiveStageRequestedButInputIsNotArchive">تم طلب تجهيز أرشيف، لكن الملف المحدد ليس أرشيفا.</sys:String>
@@ -795,11 +781,11 @@
     <sys:String x:Key="LocWorkflow_CcdStagingFailed">تعذر تجهيز ملف ‎.img‎ الخاص بـ CloneCD في المجلد المؤقت. تحقق من المساحة الفارغة في قرص النظام ومن إمكانية قراءة الصورة.</sys:String>
     <sys:String x:Key="LocWorkflow_GdRomCueStagingFailed">تعذر تجهيز مسارات قرص Dreamcast في المجلد المؤقت. تأكد من المساحة الفارغة في قرص النظام وأن الملفات قابلة للقراءة.</sys:String>
     <sys:String x:Key="LocWorkflow_CcdImageNotAligned">حجم ملف ‎.img‎ الخاص بـ CloneCD ليس من مضاعفات 2352 بايت، لذلك فالصورة ناقصة أو ليست صورة قرص CD خاما.</sys:String>
-    <sys:String x:Key="LocWorkflow_StatusCreateMds">تم التعرف على صورة Alcohol 120% ‏(‎.mds‎). سينشأ ملف CUE مؤقت ويحول القرص باستخدام createcd. لن تحفظ بيانات القناة الفرعية إن وجدت في ملف ‎.mdf‎.</sys:String>
-    <sys:String x:Key="LocWorkflow_StatusCreateMdsDvd">تم التعرف على صورة DVD من Alcohol 120% ‏(‎.mds‎). سيحول ملف ‎.mdf‎ باستخدام createdvd.</sys:String>
-    <sys:String x:Key="LocWorkflow_MdsInvalid">تعذرت قراءة ملف ‎.mds‎ الخاص بـ Alcohol 120%، أو أنه يصف ترتيب مسارات لا يمكن تحويله بأمان.</sys:String>
-    <sys:String x:Key="LocWorkflow_MdsUnsupportedVersion">إصدار ملف ‎.mds‎ هذا غير مدعوم. تدعم ملفات MDS من الإصدار 1 فقط، أما MDS 2 وMDX فلا.</sys:String>
-    <sys:String x:Key="LocWorkflow_MdsMultiSession">تحتوي صورة Alcohol 120% هذه على أكثر من جلسة. لا تحول الأقراص متعددة الجلسات تجنبا لفقدان إحدى الجلسات.</sys:String>
+    <sys:String x:Key="LocWorkflow_StatusCreateMds">تم التعرف على صورة Alcohol &#x200E;120&#x200E;% ‏(‎.mds‎). سينشأ ملف CUE مؤقت ويحول القرص باستخدام createcd. لن تحفظ بيانات القناة الفرعية إن وجدت في ملف ‎.mdf‎.</sys:String>
+    <sys:String x:Key="LocWorkflow_StatusCreateMdsDvd">تم التعرف على صورة DVD من Alcohol &#x200E;120&#x200E;% ‏(‎.mds‎). سيحول ملف ‎.mdf‎ باستخدام createdvd.</sys:String>
+    <sys:String x:Key="LocWorkflow_MdsInvalid">تعذرت قراءة ملف ‎.mds‎ الخاص بـ Alcohol &#x200E;120&#x200E;%، أو أنه يصف ترتيب مسارات لا يمكن تحويله بأمان.</sys:String>
+    <sys:String x:Key="LocWorkflow_MdsUnsupportedVersion">إصدار ملف ‎.mds‎ هذا غير مدعوم. تدعم ملفات MDS من الإصدار 1 فقط، أما MDS &#x200E;2&#x200E; وMDX فلا.</sys:String>
+    <sys:String x:Key="LocWorkflow_MdsMultiSession">تحتوي صورة Alcohol &#x200E;120&#x200E;% هذه على أكثر من جلسة. لا تحول الأقراص متعددة الجلسات تجنبا لفقدان إحدى الجلسات.</sys:String>
     <sys:String x:Key="LocWorkflow_MdsImageMissing">لم يعثر على ملف ‎.mdf‎ الخاص بملف ‎.mds‎ هذا في نفس المجلد.</sys:String>
     <sys:String x:Key="LocWorkflow_MdsImageSizeMismatch">حجم ملف ‎.mdf‎ لا يطابق ما يصفه ملف ‎.mds‎، لذلك فالصورة ناقصة أو مقسمة إلى عدة ملفات.</sys:String>
     <sys:String x:Key="LocWorkflow_MdsStagingFailed">تعذر تجهيز ملف ‎.mdf‎ في المجلد المؤقت. تحقق من المساحة الفارغة في قرص النظام ومن إمكانية قراءة الصورة.</sys:String>
@@ -821,7 +807,7 @@
     <sys:String x:Key="LocWorkflow_CsoTempSpaceInsufficient">مساحة القرص المؤقت غير كافية لفك CSO إلى ISO مؤقت.</sys:String>
     <sys:String x:Key="LocWorkflow_CsoUnsupported">ملف CSO غير مدعوم حاليا. يدعم مسار العمل في التطبيق ملفات CSO v1 فقط في هذا الإصدار.</sys:String>
     <sys:String x:Key="LocWorkflow_PreparingZsoToIso">جار فك ZSO إلى ISO مؤقت قبل تحويل CHD.</sys:String>
-    <sys:String x:Key="LocWorkflow_ZsoToolTooOld">يحتاج فك ZSO إلى CsoKit 0.6.4 أو أحدث. حدث CsoKit أو أزل المسار الخارجي من الخيارات لاستخدام النسخة المرفقة.</sys:String>
+    <sys:String x:Key="LocWorkflow_ZsoToolTooOld">يحتاج فك ZSO إلى CsoKit &#x200E;0.6.4&#x200E; أو أحدث. حدث CsoKit أو أزل المسار الخارجي من الخيارات لاستخدام النسخة المرفقة.</sys:String>
     <sys:String x:Key="LocWorkflow_ZsoPreparationFailed">تعذر فك ZSO إلى ISO مؤقت، وقد يكون الملف تالفا أو ناقصا. لم يبدأ تحويل CHD.</sys:String>
     <sys:String x:Key="LocWorkflow_ZsoPreparationCancelled">ألغي فك ZSO قبل بدء تحويل CHD.</sys:String>
     <sys:String x:Key="LocWorkflow_ZsoPrepared">تم تجهيز ISO مؤقت من ZSO، وسيبدأ تحويل CHD.</sys:String>
@@ -848,7 +834,7 @@
     <sys:String x:Key="LocVerify_Match">تطابق الملف مع قاعدة التحقق المستوردة.</sys:String>
     <sys:String x:Key="LocVerify_Mismatch">لا تتطابق بصمات الملف مع قاعدة التحقق المستوردة.</sys:String>
     <sys:String x:Key="LocVerify_NoDatabaseImported">لا توجد قاعدة تحقق مستوردة. ستعرض البصمات فقط بدون مطابقة.</sys:String>
-    <sys:String x:Key="LocVerify_Md5Sha1LegacyWarning">MD5 وSHA-1 مفيدان للمطابقة مع القواعد القديمة، لكن لا يفضل الاعتماد عليهما وحدهما كدليل أمان.</sys:String>
+    <sys:String x:Key="LocVerify_Md5Sha1LegacyWarning">MD5 وSHA-&#x200E;1&#x200E; مفيدان للمطابقة مع القواعد القديمة، لكن لا يفضل الاعتماد عليهما وحدهما كدليل أمان.</sys:String>
     <sys:String x:Key="LocVerify_MultiTrackRequiresTrackHashes">الأقراص متعددة المسارات تحتاج تحققا لكل مسار. ملف CUE وحده ليس بيانات اللعبة.</sys:String>
     <sys:String x:Key="LocVerify_ChdHashNotOriginalDumpHash">بصمة ملف CHD لا تطابق عادة بصمة dump الأصلي لأن CHD حاوية مضغوطة.</sys:String>
     <sys:String x:Key="LocVerify_BiosNotProvided">لا يوفر البرنامج ملفات BIOS. يمكن فقط التحقق من ملفات يملكها المستخدم عبر قواعد محلية.</sys:String>
@@ -861,7 +847,7 @@
     <sys:String x:Key="LocChdProfile_Ps2CdLabel">Sony PlayStation 2 CD</sys:String>
     <sys:String x:Key="LocChdProfile_Ps2CdDescription">إصدارات PS2 التي تأتي على CD. يستخدم createcd.</sys:String>
     <sys:String x:Key="LocChdProfile_Ps2DvdLabel">Sony PlayStation 2 DVD</sys:String>
-    <sys:String x:Key="LocChdProfile_Ps2DvdDescription">صور ISO الخاصة بأقراص PS2 DVD. يستخدم createdvd.</sys:String>
+    <sys:String x:Key="LocChdProfile_Ps2DvdDescription">صور ISO الخاصة بأقراص PS&#x200E;2&#x200E; DVD. يستخدم createdvd.</sys:String>
     <sys:String x:Key="LocChdProfile_PspLabel">Sony PlayStation Portable</sys:String>
     <sys:String x:Key="LocChdProfile_PspDescription">صور PSP ISO تستخدم createdvd. ملفات CSO تحتاج فكا إلى ISO قبل التحويل.</sys:String>
     <sys:String x:Key="LocChdProfile_SaturnLabel">Sega Saturn</sys:String>
@@ -994,7 +980,7 @@
     <sys:String x:Key="LocPlatformDetect_CdiExtension">امتداد CDI شائع مع نسخ Dreamcast المعدلة أو المضغوطة.</sys:String>
     <sys:String x:Key="LocPlatformDetect_CsoExtension">امتداد CSO يرتبط عادة بألعاب PSP المضغوطة.</sys:String>
     <sys:String x:Key="LocPlatformDetect_ChdContainerOnly">امتداد CHD يحدد الحاوية فقط ولا يحدد منصة التشغيل.</sys:String>
-    <sys:String x:Key="LocPlatformDetect_CueSbi">وجود ملف SBI مطابق مع CUE مؤشر قوي على PlayStation 1.</sys:String>
+    <sys:String x:Key="LocPlatformDetect_CueSbi">وجود ملف SBI مطابق مع CUE مؤشر قوي على PlayStation &#x200E;1&#x200E;.</sys:String>
     <sys:String x:Key="LocPlatformDetect_CueMultiTrackPathHint">ملف CUE متعدد المسارات، مع مؤشرات في الاسم أو المسار.</sys:String>
     <sys:String x:Key="LocPlatformDetect_CueMultiTrackAmbiguous">ملف CUE متعدد المسارات أو BIN، وهذا شائع في PS1 وSaturn.</sys:String>
     <sys:String x:Key="LocPlatformDetect_XboxDefaultXbe">وجود ملف default.xbe داخل ISO مؤشر قوي على منصة Xbox الأصلية.</sys:String>
@@ -1007,7 +993,7 @@
 
     <sys:String x:Key="LocDiscProbe_SystemCnfPs2Boot2">تم العثور على BOOT2 داخل ملف SYSTEM.CNF.</sys:String>
     <sys:String x:Key="LocDiscProbe_SystemCnfPs1Hint">تم العثور على مؤشرات PlayStation داخل ملف SYSTEM.CNF.</sys:String>
-    <sys:String x:Key="LocDiscProbe_Ps3BluRayStructure">تم العثور على بنية PlayStation 3 / Blu-ray داخل صورة القرص.</sys:String>
+    <sys:String x:Key="LocDiscProbe_Ps3BluRayStructure">تم العثور على بنية PlayStation &#x200E;3&#x200E; / Blu-ray داخل صورة القرص.</sys:String>
 
     <sys:String x:Key="LocRedumpSync_DownloadStart">بدء تنزيل قاعدة بيانات Redump.</sys:String>
     <sys:String x:Key="LocRedumpSync_DownloadProgress">جار التنزيل: {0:0}%</sys:String>
@@ -1049,10 +1035,10 @@
     <sys:String x:Key="LocRuntimeTools_BundledToolUnsafe">مسار أداة chdman المرفقة ليس المسار الآمن المتوقع داخل مجلد التطبيق.</sys:String>
     <sys:String x:Key="LocRuntimeTools_BundledToolMissing">تعذر العثور على أداة chdman المرفقة.</sys:String>
     <sys:String x:Key="LocRuntimeTools_BundledToolInvalid">أداة chdman المرفقة غير صالحة أو تم تعديلها.</sys:String>
-    <sys:String x:Key="LocRuntimeTools_UnsupportedCpu">هذا المعالج لا يدعم مجموعة تعليمات x86-64-v2 المطلوبة لتشغيل chdman 0.289.</sys:String>
+    <sys:String x:Key="LocRuntimeTools_UnsupportedCpu">هذا المعالج لا يدعم مجموعة تعليمات x&#x200E;86&#x200E;-&#x200E;64&#x200E;-v&#x200E;2&#x200E; المطلوبة لتشغيل chdman &#x200E;0.289&#x200E;.</sys:String>
 
     <sys:String x:Key="LocArchive_NoChdFile">لم يتم العثور على ملف CHD داخل الأرشيف.</sys:String>
-    <sys:String x:Key="LocArchive_SevenZipUnavailable">تعذر العثور على أداة 7-Zip الضرورية.</sys:String>
+    <sys:String x:Key="LocArchive_SevenZipUnavailable">تعذر العثور على أداة &#x200E;7&#x200E;-Zip الضرورية.</sys:String>
     <sys:String x:Key="LocOperation_Cancelled">تم إلغاء العملية.</sys:String>
     <sys:String x:Key="LocArchive_PasswordRequired">هذا الأرشيف محمي بكلمة مرور.</sys:String>
     <sys:String x:Key="LocArchive_SelectiveExtractFailed">تعذر استخراج الملفات المطلوبة من الأرشيف.</sys:String>
@@ -1067,14 +1053,14 @@
     <sys:String x:Key="LocArchive_InvalidArchivePath">مسار الأرشيف غير صالح.</sys:String>
     <sys:String x:Key="LocArchive_InvalidDestinationPath">مسار مجلد الاستخراج غير صالح.</sys:String>
     <sys:String x:Key="LocArchive_FileNotFound">تعذر العثور على ملف الأرشيف.</sys:String>
-    <sys:String x:Key="LocArchive_SevenZipExecutablePathRequired">لم يتم تحديد مسار أداة 7-Zip.</sys:String>
-    <sys:String x:Key="LocArchive_SevenZipExecutablePathInvalid">مسار أداة 7-Zip غير صالح.</sys:String>
-    <sys:String x:Key="LocArchive_SevenZipExecutableNotFound">تعذر العثور على ملف أداة 7-Zip في المسار المحدد.</sys:String>
-    <sys:String x:Key="LocArchive_SevenZipProcessStartFailed">تعذر بدء عملية 7-Zip.</sys:String>
+    <sys:String x:Key="LocArchive_SevenZipExecutablePathRequired">لم يتم تحديد مسار أداة &#x200E;7&#x200E;-Zip.</sys:String>
+    <sys:String x:Key="LocArchive_SevenZipExecutablePathInvalid">مسار أداة &#x200E;7&#x200E;-Zip غير صالح.</sys:String>
+    <sys:String x:Key="LocArchive_SevenZipExecutableNotFound">تعذر العثور على ملف أداة &#x200E;7&#x200E;-Zip في المسار المحدد.</sys:String>
+    <sys:String x:Key="LocArchive_SevenZipProcessStartFailed">تعذر بدء عملية &#x200E;7&#x200E;-Zip.</sys:String>
     <sys:String x:Key="LocArchive_ResourceLimitExceeded">تم إيقاف الأرشيف لأنه تجاوز الحد الآمن لعدد العناصر أو المخرجات أو الحجم المستخرج أو مساحة القرص.</sys:String>
 
-    <sys:String x:Key="LocArchive_SevenZipToolFound">تم العثور على أداة 7-Zip.</sys:String>
-    <sys:String x:Key="LocArchive_SevenZipToolMissing">تعذر العثور على أداة 7-Zip.</sys:String>
+    <sys:String x:Key="LocArchive_SevenZipToolFound">تم العثور على أداة &#x200E;7&#x200E;-Zip.</sys:String>
+    <sys:String x:Key="LocArchive_SevenZipToolMissing">تعذر العثور على أداة &#x200E;7&#x200E;-Zip.</sys:String>
 
     <sys:String x:Key="LocConversion_Success">اكتمل التحويل بنجاح.</sys:String>
     <sys:String x:Key="LocExtraction_Success">اكتمل الاستخراج بنجاح.</sys:String>
@@ -1129,13 +1115,13 @@
     <sys:String x:Key="LocAdv_HunkPresetDefaultDescription">تحديد تلقائي لحجم الكتلة بواسطة MAME بناء على نوع الوسيط.</sys:String>
 
     <sys:String x:Key="LocAdv_HunkPresetSmallLabel">متقدم — صغير</sys:String>
-    <sys:String x:Key="LocAdv_HunkPresetSmallDescription">حجم كتلة أصغر؛ يحسن سرعة الوصول العشوائي للبيانات، لكنه قد يقلل من كفاءة الضغط. لا يطبق على ملفات PS2 DVD وPSP لأنها تحتاج حجما ثابتا.</sys:String>
+    <sys:String x:Key="LocAdv_HunkPresetSmallDescription">حجم كتلة أصغر؛ يحسن سرعة الوصول العشوائي للبيانات، لكنه قد يقلل من كفاءة الضغط. لا يطبق على ملفات PS&#x200E;2&#x200E; DVD وPSP لأنها تحتاج حجما ثابتا.</sys:String>
 
     <sys:String x:Key="LocAdv_HunkPresetBalancedLabel">متقدم — متوازن</sys:String>
-    <sys:String x:Key="LocAdv_HunkPresetBalancedDescription">حجم كتلة قياسي يوازن بين كفاءة الضغط وسرعة القراءة. لا يطبق على ملفات PS2 DVD وPSP لأنها تحتاج حجما ثابتا.</sys:String>
+    <sys:String x:Key="LocAdv_HunkPresetBalancedDescription">حجم كتلة قياسي يوازن بين كفاءة الضغط وسرعة القراءة. لا يطبق على ملفات PS&#x200E;2&#x200E; DVD وPSP لأنها تحتاج حجما ثابتا.</sys:String>
 
     <sys:String x:Key="LocAdv_HunkPresetLargeLabel">متقدم — كبير</sys:String>
-    <sys:String x:Key="LocAdv_HunkPresetLargeDescription">حجم كتلة أكبر؛ يحسن نسبة الضغط، لكنه قد يؤدي إلى بطء في القراءات الصغيرة. لا يطبق على ملفات PS2 DVD وPSP لأنها تحتاج حجما ثابتا.</sys:String>
+    <sys:String x:Key="LocAdv_HunkPresetLargeDescription">حجم كتلة أكبر؛ يحسن نسبة الضغط، لكنه قد يؤدي إلى بطء في القراءات الصغيرة. لا يطبق على ملفات PS&#x200E;2&#x200E; DVD وPSP لأنها تحتاج حجما ثابتا.</sys:String>
 
     <sys:String x:Key="LocAdv_IsoCreateOverrideAutoLabel">تلقائي حسب نوع القرص</sys:String>
     <sys:String x:Key="LocAdv_IsoCreateOverrideAutoDescription">يقوم التطبيق باكتشاف نوع الملف والقرص وتحديد الوضع المناسب تلقائيا.</sys:String>
@@ -1203,10 +1189,10 @@
     <sys:String x:Key="LocIntakeAdvisory_Convert">الملف جاهز للتحويل.</sys:String>
 
     <sys:String x:Key="LocPs2Advisory_DiscIdentitySummary">تم التعرف على قرص PS2:</sys:String>
-    <sys:String x:Key="LocPs2Advisory_BinCuePreferred">تم التعرف على إدخال PS2 بنمط CD. لاستخدام PS3 PS2 Classics، إبقاء CUE/BIN قد يكون أأمن من فرض ISO.</sys:String>
+    <sys:String x:Key="LocPs2Advisory_BinCuePreferred">تم التعرف على إدخال PS&#x200E;2&#x200E; بنمط CD. لاستخدام PS&#x200E;3&#x200E; PS&#x200E;2&#x200E; Classics، إبقاء CUE/BIN قد يكون أأمن من فرض ISO.</sys:String>
     <sys:String x:Key="LocPs2Advisory_CueFileRecommended">تم التعرف على BIN منفرد لإدخال PS2 بنمط CD. استخدم ملف CUE المطابق عند توفره حتى لا تضيع بنية المسارات.</sys:String>
-    <sys:String x:Key="LocPs2Advisory_CompactIsoMayNeedBinCue">يبدو هذا ISO صغيرا للـ PS2. إذا كان مصدره قرص PS2 أزرق CD، فقد يكون CUE/BIN أأمن لتوافق PS3 PS2 Classics.</sys:String>
-    <sys:String x:Key="LocPs2Advisory_ConfigMayBeRequired">بعض ألعاب PS2 تحتاج ملف PS2 Classics CONFIG لأفضل توافق على PS3. يمكن متابعة التحويل، لكن التشغيل غير مضمون.</sys:String>
+    <sys:String x:Key="LocPs2Advisory_CompactIsoMayNeedBinCue">يبدو هذا ISO صغيرا للـ PS&#x200E;2&#x200E;. إذا كان مصدره قرص PS&#x200E;2&#x200E; أزرق CD، فقد يكون CUE/BIN أأمن لتوافق PS&#x200E;3&#x200E; PS&#x200E;2&#x200E; Classics.</sys:String>
+    <sys:String x:Key="LocPs2Advisory_ConfigMayBeRequired">بعض ألعاب PS&#x200E;2&#x200E; تحتاج ملف PS&#x200E;2&#x200E; Classics CONFIG لأفضل توافق على PS&#x200E;3&#x200E;. يمكن متابعة التحويل، لكن التشغيل غير مضمون.</sys:String>
     <sys:String x:Key="LocPs2Advisory_SystemCnfBootDetected">تم التعرف على بنية قرص PS2 من ملف SYSTEM.CNF.</sys:String>
     <sys:String x:Key="LocPs2Advisory_EmulatorProfileDiffers">توافق PS2 على PS3 يعتمد على نوع المحاكي المستهدف. سلوك ps2_netemu قد يختلف عن ps2_gxemu.</sys:String>
     <sys:String x:Key="LocIntakeAdvisoryAction_Extract">استخراج</sys:String>
@@ -1219,7 +1205,6 @@
     <sys:String x:Key="LocQueue_RawConflictBadge">تعارض RAW</sys:String>
 
     <sys:String x:Key="LocRedump_NoSuggestedName">لا يوجد اسم مقترح</sys:String>
-    <sys:String x:Key="LocRedump_NoDetails">لا توجد تفاصيل</sys:String>
 
 
 
@@ -1662,10 +1647,7 @@
     <sys:String x:Key="LocRedumpDetails_NoSuggestedName">لم يتم العثور على اسم Redump مطابق لهذا الملف.</sys:String>
     <sys:String x:Key="LocRedumpDetails_NoUsefulHashes">لم ينتج هذا الفحص بصمات قابلة للعرض.</sys:String>
     <sys:String x:Key="LocRedumpDetails_HashesPending">يتم حساب البصمات وستظهر بعد اكتمال الفحص.</sys:String>
-    <sys:String x:Key="LocRedumpDetails_UnnamedFile">ملف بدون اسم</sys:String>
 
-    <sys:String x:Key="LocRedumpDetails_DefaultNotesNone">لا توجد ملاحظات إضافية.</sys:String>
-    <sys:String x:Key="LocRedumpDetails_DefaultNotesNoDatabase">استورد قاعدة Redump من الإعدادات المتقدمة، ثم أعد الفحص.</sys:String>
 
     <sys:String x:Key="LocRedumpDetails_StatusNoteMatched">تطابق العنصر مع قاعدة Redump المحلية. يمكنك مراجعة الاسم القياسي وقيم الهاش.</sys:String>
     <sys:String x:Key="LocRedumpDetails_StatusNotePartial">تم العثور على مطابقة جزئية فقط. راجع الملفات المرتبطة أو ملف CUE/GDI.</sys:String>
@@ -1809,6 +1791,8 @@
     <sys:String x:Key="LocQueue_VerificationBadgeRedumpMatched">مطابق لـ Redump</sys:String>
     <sys:String x:Key="LocQueue_VerificationBadgeMismatch">غير مطابق</sys:String>
     <sys:String x:Key="LocQueue_VerificationBadgeInvalid">غير سليم</sys:String>
+    <sys:String x:Key="LocQueue_VerificationBadgeNotFinished">لم يكتمل الفحص</sys:String>
+    <sys:String x:Key="LocQueue_VerificationBadgeNotCompared">لم تكتمل مقارنة Redump</sys:String>
 
     <sys:String x:Key="LocQueue_VerificationResultScopeInternalOnly">ملف CHD سليم داخليا وقابل للاستخدام.&#x0A;لم يتم العثور على تلف في بنية الحاوية أثناء الفحص.</sys:String>
     <sys:String x:Key="LocQueue_VerificationResultScopeRedumpMatched">تمت مطابقة الملف مع قاعدة Redump المحلية. هذه هي نتيجة التحقق الأكثر دقة التي يوفرها التطبيق.</sys:String>
@@ -1817,6 +1801,7 @@
     <sys:String x:Key="LocQueue_VerificationResultScopeNoDirectRedump">هذا النوع لا تتم مطابقته مباشرة مع Redump. استخدم صورة ISO/CUE/GDI مستخرجة لمطابقة Redump.</sys:String>
     <sys:String x:Key="LocQueue_VerificationResultScopeNoRedumpMatch">لم تتم مطابقة الملف مع قاعدة بيانات Redump المحلية. هذا تنبيه عام وليس فشلا في قراءة الملف أو خطأ يتطلب إيقاف المعالجة.</sys:String>
     <sys:String x:Key="LocQueue_VerificationResultScopeUnsupported">هذا النوع من الملفات لا يدعم تقرير التحقق التفصيلي حاليا.</sys:String>
+    <sys:String x:Key="LocQueue_VerificationResultScopeNotCompared">لم تكتمل المقارنة مع قاعدة Redump، لذا لا تدل على سلامة الملف أو تلفه.</sys:String>
     <sys:String x:Key="LocQueue_VerificationResultPlayableCaveat">نجاح الفحص لا يضمن تشغيل اللعبة على كل محاكي أو جهاز؛ التوافق يعتمد على دعم المنصة والإعدادات وطريقة التشغيل.</sys:String>
 
 
@@ -1910,7 +1895,7 @@
     <sys:String x:Key="LocChdPolicy_CreateDvdUnsupported">نسخة chdman المحددة لا تدعم أمر createdvd. لا يمكن تحويل ملفات ISO الخاصة بـ DVD/PSP/PS2 إلى CHD بأمان دون هذا الدعم.</sys:String>
     <sys:String x:Key="LocChdPolicy_ExtractDvdUnsupported">نسخة chdman المحددة لا تدعم أمر extractdvd. تم إيقاف عملية استخراج قرص DVD من ملف CHD قبل التنفيذ.</sys:String>
     <sys:String x:Key="LocChdPolicy_PspIsoCreateCdBlocked">تم منع تحويل ملف PSP ISO عبر أمر createcd. هذا المسار غير صحيح لصور ألعاب PSP، ولا يوجد مسار بديل آمن لاستخدام createcd.</sys:String>
-    <sys:String x:Key="LocChdPolicy_Ps2DvdIsoCreateCdBlocked">تم منع تحويل ملف PS2 DVD ISO عبر أمر createcd. يجب استخدام أمر createdvd فقط عند ضغط ملفات DVD إلى CHD.</sys:String>
+    <sys:String x:Key="LocChdPolicy_Ps2DvdIsoCreateCdBlocked">تم منع تحويل ملف PS&#x200E;2&#x200E; DVD ISO عبر أمر createcd. يجب استخدام أمر createdvd فقط عند ضغط ملفات DVD إلى CHD.</sys:String>
     <sys:String x:Key="LocChdPolicy_RequestedCompressionUnsupported">إعداد الضغط المطلوب غير مدعوم في نسخة chdman المحددة.</sys:String>
     <sys:String x:Key="LocChdPolicy_RequestedHunkSizeUnsupported">إعداد حجم الكتلة المطلوب غير مدعوم في نسخة chdman المحددة.</sys:String>
     <sys:String x:Key="LocChdPolicy_ExtractionMetadataRequired">لا يمكن استخراج ملف CHD قبل تحديد نوع الوسيط من البيانات الوصفية الخاصة بـ chdman. تم إيقاف العملية لتجنب استخدام أمر extractcd أو extractdvd بشكل خاطئ.</sys:String>
@@ -1924,7 +1909,7 @@
     <sys:String x:Key="LocExternalTools_IgirStatusChecking">جار الفحص...</sys:String>
     <sys:String x:Key="LocExternalTools_IgirSelect">اختيار igir.exe</sys:String>
     <sys:String x:Key="LocExternalTools_IgirToolFilter">igir (igir.exe)|igir.exe|ملفات تنفيذية (*.exe)|*.exe</sys:String>
-    <sys:String x:Key="LocExternalTools_IgirInvalid">اختر igir.exe الرسمي إصدار 5.8.1 المطابق لبصمة SHA-256 المعتمدة.</sys:String>
+    <sys:String x:Key="LocExternalTools_IgirInvalid">اختر igir.exe الرسمي إصدار 5.8.1 المطابق لبصمة SHA-&#x200E;256&#x200E; المعتمدة.</sys:String>
     <sys:String x:Key="LocQueue_VerificationResultFailureDetails">تعذر التحقق من سلامة ملف CHD.&#x0A;قد يكون الملف تالفا، غير مكتمل، أو بصيغة غير مدعومة.</sys:String>
     <sys:String x:Key="LocQueue_VerificationResultWarningTitle">تنبيه</sys:String>
     <sys:String x:Key="LocQueue_VerificationResultDetailsTitle">التفاصيل</sys:String>
@@ -1932,6 +1917,7 @@
     <sys:String x:Key="LocQueue_VerificationResultFileLabel">الملف</sys:String>
     <sys:String x:Key="LocQueue_VerificationResultStatusLabel">الحالة</sys:String>
     <sys:String x:Key="LocQueue_VerificationResultFailureAction">أعد إنشاء ملف CHD من المصدر الأصلي، أو جرب نسخة أخرى.</sys:String>
+    <sys:String x:Key="LocQueue_VerificationResultNotFinishedAction">أعد الفحص. إن توقف مرة أخرى فاحتفظ بالملف المصدر، وأعد إنشاء ملف CHD منه أو جرب نسخة أخرى.</sys:String>
     <sys:String x:Key="LocQueue_VerificationResultInternalDetails">ملف CHD سليم داخليا وقابل للاستخدام.&#x0A;لم يتم العثور على تلف في بنية الحاوية أثناء الفحص.</sys:String>
     <sys:String x:Key="LocExternalTools_SelectCsoKitToolTitle">تحديد csokit.exe</sys:String>
     <sys:String x:Key="LocExternalTools_InvalidCsoKitToolSelection">اختر ملف csokit.exe فقط وأبق CsoKit.Native.dll بجانبه.</sys:String>
@@ -2000,7 +1986,7 @@
     <sys:String x:Key="LocLib_Err_NoOutput">أدخل مجلد التنظيم المقترح.</sys:String>
     <sys:String x:Key="LocLib_Err_OutputNotAbsolute">يجب أن يكون المجلد المقترح مسارا كاملا.</sys:String>
     <sys:String x:Key="LocLib_Err_Unexpected">توقف التحليل بشكل غير متوقع. راجع السجل لمعرفة التفاصيل.</sys:String>
-    <sys:String x:Key="LocLib_IgirMissing">أداة igir غير متوفرة أو لم تجتز فحص SHA-256 والإصدار 5.8.1.</sys:String>
+    <sys:String x:Key="LocLib_IgirMissing">أداة igir غير متوفرة أو لم تجتز فحص SHA-&#x200E;256&#x200E; والإصدار 5.8.1.</sys:String>
     <sys:String x:Key="LocLib_IgirFailed">فشل تشغيل تقرير igir. أعد فحص الأداة ثم حاول مرة أخرى.</sys:String>
     <sys:String x:Key="LocLib_Status_Verified">مطابق</sys:String>
     <sys:String x:Key="LocLib_Status_Candidate">مرشح</sys:String>

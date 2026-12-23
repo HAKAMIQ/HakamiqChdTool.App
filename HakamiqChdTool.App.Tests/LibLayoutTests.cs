@@ -92,6 +92,9 @@ internal static partial class Program
                 case "mainwindow-details":
                     RunMainWindowDetails(workDirectory);
                     return 0;
+                case "redump-results" or "arabic-names" or "failure-texts" or "verdicts":
+                    RunResultTexts(name);
+                    return 0;
                 case "shots":
                     RunScreenshots(workDirectory);
                     return 0;
