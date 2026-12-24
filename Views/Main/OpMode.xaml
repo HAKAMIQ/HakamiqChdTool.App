@@ -9,115 +9,6 @@
              UseLayoutRounding="True">
 
     <UserControl.Resources>
-        <ToolTip x:Key="AppTip.OpMode.1"
-                 x:Shared="False"
-                 FlowDirection="{DynamicResource App.FlowDirection}"
-                 Language="{DynamicResource App.XmlLanguage}"
-                 Content="{DynamicResource LocUi_Mode_Convert_Tooltip}">
-            <ToolTip.ContentTemplate>
-                <DataTemplate>
-                    <TextBlock Text="{Binding Converter={StaticResource BidiTextConverter}, ConverterParameter=Mixed}"
-                               MaxWidth="{DynamicResource Layout.ToolTip.TextMaxWidth}"
-                               TextWrapping="Wrap"
-                               TextTrimming="None"
-                               LineHeight="{DynamicResource Font.LineHeight.ToolTip}"
-                               Foreground="{DynamicResource Brush.Text.Primary}"
-                               FontFamily="{DynamicResource FontFamily.Base}"
-                               FontSize="{DynamicResource FontSize.Caption}"
-                               FlowDirection="{DynamicResource App.FlowDirection}"
-                               Language="{DynamicResource App.XmlLanguage}"
-                               TextAlignment="{DynamicResource App.DefaultTextAlignment}" />
-                </DataTemplate>
-            </ToolTip.ContentTemplate>
-        </ToolTip>
-
-        <ToolTip x:Key="AppTip.OpMode.2"
-                 x:Shared="False"
-                 FlowDirection="{DynamicResource App.FlowDirection}"
-                 Language="{DynamicResource App.XmlLanguage}"
-                 Content="{DynamicResource LocUi_Mode_Extract_Tooltip}">
-            <ToolTip.ContentTemplate>
-                <DataTemplate>
-                    <TextBlock Text="{Binding Converter={StaticResource BidiTextConverter}, ConverterParameter=Mixed}"
-                               MaxWidth="{DynamicResource Layout.ToolTip.TextMaxWidth}"
-                               TextWrapping="Wrap"
-                               TextTrimming="None"
-                               LineHeight="{DynamicResource Font.LineHeight.ToolTip}"
-                               Foreground="{DynamicResource Brush.Text.Primary}"
-                               FontFamily="{DynamicResource FontFamily.Base}"
-                               FontSize="{DynamicResource FontSize.Caption}"
-                               FlowDirection="{DynamicResource App.FlowDirection}"
-                               Language="{DynamicResource App.XmlLanguage}"
-                               TextAlignment="{DynamicResource App.DefaultTextAlignment}" />
-                </DataTemplate>
-            </ToolTip.ContentTemplate>
-        </ToolTip>
-
-        <ToolTip x:Key="AppTip.OpMode.3"
-                 x:Shared="False"
-                 FlowDirection="{DynamicResource App.FlowDirection}"
-                 Language="{DynamicResource App.XmlLanguage}"
-                 Content="{DynamicResource LocUi_Mode_Verify_Tooltip}">
-            <ToolTip.ContentTemplate>
-                <DataTemplate>
-                    <TextBlock Text="{Binding Converter={StaticResource BidiTextConverter}, ConverterParameter=Mixed}"
-                               MaxWidth="{DynamicResource Layout.ToolTip.TextMaxWidth}"
-                               TextWrapping="Wrap"
-                               TextTrimming="None"
-                               LineHeight="{DynamicResource Font.LineHeight.ToolTip}"
-                               Foreground="{DynamicResource Brush.Text.Primary}"
-                               FontFamily="{DynamicResource FontFamily.Base}"
-                               FontSize="{DynamicResource FontSize.Caption}"
-                               FlowDirection="{DynamicResource App.FlowDirection}"
-                               Language="{DynamicResource App.XmlLanguage}"
-                               TextAlignment="{DynamicResource App.DefaultTextAlignment}" />
-                </DataTemplate>
-            </ToolTip.ContentTemplate>
-        </ToolTip>
-
-        <ToolTip x:Key="AppTip.OpMode.4"
-                 x:Shared="False"
-                 FlowDirection="{DynamicResource App.FlowDirection}"
-                 Language="{DynamicResource App.XmlLanguage}"
-                 Content="{DynamicResource LocUi_Mode_ScanConvert_Tooltip}">
-            <ToolTip.ContentTemplate>
-                <DataTemplate>
-                    <TextBlock Text="{Binding Converter={StaticResource BidiTextConverter}, ConverterParameter=Mixed}"
-                               MaxWidth="{DynamicResource Layout.ToolTip.TextMaxWidth}"
-                               TextWrapping="Wrap"
-                               TextTrimming="None"
-                               LineHeight="{DynamicResource Font.LineHeight.ToolTip}"
-                               Foreground="{DynamicResource Brush.Text.Primary}"
-                               FontFamily="{DynamicResource FontFamily.Base}"
-                               FontSize="{DynamicResource FontSize.Caption}"
-                               FlowDirection="{DynamicResource App.FlowDirection}"
-                               Language="{DynamicResource App.XmlLanguage}"
-                               TextAlignment="{DynamicResource App.DefaultTextAlignment}" />
-                </DataTemplate>
-            </ToolTip.ContentTemplate>
-        </ToolTip>
-
-        <ToolTip x:Key="AppTip.OpMode.5"
-                 x:Shared="False"
-                 FlowDirection="{DynamicResource App.FlowDirection}"
-                 Language="{DynamicResource App.XmlLanguage}"
-                 Content="{DynamicResource LocUi_Mode_ScanExtract_Tooltip}">
-            <ToolTip.ContentTemplate>
-                <DataTemplate>
-                    <TextBlock Text="{Binding Converter={StaticResource BidiTextConverter}, ConverterParameter=Mixed}"
-                               MaxWidth="{DynamicResource Layout.ToolTip.TextMaxWidth}"
-                               TextWrapping="Wrap"
-                               TextTrimming="None"
-                               LineHeight="{DynamicResource Font.LineHeight.ToolTip}"
-                               Foreground="{DynamicResource Brush.Text.Primary}"
-                               FontFamily="{DynamicResource FontFamily.Base}"
-                               FontSize="{DynamicResource FontSize.Caption}"
-                               FlowDirection="{DynamicResource App.FlowDirection}"
-                               Language="{DynamicResource App.XmlLanguage}"
-                               TextAlignment="{DynamicResource App.DefaultTextAlignment}" />
-                </DataTemplate>
-            </ToolTip.ContentTemplate>
-        </ToolTip>
         <Style x:Key="OperationModePanelText"
                TargetType="{x:Type TextBlock}">
             <Setter Property="FontFamily" Value="{DynamicResource FontFamily.Text}" />
@@ -331,13 +222,24 @@
                         CornerRadius="{DynamicResource Radius.Small}"
                         Opacity="{DynamicResource Opacity.Subtle}" />
 
-                <TextBlock Grid.Column="0"
-                           Grid.ColumnSpan="3"
-                           Margin="{DynamicResource Inset.8.0.0.0}"
-                           HorizontalAlignment="Left"
-                           Text="{DynamicResource LocUi_Card_Mode_Title}"
-                           Style="{StaticResource OperationModePanelHeaderTitleText}"
-                           Foreground="{DynamicResource Brush.Text.Secondary}" />
+                <StackPanel Grid.Column="0"
+                            Grid.ColumnSpan="3"
+                            Margin="{DynamicResource Inset.8.0.0.0}"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            Orientation="Horizontal">
+                    <TextBlock Text="{DynamicResource LocUi_Card_Mode_Title}"
+                               VerticalAlignment="Center"
+                               Style="{StaticResource OperationModePanelHeaderTitleText}"
+                               Foreground="{DynamicResource Brush.Text.Secondary}" />
+
+                    <!-- The three modes answer one question - which operation? - so one
+                         button answers it once, instead of a paragraph hovering over
+                         each chip in a panel this narrow. -->
+                    <ToggleButton Tag="{DynamicResource LocUi_Mode_Help}"
+                                  Style="{StaticResource AppInfoButton}"
+                                  AutomationProperties.AutomationId="OperationModeInfoButton" />
+                </StackPanel>
             </Grid>
 
             <RadioButton x:Name="ModeConvertRadio"
@@ -346,7 +248,6 @@
                          IsChecked="True"
                          Tag="{StaticResource Icon.Operation.Convert}"
                          Content="{DynamicResource LocUi_Mode_Convert}"
-                         ToolTip="{StaticResource AppTip.OpMode.1}"
                          Style="{StaticResource OperationModePanelModeChip}"
                          Click="OnOperationModeRadioClick" />
 
@@ -355,7 +256,6 @@
                          GroupName="OperationMode"
                          Tag="{StaticResource Icon.Operation.Extract}"
                          Content="{DynamicResource LocUi_Mode_Extract}"
-                         ToolTip="{StaticResource AppTip.OpMode.2}"
                          Style="{StaticResource OperationModePanelModeChip}"
                          Click="OnOperationModeRadioClick" />
 
@@ -364,7 +264,6 @@
                          GroupName="OperationMode"
                          Tag="{StaticResource Icon.Operation.Verify}"
                          Content="{DynamicResource LocUi_Mode_Verify}"
-                         ToolTip="{StaticResource AppTip.OpMode.3}"
                          Style="{StaticResource OperationModePanelModeChip}"
                          Click="OnOperationModeRadioClick" />
 
@@ -375,7 +274,6 @@
                          IsTabStop="False"
                          Tag="{StaticResource Icon.DatabaseSearch}"
                          Content="{DynamicResource LocUi_Mode_ScanConvert}"
-                         ToolTip="{StaticResource AppTip.OpMode.4}"
                          Style="{StaticResource OperationModePanelModeChip}"
                          Click="OnOperationModeRadioClick" />
 
@@ -386,7 +284,6 @@
                          IsTabStop="False"
                          Tag="{StaticResource Icon.FolderZip}"
                          Content="{DynamicResource LocUi_Mode_ScanExtract}"
-                         ToolTip="{StaticResource AppTip.OpMode.5}"
                          Style="{StaticResource OperationModePanelModeChip}"
                          Click="OnOperationModeRadioClick" />
         </hk:HkRegion>

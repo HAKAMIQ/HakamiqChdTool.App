@@ -1,4 +1,4 @@
-<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:sys="clr-namespace:System;assembly=System.Runtime">
 
@@ -187,6 +187,7 @@
 
     <sys:String x:Key="LocUi_Card_Input_Title">Input</sys:String>
     <sys:String x:Key="LocUi_Card_Mode_Title">Operation mode</sys:String>
+    <sys:String x:Key="LocUi_Mode_Help">Convert: ISO, CUE or GDI into CHD. ZIP, RAR and 7Z also work if there is a single disc inside.&#x0A;Extract: puts a CHD back to its original form. CD to CUE+BIN, DVD to ISO, hard disk to IMG.&#x0A;Verify: checks that a CHD file is intact.</sys:String>
     <sys:String x:Key="LocUi_Card_Actions_Title">Processing</sys:String>
     <sys:String x:Key="LocUi_Card_Tools_Title">Tools</sys:String>
     <sys:String x:Key="LocUi_Mode_Convert">Convert to CHD</sys:String>
@@ -196,11 +197,6 @@
     <sys:String x:Key="LocUi_Mode_IncludeSubfolders_Tooltip">When this is turned on, Add folder includes files from subfolders. You can change this in Settings.</sys:String>
     <sys:String x:Key="LocUi_Mode_ScanConvert">Legacy compatibility mode: scan then convert</sys:String>
     <sys:String x:Key="LocUi_Mode_ScanExtract">Legacy compatibility mode: scan then extract</sys:String>
-    <sys:String x:Key="LocUi_Mode_Convert_Tooltip">Accepts ISO, CUE, and GDI files directly. ZIP, RAR, and 7Z archives are supported only when they contain one convertible disc image with its required companion files.</sys:String>
-    <sys:String x:Key="LocUi_Mode_Extract_Tooltip">Extracts a CHD file based on its media type: CD to CUE + BIN, DVD to ISO, hard disk image to IMG, and RAW only when safe.</sys:String>
-    <sys:String x:Key="LocUi_Mode_Verify_Tooltip">Accepts CHD files and checks their integrity.</sys:String>
-    <sys:String x:Key="LocUi_Mode_ScanConvert_Tooltip">Compatibility mode. Use Include subfolders with the main operation instead.</sys:String>
-    <sys:String x:Key="LocUi_Mode_ScanExtract_Tooltip">Compatibility mode. Use Include subfolders with the main operation instead.</sys:String>
     <sys:String x:Key="LocUi_Footer_ChdNotConvertible">A CHD file cannot be converted to CHD. Choose Verify CHD or Extract from CHD.</sys:String>
     <sys:String x:Key="LocUi_Tool_RemoveCompleted">Remove completed</sys:String>
     <sys:String x:Key="LocUi_Tool_OpenSource">Open source location</sys:String>
@@ -578,7 +574,7 @@
     <sys:String x:Key="LocRecompress_PresetFast">Fast: zstd, quick to load</sys:String>
     <sys:String x:Key="LocRecompress_PresetDefault">chdman default</sys:String>
     <sys:String x:Key="LocRecompress_Replace">Replace the original files</sys:String>
-    <sys:String x:Key="LocRecompress_ReplaceDesc">After a new file is verified, matches the original and saves at least 1%, it replaces the original. When this is off, new files are saved to the folder below and nothing is overwritten.</sys:String>
+    <sys:String x:Key="LocRecompress_ReplaceDesc">Replaces the original only if the new file is intact and saves at least 1%. Turn it off and new files go to the folder below; nothing is deleted.</sys:String>
     <sys:String x:Key="LocRecompress_OutputFolder">Save new files to</sys:String>
     <sys:String x:Key="LocRecompress_Start">Start</sys:String>
     <sys:String x:Key="LocRecompress_Stop">Stop</sys:String>
@@ -628,7 +624,7 @@
     <sys:String x:Key="LocRecompress_OutputFile">New file</sys:String>
     <sys:String x:Key="LocRecompress_SameFolderHint">In the original file's folder, the new name gets (Recompressed) at the end.</sys:String>
     <sys:String x:Key="LocRecompress_KeepBelow">Keep the new file even if it saves less than 1%</sys:String>
-    <sys:String x:Key="LocRecompress_KeepBelowDesc">The new file is still verified first. This never replaces an original.</sys:String>
+    <sys:String x:Key="LocRecompress_KeepBelowDesc">Keeps the new file even when it saves no space. The original is never touched.</sys:String>
     <sys:String x:Key="LocRecompress_SummaryKept">{0} kept below 1%</sys:String>
     <sys:String x:Key="LocRecompress_SummarySkipped">{0} skipped</sys:String>
     <sys:String x:Key="LocRecompress_SummaryStopped">{0} stopped</sys:String>
@@ -676,7 +672,7 @@
     <sys:String x:Key="LocAdv_TargetEmulatorNoZstdLabel">RetroArch and older emulators</sys:String>
     <sys:String x:Key="LocAdv_TargetEmulatorNoZstdDescription">Keeps zstd out of the compression: Fast and Balanced become Maximum. Some emulators and older RetroArch cores, such as Beetle PSX, cannot read zstd CHDs.</sys:String>
     <sys:String x:Key="LocAfterRun_Label">When the queue finishes</sys:String>
-    <sys:String x:Key="LocAfterRun_Tip">What the computer does when this run finishes. Applies to this run only; a stopped run does nothing.</sys:String>
+    <sys:String x:Key="LocAfterRun_Tip">What the PC does when the run finishes. This run only, and not if you stop it.</sys:String>
     <sys:String x:Key="LocAfterRun_None">When done: nothing</sys:String>
     <sys:String x:Key="LocAfterRun_Sleep">When done: sleep</sys:String>
     <sys:String x:Key="LocAfterRun_Shutdown">When done: shut down</sys:String>
@@ -1299,7 +1295,7 @@ Path:
     <sys:String x:Key="LocRedumpSettings_ComplianceNotice">The app does not contain Redump files or games. Users must provide DAT files themselves and use them only to verify their legal copies.</sys:String>
     <sys:String x:Key="LocRedumpSettings_BrowseLocalFolderButton">Browse...</sys:String>
     <sys:String x:Key="LocRedumpSettings_PrepareLocalLibraryButton">Prepare matching database</sys:String>
-    <sys:String x:Key="LocRedumpSettings_PrepareLocalLibraryTooltip">Imports selected DAT/XML files into SQLite so game verification can match against Redump.</sys:String>
+    <sys:String x:Key="LocRedumpSettings_PrepareLocalLibraryTooltip">Prepares the DAT/XML files you picked so your games can be matched.</sys:String>
     <sys:String x:Key="LocRedumpSettings_LocalFolderScanEmpty">Choose a local Redump folder, then scan it.</sys:String>
     <sys:String x:Key="LocRedumpSettings_LocalFolderSelectedFormat">Selected folder: {0}</sys:String>
     <sys:String x:Key="LocRedumpSettings_LocalFolderScanRunning">Scanning local Redump folder...</sys:String>
@@ -1323,7 +1319,7 @@ Path:
     <sys:String x:Key="LocUi_Theme_Hakamiq">Hakamiq</sys:String>
     <sys:String x:Key="LocUi_Card_Tools_Subtitle">Manage the processing task queue and open file paths.</sys:String>
     <sys:String x:Key="LocRedump_Tool_Title">Redump</sys:String>
-    <sys:String x:Key="LocRedump_Tool_Subtitle">Optional verification. The result appears next to the file in the queue.</sys:String>
+    <sys:String x:Key="LocRedump_Tool_Subtitle">An optional check that matches your files against the Redump database. The result shows next to the file name.</sys:String>
     <sys:String x:Key="LocRedump_Tool_VerifySelected">Scan selected</sys:String>
     <sys:String x:Key="LocRedump_Tool_VerifySelectedTooltip">Verifies the selected item using the local Redump database.</sys:String>
     <sys:String x:Key="LocRedump_Tool_VerifyAll">Scan all</sys:String>
@@ -1447,6 +1443,7 @@ Path:
     <sys:String x:Key="LocRedumpDetails_CopyHashesFailed">Could not copy the hash values right now.</sys:String>
 
     <sys:String x:Key="LocCommon_Close">Close</sys:String>
+    <sys:String x:Key="LocCommon_MoreInfo">More information</sys:String>
 
     <sys:String x:Key="LocApp_AdministratorWarningBody">Running the app as administrator is not recommended. Standard mode is safer when handling files from different sources.</sys:String>
 
@@ -1545,14 +1542,14 @@ Path:
     <sys:String x:Key="LocHistory_ShowInFolder">Show in folder</sys:String>
     <sys:String x:Key="LocHistory_Empty">No operations to show.</sys:String>
     <sys:String x:Key="LocHistory_Record">Record finished operations</sys:String>
-    <sys:String x:Key="LocHistory_RecordDesc">When off, nothing new is recorded, and files that did not finish are not offered after a crash.</sys:String>
+    <sys:String x:Key="LocHistory_RecordDesc">Turn it off and nothing new is recorded, and unfinished files do not come back after a sudden close.</sys:String>
     <sys:String x:Key="LocHistory_Keep">Keep operations for</sys:String>
     <sys:String x:Key="LocHistory_Keep30">Keep for 30 days</sys:String>
     <sys:String x:Key="LocHistory_Keep90">Keep for 90 days</sys:String>
     <sys:String x:Key="LocHistory_Keep365">Keep for one year</sys:String>
     <sys:String x:Key="LocHistory_KeepAll">Keep the last 10,000</sys:String>
     <sys:String x:Key="LocHistory_HideFolders">Leave folder paths out of the report</sys:String>
-    <sys:String x:Key="LocHistory_HideFoldersDesc">The report then has file names only. Use it before you share a report.</sys:String>
+    <sys:String x:Key="LocHistory_HideFoldersDesc">Keeps file names, hides folder paths. Turn it on before sharing a report.</sys:String>
     <sys:String x:Key="LocHistory_Export">Export report</sys:String>
     <sys:String x:Key="LocHistory_Clear">Clear history</sys:String>
     <sys:String x:Key="LocHistory_ClearTitle">Clear the history?</sys:String>

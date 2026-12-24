@@ -98,6 +98,9 @@ internal static partial class Program
                 case "hk-controls":
                     RunHkControlsUi(workDirectory);
                     return 0;
+                case "info-mark":
+                    RunInformationMarkUi();
+                    return 0;
                 case "shots":
                     RunScreenshots(workDirectory);
                     return 0;

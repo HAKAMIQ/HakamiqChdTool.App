@@ -295,25 +295,37 @@
                               Style="{StaticResource Win11SettingsComboBox}"
                               AutomationProperties.Name="{DynamicResource LocRecompress_Compression}" />
 
-                    <CheckBox x:Name="RecompressReplaceCheckBox"
-                              Grid.Row="2"
-                              Grid.ColumnSpan="5"
-                              IsChecked="{Binding ReplaceOriginal, Mode=TwoWay}"
-                              IsEnabled="{Binding CanEditOptions}"
-                              ToolTip="{DynamicResource LocRecompress_ReplaceDesc}"
-                              AutomationProperties.Name="{DynamicResource LocRecompress_Replace}">
-                        <TextBlock Text="{DynamicResource LocRecompress_Replace}" TextWrapping="Wrap" />
-                    </CheckBox>
+                    <!-- This switch decides whether an original file is overwritten, so
+                         the answer must be readable, not a tooltip that fades. -->
+                    <StackPanel Grid.Row="2"
+                                Grid.ColumnSpan="5"
+                                Orientation="Horizontal">
+                        <CheckBox x:Name="RecompressReplaceCheckBox"
+                                  VerticalAlignment="Center"
+                                  IsChecked="{Binding ReplaceOriginal, Mode=TwoWay}"
+                                  IsEnabled="{Binding CanEditOptions}"
+                                  AutomationProperties.Name="{DynamicResource LocRecompress_Replace}">
+                            <TextBlock Text="{DynamicResource LocRecompress_Replace}" TextWrapping="Wrap" />
+                        </CheckBox>
+                        <ToggleButton Tag="{DynamicResource LocRecompress_ReplaceDesc}"
+                                      Style="{StaticResource AppInfoButton}"
+                                      AutomationProperties.AutomationId="RecompressReplaceInfoButton" />
+                    </StackPanel>
 
-                    <CheckBox x:Name="RecompressKeepBelowCheckBox"
-                              Grid.Row="4"
-                              Grid.ColumnSpan="5"
-                              IsChecked="{Binding KeepBelowMinimum, Mode=TwoWay}"
-                              IsEnabled="{Binding IsOutputFolderEnabled}"
-                              ToolTip="{DynamicResource LocRecompress_KeepBelowDesc}"
-                              AutomationProperties.Name="{DynamicResource LocRecompress_KeepBelow}">
-                        <TextBlock Text="{DynamicResource LocRecompress_KeepBelow}" TextWrapping="Wrap" />
-                    </CheckBox>
+                    <StackPanel Grid.Row="4"
+                                Grid.ColumnSpan="5"
+                                Orientation="Horizontal">
+                        <CheckBox x:Name="RecompressKeepBelowCheckBox"
+                                  VerticalAlignment="Center"
+                                  IsChecked="{Binding KeepBelowMinimum, Mode=TwoWay}"
+                                  IsEnabled="{Binding IsOutputFolderEnabled}"
+                                  AutomationProperties.Name="{DynamicResource LocRecompress_KeepBelow}">
+                            <TextBlock Text="{DynamicResource LocRecompress_KeepBelow}" TextWrapping="Wrap" />
+                        </CheckBox>
+                        <ToggleButton Tag="{DynamicResource LocRecompress_KeepBelowDesc}"
+                                      Style="{StaticResource AppInfoButton}"
+                                      AutomationProperties.AutomationId="RecompressKeepBelowInfoButton" />
+                    </StackPanel>
 
                     <TextBlock Grid.Row="6"
                                Text="{DynamicResource LocRecompress_OutputFolder}"

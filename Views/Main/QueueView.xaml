@@ -204,22 +204,33 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
 
-                    <ComboBox x:Name="AfterRunComboBox"
-                              Grid.Row="0"
-                              Grid.Column="0"
-                              HorizontalAlignment="Left"
-                              VerticalAlignment="Center"
-                              Width="{DynamicResource Queue.AfterRun.Width}"
-                              MinHeight="32"
-                              FontSize="{DynamicResource FontSize.BodySmall}"
-                              SelectedIndex="0"
-                              ToolTip="{DynamicResource LocAfterRun_Tip}"
-                              AutomationProperties.AutomationId="AfterRunComboBox"
-                              AutomationProperties.Name="{DynamicResource LocAfterRun_Label}">
-                        <ComboBoxItem Tag="None" Content="{DynamicResource LocAfterRun_None}" />
-                        <ComboBoxItem Tag="Sleep" Content="{DynamicResource LocAfterRun_Sleep}" />
-                        <ComboBoxItem Tag="Shutdown" Content="{DynamicResource LocAfterRun_Shutdown}" />
-                    </ComboBox>
+                    <!-- The choice and its mark move as one: ArrangeCommandBar spans and
+                         hides this cluster, so the mark never strands itself on a narrow
+                         window. This option can sleep or shut the machine down, which is
+                         worth a sentence the user can actually stop and read. -->
+                    <StackPanel x:Name="AfterRunCluster"
+                                Grid.Row="0"
+                                Grid.Column="0"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                Orientation="Horizontal">
+                        <ComboBox x:Name="AfterRunComboBox"
+                                  VerticalAlignment="Center"
+                                  Width="{DynamicResource Queue.AfterRun.Width}"
+                                  MinHeight="32"
+                                  FontSize="{DynamicResource FontSize.BodySmall}"
+                                  SelectedIndex="0"
+                                  AutomationProperties.AutomationId="AfterRunComboBox"
+                                  AutomationProperties.Name="{DynamicResource LocAfterRun_Label}">
+                            <ComboBoxItem Tag="None" Content="{DynamicResource LocAfterRun_None}" />
+                            <ComboBoxItem Tag="Sleep" Content="{DynamicResource LocAfterRun_Sleep}" />
+                            <ComboBoxItem Tag="Shutdown" Content="{DynamicResource LocAfterRun_Shutdown}" />
+                        </ComboBox>
+                        <ToggleButton x:Name="AfterRunInfoButton"
+                                      Tag="{DynamicResource LocAfterRun_Tip}"
+                                      Style="{StaticResource AppInfoButton}"
+                                      AutomationProperties.AutomationId="AfterRunInfoButton" />
+                    </StackPanel>
 
                     <Border x:Name="QueueCommands"
                             Grid.Row="0"

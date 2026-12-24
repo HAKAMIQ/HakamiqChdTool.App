@@ -98,16 +98,20 @@ public partial class QueueWorkspaceView : UserControl
 
     private void ArrangeCommandBar()
     {
-        bool stacked = CommandBar.ActualWidth < AfterRunComboBox.Width + QueueCommands.DesiredSize.Width + AfterRunGap;
+        // The cluster is the choice plus its information mark, so the width it needs
+        // includes the mark; measuring the box alone would stack a row too late.
+        double markWidth = double.IsNaN(AfterRunInfoButton.Width) ? 0 : AfterRunInfoButton.Width;
+        double afterRunWidth = AfterRunComboBox.Width + markWidth + AfterRunInfoButton.Margin.Left;
+        bool stacked = CommandBar.ActualWidth < afterRunWidth + QueueCommands.DesiredSize.Width + AfterRunGap;
 
         // A narrow window is also a low one. While the result of a finished run shows, the list needs the room more than the
         // choice for the next run and the counts, which the footer shows too.
         RunSummaryMessageText.Visibility = stacked ? Visibility.Collapsed : Visibility.Visible;
         RunSummaryBar.SetResourceReference(Border.PaddingProperty, stacked ? "Inset.8.4" : "Inset.12.8");
-        AfterRunComboBox.Visibility = stacked && IsRunSummaryVisible ? Visibility.Collapsed : Visibility.Visible;
+        AfterRunCluster.Visibility = stacked && IsRunSummaryVisible ? Visibility.Collapsed : Visibility.Visible;
         Grid.SetRow(QueueCommands, stacked ? 1 : 0);
-        Grid.SetColumnSpan(AfterRunComboBox, stacked ? 2 : 1);
-        AfterRunComboBox.Margin = stacked ? new Thickness(0, 0, 0, AfterRunGap) : default;
+        Grid.SetColumnSpan(AfterRunCluster, stacked ? 2 : 1);
+        AfterRunCluster.Margin = stacked ? new Thickness(0, 0, 0, AfterRunGap) : default;
     }
 
     private void QueueHostSurface_SizeChanged(object sender, SizeChangedEventArgs e) =>

@@ -236,13 +236,17 @@
                         <ColumnDefinition Width="{DynamicResource Grid.Space.12}" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
-                    <CheckBox x:Name="HistoryRecordCheckBox"
-                              VerticalAlignment="Center"
-                              IsChecked="{Binding IsRecording, Mode=TwoWay}"
-                              ToolTip="{DynamicResource LocHistory_RecordDesc}"
-                              AutomationProperties.Name="{DynamicResource LocHistory_Record}">
-                        <TextBlock Text="{DynamicResource LocHistory_Record}" TextWrapping="Wrap" />
-                    </CheckBox>
+                    <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+                        <CheckBox x:Name="HistoryRecordCheckBox"
+                                  VerticalAlignment="Center"
+                                  IsChecked="{Binding IsRecording, Mode=TwoWay}"
+                                  AutomationProperties.Name="{DynamicResource LocHistory_Record}">
+                            <TextBlock Text="{DynamicResource LocHistory_Record}" TextWrapping="Wrap" />
+                        </CheckBox>
+                        <ToggleButton Tag="{DynamicResource LocHistory_RecordDesc}"
+                                      Style="{StaticResource AppInfoButton}"
+                                      AutomationProperties.AutomationId="HistoryRecordInfoButton" />
+                    </StackPanel>
                     <ComboBox x:Name="HistoryRetentionComboBox"
                               Grid.Column="2"
                               ItemsSource="{Binding RetentionOptions}"
@@ -253,13 +257,19 @@
                               AutomationProperties.Name="{DynamicResource LocHistory_Keep}" />
                 </hk:HkRegion>
 
-                <CheckBox x:Name="HistoryHideFoldersCheckBox"
-                          Grid.Row="8"
-                          IsChecked="{Binding HideFolders, Mode=TwoWay}"
-                          ToolTip="{DynamicResource LocHistory_HideFoldersDesc}"
-                          AutomationProperties.Name="{DynamicResource LocHistory_HideFolders}">
-                    <TextBlock Text="{DynamicResource LocHistory_HideFolders}" TextWrapping="Wrap" />
-                </CheckBox>
+                <StackPanel Grid.Row="8"
+                            HorizontalAlignment="Left"
+                            Orientation="Horizontal">
+                    <CheckBox x:Name="HistoryHideFoldersCheckBox"
+                              VerticalAlignment="Center"
+                              IsChecked="{Binding HideFolders, Mode=TwoWay}"
+                              AutomationProperties.Name="{DynamicResource LocHistory_HideFolders}">
+                        <TextBlock Text="{DynamicResource LocHistory_HideFolders}" TextWrapping="Wrap" />
+                    </CheckBox>
+                    <ToggleButton Tag="{DynamicResource LocHistory_HideFoldersDesc}"
+                                  Style="{StaticResource AppInfoButton}"
+                                  AutomationProperties.AutomationId="HistoryHideFoldersInfoButton" />
+                </StackPanel>
             </Grid>
 
             <Border Grid.Row="2"

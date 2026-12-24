@@ -9,28 +9,6 @@
              UseLayoutRounding="True">
 
     <UserControl.Resources>
-        <ToolTip x:Key="AppTip.ProcActions.1"
-                 x:Shared="False"
-                 FlowDirection="{DynamicResource App.FlowDirection}"
-                 Language="{DynamicResource App.XmlLanguage}"
-                 Content="{DynamicResource LocRedump_Tool_Subtitle}">
-            <ToolTip.ContentTemplate>
-                <DataTemplate>
-                    <TextBlock Text="{Binding Converter={StaticResource BidiTextConverter}, ConverterParameter=Mixed}"
-                               MaxWidth="{DynamicResource Layout.ToolTip.TextMaxWidth}"
-                               TextWrapping="Wrap"
-                               TextTrimming="None"
-                               LineHeight="{DynamicResource Font.LineHeight.ToolTip}"
-                               Foreground="{DynamicResource Brush.Text.Primary}"
-                               FontFamily="{DynamicResource FontFamily.Base}"
-                               FontSize="{DynamicResource FontSize.Caption}"
-                               FlowDirection="{DynamicResource App.FlowDirection}"
-                               Language="{DynamicResource App.XmlLanguage}"
-                               TextAlignment="{DynamicResource App.DefaultTextAlignment}" />
-                </DataTemplate>
-            </ToolTip.ContentTemplate>
-        </ToolTip>
-
         <ToolTip x:Key="AppTip.ProcActions.2"
                  x:Shared="False"
                  FlowDirection="{DynamicResource App.FlowDirection}"
@@ -278,14 +256,23 @@
                         CornerRadius="{DynamicResource Radius.Small}"
                         Opacity="{DynamicResource Opacity.Subtle}" />
 
-                <TextBlock Grid.Column="0"
-                           Grid.ColumnSpan="3"
-                           Margin="{DynamicResource Inset.8.0.0.0}"
-                           HorizontalAlignment="Left"
-                           Text="{DynamicResource LocRedump_Tool_Title}"
-                           ToolTip="{StaticResource AppTip.ProcActions.1}"
-                           Style="{StaticResource ProcessingActionsPanelHeaderTitleText}"
-                           Foreground="{DynamicResource Brush.Text.Secondary}" />
+                <StackPanel Grid.Column="0"
+                            Grid.ColumnSpan="3"
+                            Margin="{DynamicResource Inset.8.0.0.0}"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            Orientation="Horizontal">
+                    <TextBlock Text="{DynamicResource LocRedump_Tool_Title}"
+                               VerticalAlignment="Center"
+                               Style="{StaticResource ProcessingActionsPanelHeaderTitleText}"
+                               Foreground="{DynamicResource Brush.Text.Secondary}" />
+
+                    <!-- "Redump" means nothing on its own, and a tooltip on a label is
+                         a secret. The mark says there is something to read here. -->
+                    <ToggleButton Tag="{DynamicResource LocRedump_Tool_Subtitle}"
+                                  Style="{StaticResource AppInfoButton}"
+                                  AutomationProperties.AutomationId="RedumpToolInfoButton" />
+                </StackPanel>
             </Grid>
 
             <Button Grid.Row="2"
@@ -334,7 +321,6 @@
                     Command="{Binding OpenRecompressCommand}"
                     Tag="{StaticResource Icon.Archive}"
                     Content="{DynamicResource LocRecompress_Title}"
-                    ToolTip="{DynamicResource LocRecompress_Intro}"
                     AutomationProperties.AutomationId="OpenRecompressButton"
                     AutomationProperties.Name="{DynamicResource LocRecompress_Title}"
                     Style="{StaticResource ProcessingActionsPanelActionChip}" />
@@ -344,7 +330,6 @@
                     Command="{Binding OpenHistoryCommand}"
                     Tag="{StaticResource Icon.Document}"
                     Content="{DynamicResource LocHistory_Title}"
-                    ToolTip="{DynamicResource LocHistory_Intro}"
                     AutomationProperties.AutomationId="OpenHistoryButton"
                     AutomationProperties.Name="{DynamicResource LocHistory_Title}"
                     Style="{StaticResource ProcessingActionsPanelActionChip}" />
@@ -376,7 +361,6 @@
                     Command="{Binding OpenXboxCommand}"
                     Tag="{StaticResource Icon.Games}"
                     Content="{DynamicResource LocXbox_Open}"
-                    ToolTip="{DynamicResource LocXbox_Intro}"
                     AutomationProperties.AutomationId="OpenXboxButton"
                     AutomationProperties.Name="{DynamicResource LocXbox_Open}"
                     Style="{StaticResource ProcessingActionsPanelActionChip}" />

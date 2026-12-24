@@ -20,6 +20,7 @@
                 <ResourceDictionary Source="pack://application:,,,/HakamiqChdTool;component/Resources/Themes/Controls/CardStyles.xaml" />
                 <ResourceDictionary Source="pack://application:,,,/HakamiqChdTool;component/Resources/Themes/Controls/ButtonStyles.xaml" />
                 <ResourceDictionary Source="pack://application:,,,/HakamiqChdTool;component/Resources/Themes/Controls/TextStyles.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/HakamiqChdTool;component/Resources/Style/InfoButton.xaml" />
                 <ResourceDictionary Source="pack://application:,,,/HakamiqChdTool;component/Resources/Style/HkControls.xaml" />
 
                 <ResourceDictionary Source="pack://application:,,,/HakamiqChdTool;component/Resources/Style/Workspace.xaml" />

@@ -5,32 +5,12 @@
         <ResourceDictionary Source="pack://application:,,,/HakamiqChdTool;component/Resources/Style/Queue/QItemBase.xaml" />
         <ResourceDictionary Source="pack://application:,,,/HakamiqChdTool;component/Resources/Style/Queue/QWShared.xaml" />
 </ResourceDictionary.MergedDictionaries>
-    <ToolTip x:Key="AppTip.QIProgTpl.1"
-             x:Shared="False"
-             FlowDirection="{DynamicResource App.FlowDirection}"
-             Language="{DynamicResource App.XmlLanguage}"
-             Content="{DynamicResource LocUi_QueueProgressPanelTooltip}">
-        <ToolTip.ContentTemplate>
-            <DataTemplate>
-                <TextBlock Text="{Binding Converter={StaticResource BidiTextConverter}, ConverterParameter=Mixed}"
-                           MaxWidth="{DynamicResource Layout.ToolTip.TextMaxWidth}"
-                           TextWrapping="Wrap"
-                           TextTrimming="None"
-                           LineHeight="{DynamicResource Font.LineHeight.ToolTip}"
-                           Foreground="{DynamicResource Brush.Text.Primary}"
-                           FontFamily="{DynamicResource FontFamily.Base}"
-                           FontSize="{DynamicResource FontSize.Caption}"
-                           FlowDirection="{DynamicResource App.FlowDirection}"
-                           Language="{DynamicResource App.XmlLanguage}"
-                           TextAlignment="{DynamicResource App.DefaultTextAlignment}" />
-            </DataTemplate>
-        </ToolTip.ContentTemplate>
-    </ToolTip>
-
     <DataTemplate x:Key="QueueItemProgressFieldsTemplate">
+        <!-- No tooltip here: the bar and the percentage beside it already say the
+             progress, and this one fired on every row the pointer crossed. The name
+             stays on the bar itself, where a screen reader looks for it. -->
         <Border Margin="{DynamicResource Inset.0.4.0.0}"
                 Style="{StaticResource FluentQueueProgressPanelBorder}"
-                ToolTip="{StaticResource AppTip.QIProgTpl.1}"
                 Visibility="{Binding UiShowProgressRow, Converter={StaticResource BooleanToVisibilityConverter}}">
             <Grid FlowDirection="{DynamicResource TechnicalText.FlowDirection}"
                   Language="{DynamicResource TechnicalText.Language}"
@@ -48,6 +28,7 @@
                              Maximum="{DynamicResource Progress.Maximum}"
                              IsIndeterminate="{Binding IsIndeterminate}"
                              Value="{Binding ProgressBarDisplayValue, Mode=OneWay}"
+                             AutomationProperties.Name="{DynamicResource LocUi_QueueProgressPanelTooltip}"
                              Style="{StaticResource FluentQueueCardProgressBar}" />
 
                 <TextBlock Grid.Column="2"

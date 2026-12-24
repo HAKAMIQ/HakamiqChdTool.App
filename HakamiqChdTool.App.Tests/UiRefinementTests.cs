@@ -97,7 +97,11 @@ internal static partial class Program
         AssertCommandsFit(view, window, language);
         AssertTrue(view.TaskGrid.ActualHeight >= 50, language + ": room for the list beside a finished run, got " + view.TaskGrid.ActualHeight);
         view.HideRunSummary();
-        AssertEqual(Visibility.Visible, afterRun.Visibility, language + ": the choice returns when the result is closed.");
+        // The choice and its information mark hide and return together, so assert on the
+        // cluster that ArrangeCommandBar actually collapses, not on the box inside it.
+        StackPanel afterRunCluster = LayoutDescendants<StackPanel>(view).First(static panel => panel.Name == "AfterRunCluster");
+        AssertEqual(Visibility.Visible, afterRunCluster.Visibility, language + ": the choice returns when the result is closed.");
+        AssertTrue(afterRun.IsVisible, language + ": the choice itself is on screen again.");
 
         // The footer says the state once and marks it.
         FooterStatusStripView footer = LayoutDescendants<FooterStatusStripView>(window).First();
@@ -119,7 +123,8 @@ internal static partial class Program
     private static void AssertCommandsFit(QueueWorkspaceView view, Window window, string language)
     {
         Rect frame = view.TransformToAncestor(window).TransformBounds(new Rect(view.RenderSize));
-        foreach (Control control in LayoutDescendants<Control>(view).Where(static control => control.IsVisible && (control is ComboBox { Name: "AfterRunComboBox" } || (control is Button button && button.Command is not null && LayoutAncestors(button).OfType<Border>().Any(static border => border.Name == "QueueCommands")))))
+        // The information mark travels with the choice, so it has to survive the same squeeze.
+        foreach (Control control in LayoutDescendants<Control>(view).Where(static control => control.IsVisible && (control is ComboBox { Name: "AfterRunComboBox" } || control is System.Windows.Controls.Primitives.ToggleButton { Name: "AfterRunInfoButton" } || (control is Button button && button.Command is not null && LayoutAncestors(button).OfType<Border>().Any(static border => border.Name == "QueueCommands")))))
         {
             Rect bounds = control.TransformToAncestor(window).TransformBounds(new Rect(control.RenderSize));
             AssertTrue(bounds.Left >= frame.Left && bounds.Right <= frame.Right + 0.5 && bounds.Bottom <= frame.Bottom + 0.5 && control.DesiredSize.Width <= control.ActualWidth + control.Margin.Left + control.Margin.Right + 0.5, language + ": '" + System.Windows.Automation.AutomationProperties.GetName(control) + "' is cut off: " + bounds + " in " + frame);
