@@ -8,7 +8,7 @@ Each version starts with a short `### Release notes` list written for users.
 Only that list is published as the GitHub Release text; the subsections after
 it are the detailed record.
 
-## v3.0.0 - Unreleased
+## v3.0.0 - 2026-12-24
 
 Version 2.0.2 was a local build and was never published; its changes are here.
 
