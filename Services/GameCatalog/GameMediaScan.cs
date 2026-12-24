@@ -17,6 +17,13 @@ public sealed partial class GameCatalogMediaScanner
         "An "
     ];
 
+    /// <summary>Whether the file name carries a disc number, which is decided without opening the file.</summary>
+    internal static bool HasDiscNumber(string path)
+    {
+        _ = RemoveDiscToken(Path.GetFileNameWithoutExtension(path.Trim()), out int? discNumber, out _);
+        return discNumber is > 0;
+    }
+
     public GameCatalogEntry Scan(string path, DeepHashAnalysisResult? redumpAnalysis = null)
     {
         if (string.IsNullOrWhiteSpace(path))

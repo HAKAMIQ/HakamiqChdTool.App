@@ -9,6 +9,9 @@ public enum ChdVerificationStatus
     Cancelled,
     ToolStartFailed,
     ToolExecutionFailed,
+
+    /// <summary>chdman stopped making progress and was ended. This proves nothing about the file.</summary>
+    Stalled,
 }
 
 public sealed class ChdVerificationResult

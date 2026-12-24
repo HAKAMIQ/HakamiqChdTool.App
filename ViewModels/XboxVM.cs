@@ -1,3 +1,4 @@
+using HakamiqChdTool.App.Localization;
 using System.Collections.ObjectModel;
 using System.Globalization;
 using System.IO;
@@ -19,7 +20,11 @@ internal interface IXboxPicker
     string? PickFolder(string titleKey);
 }
 
-internal sealed record XboxFormatOption(Xbox360Format Format, string Label);
+internal sealed record XboxFormatOption(Xbox360Format Format, string Label)
+{
+    /// <summary>Screen readers speak this as the name of the list item.</summary>
+    public override string ToString() => Label;
+}
 
 internal sealed partial class XboxItem(string path, XboxSourceKind kind, string kindText) : ObservableObject
 {
@@ -30,6 +35,9 @@ internal sealed partial class XboxItem(string path, XboxSourceKind kind, string 
     public XboxSourceKind Kind { get; } = kind;
 
     public string KindText { get; } = kindText;
+
+    /// <summary>Screen readers speak this as the name of the list item.</summary>
+    public override string ToString() => Name;
 
     public bool IsSupported => Kind != XboxSourceKind.Unsupported;
 
@@ -286,10 +294,7 @@ internal sealed partial class XboxViewModel : ObservableObject
             .Replace("{3}", Ltr(RunSummaryCardBuilder.FormatBytes(saved)), StringComparison.Ordinal);
     }
 
-    // WPF orders a number next to a unit or a Latin word correctly in Arabic text only when every word carries its own
-    // left-to-right mark; one mark around the whole value is not enough.
-    internal static string Ltr(string value) =>
-        string.Join(" ", value.Split(' ').Select(word => "‎" + word + "‎"));
+    internal static string Ltr(string value) => BidiText.Words(value);
 
     private bool CanEdit() => !IsRunning && !IsAdding;
 

@@ -13,6 +13,24 @@ public static class ConversionPathValidator
         '\u0018', '\u0019', '\u001A', '\u001B', '\u001C', '\u001D', '\u001E', '\u001F'
     ];
 
+    /// <summary>
+    /// chdman cannot open a path of 260 or more characters unless it has the Windows extended-length prefix. Shorter paths
+    /// and relative names stay as they are.
+    /// </summary>
+    internal static string ToChdmanPath(string path)
+    {
+        const int maxPath = 260;
+        const string prefix = @"\\?\";
+        if (path.Length < maxPath || !Path.IsPathFullyQualified(path) || path.StartsWith(prefix, StringComparison.Ordinal))
+        {
+            return path;
+        }
+
+        // The prefix turns off all path cleanup, so the path must be in its final form.
+        string full = Path.GetFullPath(path);
+        return full.StartsWith(@"\\", StringComparison.Ordinal) ? prefix + @"UNC\" + full[2..] : prefix + full;
+    }
+
     public static void ThrowIfUnsafeForChdman(string path, string parameterName)
     {
         if (string.IsNullOrWhiteSpace(path))

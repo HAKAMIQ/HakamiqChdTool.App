@@ -20,6 +20,7 @@ public partial class RecompressWindow : Window, IRecompressPicker
         InitializeComponent();
         HakamiqChdTool.App.Ui.Shell.WindowBackdrop.ApplyDialog(this);
         AppLanguageService.ApplyToWindow(this);
+        HakamiqChdTool.App.Ui.Shell.EscapeToClose.Attach(this, () => _viewModel is { IsRunning: true });
     }
 
     public void Attach(RecompressViewModel viewModel)
@@ -31,6 +32,11 @@ public partial class RecompressWindow : Window, IRecompressPicker
             if (_closeRequested && e.PropertyName == nameof(RecompressViewModel.IsRunning) && !viewModel.IsRunning)
             {
                 Dispatcher.BeginInvoke(new Action(Close));
+            }
+
+            if (e.PropertyName == nameof(RecompressViewModel.CurrentItem) && viewModel.CurrentItem is { } current)
+            {
+                RecompressList.ScrollIntoView(current);
             }
         };
     }

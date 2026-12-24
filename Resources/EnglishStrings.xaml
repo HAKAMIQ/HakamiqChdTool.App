@@ -1,4 +1,4 @@
-<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:sys="clr-namespace:System;assembly=System.Runtime">
 
@@ -75,7 +75,7 @@
     <sys:String x:Key="LocSidebar_AfterSuccess_TempOnly">Delete temporary files</sys:String>
     <sys:String x:Key="LocSidebar_AfterSuccess_FailedCleanup">Delete failed output files</sys:String>
     <sys:String x:Key="LocSidebar_AfterSuccess_TempAndFailed">Delete temporary and failed output files</sys:String>
-    <sys:String x:Key="LocSidebar_SessionHint">Paths, verification, and engine settings are in Advanced options.</sys:String>
+    <sys:String x:Key="LocSidebar_SessionHint">Paths, verification, and engine settings are in Settings.</sys:String>
     <sys:String x:Key="LocFooter_TelemetrySpeedLabel">Speed</sys:String>
     <sys:String x:Key="LocFooter_TelemetryEtaLabel">Remaining</sys:String>
     <sys:String x:Key="LocUi_Stats_TotalFiles">Total files</sys:String>
@@ -89,10 +89,13 @@
     <sys:String x:Key="LocUi_PlaceholderDash">—</sys:String>
     <sys:String x:Key="LocUi_DropZone_Line1">Select an operation mode to show supported files.</sys:String>
     <sys:String x:Key="LocUi_DropZone_Line2">Drop files here, or select Add files or Add folder.</sys:String>
-    <sys:String x:Key="LocUi_DropZone_Convert">Add files or drop them here to convert to CHD.&#x0A;Supported formats:</sys:String>
+    <sys:String x:Key="LocUi_DropZone_Convert">Add files or drop them here to convert to CHD.</sys:String>
+    <sys:String x:Key="LocUi_DropZone_ConvertNote">Supported formats:</sys:String>
     <sys:String x:Key="LocUi_DropZone_ConvertFormats">ISO, CSO, ZSO, CUE/&#x2060;BIN, GDI, TOC, NRG, CCD, MDS, ECM, IMG/&#x2060;HDD, ZIP, 7Z, RAR</sys:String>
-    <sys:String x:Key="LocUi_DropZone_Extract">Add CHD files or drop them here for extraction.&#x0A;CDs are extracted to CUE + BIN, and DVDs to ISO.</sys:String>
-    <sys:String x:Key="LocUi_DropZone_Verify">Add CHD files or drop them here to verify their integrity.&#x0A;Verifies the CHD file without extracting its contents.</sys:String>
+    <sys:String x:Key="LocUi_DropZone_Extract">Add CHD files or drop them here for extraction.</sys:String>
+    <sys:String x:Key="LocUi_DropZone_ExtractNote">CDs are extracted to CUE + BIN, and DVDs to ISO.</sys:String>
+    <sys:String x:Key="LocUi_DropZone_Verify">Add CHD files or drop them here to verify their integrity.</sys:String>
+    <sys:String x:Key="LocUi_DropZone_VerifyNote">Verifies the CHD file without extracting its contents.</sys:String>
     <sys:String x:Key="LocUi_DropZone_ScanConvert">Select a folder to scan CUE, GDI, ISO, and supported archive files, then convert valid disc images to CHD.</sys:String>
     <sys:String x:Key="LocUi_DropZone_ScanExtract">Select a folder to scan CHD files and extract supported items.</sys:String>
     <sys:String x:Key="LocUi_DropZone_ActionHint">Drop files here, or select Add files or Add folder.</sys:String>
@@ -120,7 +123,7 @@
     <sys:String x:Key="LocIntegrity_Scanning">Checking...</sys:String>
     <sys:String x:Key="LocIntegrity_NoDatabase">Database unavailable</sys:String>
     <sys:String x:Key="LocIntegrity_ErrorGeneric">Error</sys:String>
-    <sys:String x:Key="LocIntegrity_DeepVerifyDisabledHint">Deep verification is not turned on in Advanced options.</sys:String>
+    <sys:String x:Key="LocIntegrity_DeepVerifyDisabledHint">Deep verification is not turned on in Settings.</sys:String>
     <sys:String x:Key="LocIntegrity_NoDatHint">Choose a Redump DAT folder first.</sys:String>
     <sys:String x:Key="LocIntegrity_CancelledDetail">Operation canceled.</sys:String>
 
@@ -184,20 +187,16 @@
 
     <sys:String x:Key="LocUi_Card_Input_Title">Input</sys:String>
     <sys:String x:Key="LocUi_Card_Mode_Title">Operation mode</sys:String>
+    <sys:String x:Key="LocUi_Mode_Help">Convert: ISO, CUE or GDI into CHD. ZIP, RAR and 7Z also work if there is a single disc inside.&#x0A;Extract: puts a CHD back to its original form. CD to CUE+BIN, DVD to ISO, hard disk to IMG.&#x0A;Verify: checks that a CHD file is intact.</sys:String>
     <sys:String x:Key="LocUi_Card_Actions_Title">Processing</sys:String>
     <sys:String x:Key="LocUi_Card_Tools_Title">Tools</sys:String>
     <sys:String x:Key="LocUi_Mode_Convert">Convert to CHD</sys:String>
     <sys:String x:Key="LocUi_Mode_Extract">Extract from CHD</sys:String>
     <sys:String x:Key="LocUi_Mode_Verify">Verify CHD</sys:String>
     <sys:String x:Key="LocUi_Mode_IncludeSubfolders">Include subfolders when adding a folder</sys:String>
-    <sys:String x:Key="LocUi_Mode_IncludeSubfolders_Tooltip">When this is turned on, Add folder includes files from subfolders. You can change this in Advanced options.</sys:String>
+    <sys:String x:Key="LocUi_Mode_IncludeSubfolders_Tooltip">When this is turned on, Add folder includes files from subfolders. You can change this in Settings.</sys:String>
     <sys:String x:Key="LocUi_Mode_ScanConvert">Legacy compatibility mode: scan then convert</sys:String>
     <sys:String x:Key="LocUi_Mode_ScanExtract">Legacy compatibility mode: scan then extract</sys:String>
-    <sys:String x:Key="LocUi_Mode_Convert_Tooltip">Accepts ISO, CUE, and GDI files directly. ZIP, RAR, and 7Z archives are supported only when they contain one convertible disc image with its required companion files.</sys:String>
-    <sys:String x:Key="LocUi_Mode_Extract_Tooltip">Extracts a CHD file based on its media type: CD to CUE + BIN, DVD to ISO, hard disk image to IMG, and RAW only when safe.</sys:String>
-    <sys:String x:Key="LocUi_Mode_Verify_Tooltip">Accepts CHD files and checks their integrity.</sys:String>
-    <sys:String x:Key="LocUi_Mode_ScanConvert_Tooltip">Compatibility mode. Use Include subfolders with the main operation instead.</sys:String>
-    <sys:String x:Key="LocUi_Mode_ScanExtract_Tooltip">Compatibility mode. Use Include subfolders with the main operation instead.</sys:String>
     <sys:String x:Key="LocUi_Footer_ChdNotConvertible">A CHD file cannot be converted to CHD. Choose Verify CHD or Extract from CHD.</sys:String>
     <sys:String x:Key="LocUi_Tool_RemoveCompleted">Remove completed</sys:String>
     <sys:String x:Key="LocUi_Tool_OpenSource">Open source location</sys:String>
@@ -287,9 +286,7 @@
     <sys:String x:Key="LocFooter_StoppedByUser">Processing stopped</sys:String>
     <sys:String x:Key="LocFooterFmt_QueuedReady">{0} / {1}</sys:String>
     <sys:String x:Key="LocFooterFmt_Processing">Task {0} of {1}: {2}</sys:String>
-    <sys:String x:Key="LocFooterFmt_Completed">Processing completed — Succeeded: {0} • Failed: {1} • Skipped: {2}</sys:String>
-    <sys:String x:Key="LocFooterFmt_CompletedWithErrors">Processing completed with errors — Succeeded: {0} • Failed: {1} • Skipped: {2}</sys:String>
-    <sys:String x:Key="LocFooterFmt_Failed">Processing failed — Succeeded: {0} • Failed: {1} • Skipped: {2}</sys:String>
+    <sys:String x:Key="LocFooterFmt_Completed">Succeeded: {0} • Failed: {1} • Skipped: {2}</sys:String>
 
     <sys:String x:Key="LocFmt_FooterQueueStats">Waiting: {0} • Running: {1} • Completed: {2} • Failed: {3} • Skipped: {4}</sys:String>
     <sys:String x:Key="LocFmt_ToolbarQueueStats">Tasks: {0} • Waiting: {1} • Running: {2} • Completed: {3} • Failed: {4} • Skipped: {5}</sys:String>
@@ -506,6 +503,7 @@
     <sys:String x:Key="LocChdVerify_Invalid">Could not verify the CHD file.</sys:String>
     <sys:String x:Key="LocChdVerify_ToolStartFailed">Could not start chdman.</sys:String>
     <sys:String x:Key="LocChdVerify_ToolExecutionFailed">Could not run verification.</sys:String>
+    <sys:String x:Key="LocChdVerify_Stalled">The check did not finish: chdman stopped making progress, so the app ended it. The file may be damaged, but this is not proven. The source file was left as it is.</sys:String>
     <sys:String x:Key="LocChdVerify_InvalidInputPath">The CHD input path is invalid.</sys:String>
     <sys:String x:Key="LocChdVerify_InputFileNotFound">Could not access the CHD file.</sys:String>
     <sys:String x:Key="LocChdVerify_UnsupportedFileType">This file type is not supported for verification.</sys:String>
@@ -565,7 +563,7 @@
     <sys:String x:Key="LocRunSummary_Close">Close the run summary</sys:String>
     <sys:String x:Key="LocRecompress_Title">Recompress CHD files</sys:String>
     <sys:String x:Key="LocRecompress_ToolsTitle">Tools</sys:String>
-    <sys:String x:Key="LocRecompress_Intro">Makes existing CHD files smaller with stronger compression. The data inside does not change: each new file is verified and checked against the original before it is kept, and only if it saves at least 1%.</sys:String>
+    <sys:String x:Key="LocRecompress_Intro">Makes existing CHD files smaller with stronger compression. The data inside does not change: each new file is verified and checked against the original before it is kept.</sys:String>
     <sys:String x:Key="LocRecompress_AddFiles">Add CHD files</sys:String>
     <sys:String x:Key="LocRecompress_AddFolder">Add folder</sys:String>
     <sys:String x:Key="LocRecompress_Clear">Clear list</sys:String>
@@ -576,28 +574,61 @@
     <sys:String x:Key="LocRecompress_PresetFast">Fast: zstd, quick to load</sys:String>
     <sys:String x:Key="LocRecompress_PresetDefault">chdman default</sys:String>
     <sys:String x:Key="LocRecompress_Replace">Replace the original files</sys:String>
-    <sys:String x:Key="LocRecompress_ReplaceDesc">After a new file is verified, matches the original and is smaller, it replaces the original. When this is off, new files are saved to the folder below and nothing is overwritten.</sys:String>
+    <sys:String x:Key="LocRecompress_ReplaceDesc">Replaces the original only if the new file is intact and saves at least 1%. Turn it off and new files go to the folder below; nothing is deleted.</sys:String>
     <sys:String x:Key="LocRecompress_OutputFolder">Save new files to</sys:String>
     <sys:String x:Key="LocRecompress_Start">Start</sys:String>
     <sys:String x:Key="LocRecompress_Stop">Stop</sys:String>
-    <sys:String x:Key="LocRecompress_Waiting">Waiting</sys:String>
-    <sys:String x:Key="LocRecompress_Working">Recompressing and verifying…</sys:String>
     <sys:String x:Key="LocRecompress_Summary">{0} of {1} files are smaller · {2} saved</sys:String>
     <sys:String x:Key="LocRecompress_SummaryFailed">{0} failed</sys:String>
     <sys:String x:Key="LocRecompress_PickSourceFolder">Choose a folder with CHD files</sys:String>
     <sys:String x:Key="LocRecompress_PickOutputFolder">Choose the folder for the new files</sys:String>
     <sys:String x:Key="LocRecompress_FileFilter">CHD files (*.chd)|*.chd</sys:String>
-    <sys:String x:Key="LocRecompress_Failed">Failed. The original was not changed; see the log.</sys:String>
+    <sys:String x:Key="LocRecompress_Failed">The operation failed. The original was not changed; see the log.</sys:String>
     <sys:String x:Key="LocRecompress_NotChd">Not a readable CHD file.</sys:String>
     <sys:String x:Key="LocRecompress_UnknownMedia">Unknown CHD type; it was not changed.</sys:String>
-    <sys:String x:Key="LocRecompress_SameFolder">Choose another folder, or turn on Replace the original files.</sys:String>
-    <sys:String x:Key="LocRecompress_Exists">Skipped: a file with this name is already in the output folder.</sys:String>
+    <sys:String x:Key="LocRecompress_Exists">A file with this name is already in the output folder.</sys:String>
     <sys:String x:Key="LocRecompress_VerifyFailed">The new file failed verification and was deleted. The original was not changed.</sys:String>
+    <sys:String x:Key="LocRecompress_VerifyStalled">The check of the new file did not finish because chdman stopped making progress, so it was deleted. The original was not changed.</sys:String>
     <sys:String x:Key="LocRecompress_HashMismatch">The new file did not match the original and was deleted. The original was not changed.</sys:String>
-    <sys:String x:Key="LocRecompress_NoGain">Saves less than 1% with this setting. The original was kept.</sys:String>
+    <sys:String x:Key="LocRecompress_NoGain">Saves less than 1% with this setting. The new file was deleted and the original was kept.</sys:String>
     <sys:String x:Key="LocRecompress_Saved">Smaller copy saved and verified.</sys:String>
     <sys:String x:Key="LocRecompress_Replaced">Replaced with a smaller, verified copy.</sys:String>
     <sys:String x:Key="LocRecompress_Cancelled">Stopped. The original was not changed.</sys:String>
+    <sys:String x:Key="LocRecompress_KeptLarger">Saved and verified, as you chose, although it is not smaller than the original.</sys:String>
+    <sys:String x:Key="LocRecompress_KeptBelowMinimum">Saved and verified, as you chose, although it saves less than 1%.</sys:String>
+    <sys:String x:Key="LocRecompress_DiskFull">The output drive is full. The original was not changed.</sys:String>
+    <sys:String x:Key="LocRecompress_BadFolder">New files cannot be saved in this folder. Choose another one.</sys:String>
+    <sys:String x:Key="LocRecompress_State_Waiting">Waiting</sys:String>
+    <sys:String x:Key="LocRecompress_State_Working">Working</sys:String>
+    <sys:String x:Key="LocRecompress_State_Saved">Completed</sys:String>
+    <sys:String x:Key="LocRecompress_State_Replaced">Replaced</sys:String>
+    <sys:String x:Key="LocRecompress_State_Kept">Kept</sys:String>
+    <sys:String x:Key="LocRecompress_State_Skipped">Skipped</sys:String>
+    <sys:String x:Key="LocRecompress_State_Failed">Failed</sys:String>
+    <sys:String x:Key="LocRecompress_State_Stopped">Stopped</sys:String>
+    <sys:String x:Key="LocRecompress_Stage_Reading">Reading the original</sys:String>
+    <sys:String x:Key="LocRecompress_Stage_Compressing">Step 1 of 2: compressing</sys:String>
+    <sys:String x:Key="LocRecompress_Stage_Verifying">Step 2 of 2: verifying</sys:String>
+    <sys:String x:Key="LocRecompress_Stage_Comparing">Comparing with the original</sys:String>
+    <sys:String x:Key="LocRecompress_Stage_Saving">Saving</sys:String>
+    <sys:String x:Key="LocRecompress_Original">Original {0}</sys:String>
+    <sys:String x:Key="LocRecompress_New">New {0}</sys:String>
+    <sys:String x:Key="LocRecompress_SavedAmount">Saved {0} ({1})</sys:String>
+    <sys:String x:Key="LocRecompress_LargerAmount">Larger by {0} ({1})</sys:String>
+    <sys:String x:Key="LocRecompress_SameSize">Same size</sys:String>
+    <sys:String x:Key="LocRecompress_Time">Time {0}</sys:String>
+    <sys:String x:Key="LocRecompress_Integrity_VerifyFailed">Integrity: verification failed</sys:String>
+    <sys:String x:Key="LocRecompress_Integrity_Mismatch">Integrity: does not match the original</sys:String>
+    <sys:String x:Key="LocRecompress_Integrity_Matched">Integrity: verified, and the data matches the original</sys:String>
+    <sys:String x:Key="LocRecompress_Integrity_Verified">Integrity: verified. The original stores no checksum to compare with</sys:String>
+    <sys:String x:Key="LocRecompress_OutputFile">New file</sys:String>
+    <sys:String x:Key="LocRecompress_SameFolderHint">In the original file's folder, the new name gets (Recompressed) at the end.</sys:String>
+    <sys:String x:Key="LocRecompress_KeepBelow">Keep the new file even if it saves less than 1%</sys:String>
+    <sys:String x:Key="LocRecompress_KeepBelowDesc">Keeps the new file even when it saves no space. The original is never touched.</sys:String>
+    <sys:String x:Key="LocRecompress_SummaryKept">{0} kept below 1%</sys:String>
+    <sys:String x:Key="LocRecompress_SummarySkipped">{0} skipped</sys:String>
+    <sys:String x:Key="LocRecompress_SummaryStopped">{0} stopped</sys:String>
+    <sys:String x:Key="LocRecompress_RunPosition">File {0} of {1}</sys:String>
     <sys:String x:Key="LocXbox_SectionTitle">Xbox</sys:String>
     <sys:String x:Key="LocXbox_Open">Convert Xbox games</sys:String>
     <sys:String x:Key="LocXbox_Title">Convert Xbox and Xbox 360 games</sys:String>
@@ -641,7 +672,7 @@
     <sys:String x:Key="LocAdv_TargetEmulatorNoZstdLabel">RetroArch and older emulators</sys:String>
     <sys:String x:Key="LocAdv_TargetEmulatorNoZstdDescription">Keeps zstd out of the compression: Fast and Balanced become Maximum. Some emulators and older RetroArch cores, such as Beetle PSX, cannot read zstd CHDs.</sys:String>
     <sys:String x:Key="LocAfterRun_Label">When the queue finishes</sys:String>
-    <sys:String x:Key="LocAfterRun_Tip">What the computer does when this run finishes. Applies to this run only; a stopped run does nothing.</sys:String>
+    <sys:String x:Key="LocAfterRun_Tip">What the PC does when the run finishes. This run only, and not if you stop it.</sys:String>
     <sys:String x:Key="LocAfterRun_None">When done: nothing</sys:String>
     <sys:String x:Key="LocAfterRun_Sleep">When done: sleep</sys:String>
     <sys:String x:Key="LocAfterRun_Shutdown">When done: shut down</sys:String>
@@ -710,26 +741,12 @@ Path:
     <sys:String x:Key="LocDeepHash_TipUnmatchedFilesHeader">Unmatched files:</sys:String>
     <sys:String x:Key="LocDeepHash_TipNoRedumpMatch">The file didn't match the local Redump database.</sys:String>
     <sys:String x:Key="LocDeepHash_TipNoHashableFiles">No files that can be hashed were found.</sys:String>
-    <sys:String x:Key="LocDeepHash_TipHashFilesHeader">Scanned files:</sys:String>
-    <sys:String x:Key="LocDeepHash_TipTotalFiles">Total files: {0:N0}</sys:String>
-    <sys:String x:Key="LocDeepHash_TipTotalSize">Total size: {0}</sys:String>
-    <sys:String x:Key="LocDeepHash_TipFileSize">Size: {0}</sys:String>
-    <sys:String x:Key="LocDeepHash_TipHitResultsHeader">Match results:</sys:String>
-    <sys:String x:Key="LocDeepHash_TipPlatform">Platform: {0}</sys:String>
-    <sys:String x:Key="LocDeepHash_TipStandardName">Standard name: {0}</sys:String>
-    <sys:String x:Key="LocDeepHash_TipRecordName">Record name: {0}</sys:String>
-    <sys:String x:Key="LocDeepHash_TipMatchSource">Verification method: {0}</sys:String>
-    <sys:String x:Key="LocDeepHash_TipCrc">CRC: {0}</sys:String>
-    <sys:String x:Key="LocDeepHash_TipRegion">Region: {0}</sys:String>
-    <sys:String x:Key="LocDeepHash_TipVersion">Version: {0}</sys:String>
     <sys:String x:Key="LocDeepHash_MissingOutsideDescriptorFolder">{0} is outside the descriptor folder</sys:String>
     <sys:String x:Key="LocDeepHash_DescriptorMissingPaths">The descriptor references missing paths:
 {0}
 
 {1}</sys:String>
 
-    <sys:String x:Key="LocDeepHash_ByteCount">{0:N0} {1}</sys:String>
-    <sys:String x:Key="LocDeepHash_ByteSize">{0:0.##} {1} ({2:N0} {3})</sys:String>
     <sys:String x:Key="LocValue_Unavailable">Unavailable</sys:String>
     <sys:String x:Key="LocUnit_Byte">bytes</sys:String>
     <sys:String x:Key="LocWorkflow_ArchiveStageRequestedButInputIsNotArchive">Archive preparation was requested, but the selected file is not an archive.</sys:String>
@@ -1190,7 +1207,6 @@ Path:
     <sys:String x:Key="LocQueue_RawConflictBadge">RAW conflict</sys:String>
 
     <sys:String x:Key="LocRedump_NoSuggestedName">No suggested name.</sys:String>
-    <sys:String x:Key="LocRedump_NoDetails">No details.</sys:String>
 
 
 
@@ -1279,7 +1295,7 @@ Path:
     <sys:String x:Key="LocRedumpSettings_ComplianceNotice">The app does not contain Redump files or games. Users must provide DAT files themselves and use them only to verify their legal copies.</sys:String>
     <sys:String x:Key="LocRedumpSettings_BrowseLocalFolderButton">Browse...</sys:String>
     <sys:String x:Key="LocRedumpSettings_PrepareLocalLibraryButton">Prepare matching database</sys:String>
-    <sys:String x:Key="LocRedumpSettings_PrepareLocalLibraryTooltip">Imports selected DAT/XML files into SQLite so game verification can match against Redump.</sys:String>
+    <sys:String x:Key="LocRedumpSettings_PrepareLocalLibraryTooltip">Prepares the DAT/XML files you picked so your games can be matched.</sys:String>
     <sys:String x:Key="LocRedumpSettings_LocalFolderScanEmpty">Choose a local Redump folder, then scan it.</sys:String>
     <sys:String x:Key="LocRedumpSettings_LocalFolderSelectedFormat">Selected folder: {0}</sys:String>
     <sys:String x:Key="LocRedumpSettings_LocalFolderScanRunning">Scanning local Redump folder...</sys:String>
@@ -1303,7 +1319,7 @@ Path:
     <sys:String x:Key="LocUi_Theme_Hakamiq">Hakamiq</sys:String>
     <sys:String x:Key="LocUi_Card_Tools_Subtitle">Manage the processing task queue and open file paths.</sys:String>
     <sys:String x:Key="LocRedump_Tool_Title">Redump</sys:String>
-    <sys:String x:Key="LocRedump_Tool_Subtitle">Optional verification. The result appears next to the file in the queue.</sys:String>
+    <sys:String x:Key="LocRedump_Tool_Subtitle">An optional check that matches your files against the Redump database. The result shows next to the file name.</sys:String>
     <sys:String x:Key="LocRedump_Tool_VerifySelected">Scan selected</sys:String>
     <sys:String x:Key="LocRedump_Tool_VerifySelectedTooltip">Verifies the selected item using the local Redump database.</sys:String>
     <sys:String x:Key="LocRedump_Tool_VerifyAll">Scan all</sys:String>
@@ -1314,7 +1330,7 @@ Path:
     <sys:String x:Key="LocCommon_Cancel">Cancel</sys:String>
     <sys:String x:Key="LocCommon_Apply">Apply</sys:String>
 
-    <sys:String x:Key="LocOptions_WindowTitle">Advanced options</sys:String>
+    <sys:String x:Key="LocOptions_WindowTitle">Settings</sys:String>
     <sys:String x:Key="LocOptions_TabPaths">&#x2066;General&#x2069;</sys:String>
     <sys:String x:Key="LocOptions_TabRedump">&#x2066;Redump&#x2069;</sys:String>
     <sys:String x:Key="LocOptions_TabProcessing">&#x2066;Conversion&#x2069;</sys:String>
@@ -1342,7 +1358,7 @@ Path:
     <sys:String x:Key="LocOpt_DeleteSourceNoneLabel">No</sys:String>
     <sys:String x:Key="LocOpt_DeleteSourceNoneDescription">The original is kept.</sys:String>
     <sys:String x:Key="LocOpt_DeleteSourceConversionLabel">After converting to CHD</sys:String>
-    <sys:String x:Key="LocOpt_DeleteSourceConversionDescription">Deletes the disc image after the CHD is made and verified.</sys:String>
+    <sys:String x:Key="LocOpt_DeleteSourceConversionDescription">Deletes the disc image only after all its data is found in the CHD. CD images take longer and need temporary space.</sys:String>
     <sys:String x:Key="LocOpt_DeleteSourceExtractionLabel">After extracting a CHD</sys:String>
     <sys:String x:Key="LocOpt_DeleteSourceExtractionDescription">Deletes the CHD after it is extracted and the result verified.</sys:String>
     <sys:String x:Key="LocOpt_DeleteSourceBothLabel">After both</sys:String>
@@ -1427,6 +1443,7 @@ Path:
     <sys:String x:Key="LocRedumpDetails_CopyHashesFailed">Could not copy the hash values right now.</sys:String>
 
     <sys:String x:Key="LocCommon_Close">Close</sys:String>
+    <sys:String x:Key="LocCommon_MoreInfo">More information</sys:String>
 
     <sys:String x:Key="LocApp_AdministratorWarningBody">Running the app as administrator is not recommended. Standard mode is safer when handling files from different sources.</sys:String>
 
@@ -1483,6 +1500,69 @@ Path:
     <sys:String x:Key="LocBinCueRescue_PrepareFailed">Could not prepare BIN/CUE for conversion.</sys:String>
     <sys:String x:Key="LocConversion_Finalizing">Finalizing the created CHD file.</sys:String>
     <sys:String x:Key="LocConversion_VerifyingCreatedChd">Conversion completed. Verifying the created CHD file.</sys:String>
+    <sys:String x:Key="LocConversion_ComparingWithSource">Comparing the CHD with the original.</sys:String>
+    <sys:String x:Key="LocConversion_SourceKept_Different">Conversion completed, but the CHD data does not match the original. The original was kept. Convert it again.</sys:String>
+    <sys:String x:Key="LocConversion_SourceKept_NotComparable">Conversion completed. The original was kept because this format cannot be compared with a CHD.</sys:String>
+    <sys:String x:Key="LocConversion_SourceKept_ExtraDetails">Conversion completed. The original was kept because its track sheet has details a CHD does not store.</sys:String>
+    <sys:String x:Key="LocConversion_SourceKept_NoSpace">Conversion completed. The original was kept because there is not enough temporary space to compare it.</sys:String>
+    <sys:String x:Key="LocConversion_SourceKept_Failed">Conversion completed. The original was kept because the comparison did not finish.</sys:String>
+    <sys:String x:Key="LocConversion_SourceKept_ArchiveHasOtherFiles">Conversion completed. The archive was kept because it has other files that were not converted.</sys:String>
+    <sys:String x:Key="LocHistory_ColumnTime">Time</sys:String>
+    <sys:String x:Key="LocHistory_ColumnOperation">Operation</sys:String>
+    <sys:String x:Key="LocHistory_ColumnStatus">Result</sys:String>
+    <sys:String x:Key="LocHistory_ColumnReason">Reason</sys:String>
+    <sys:String x:Key="LocHistory_ColumnSource">Source</sys:String>
+    <sys:String x:Key="LocHistory_ColumnOutput">New file</sys:String>
+    <sys:String x:Key="LocHistory_ColumnSourceBytes">Source size (bytes)</sys:String>
+    <sys:String x:Key="LocHistory_ColumnOutputBytes">New size (bytes)</sys:String>
+    <sys:String x:Key="LocHistory_ColumnDuration">Duration</sys:String>
+    <sys:String x:Key="LocHistory_ColumnIntegrity">Data check</sys:String>
+    <sys:String x:Key="LocHistory_ColumnSha1">SHA-1</sys:String>
+    <sys:String x:Key="LocHistory_Total">Total</sys:String>
+    <sys:String x:Key="LocHistory_Kind_Convert">Convert to CHD</sys:String>
+    <sys:String x:Key="LocHistory_Kind_Verify">Verify CHD</sys:String>
+    <sys:String x:Key="LocHistory_Kind_Extract">Extract CHD</sys:String>
+    <sys:String x:Key="LocHistory_Kind_Recompress">Recompress CHD</sys:String>
+    <sys:String x:Key="LocHistory_Kind_Xbox">Xbox conversion</sys:String>
+    <sys:String x:Key="LocHistory_Status_Succeeded">Completed</sys:String>
+    <sys:String x:Key="LocHistory_Status_Skipped">Skipped</sys:String>
+    <sys:String x:Key="LocHistory_Status_Failed">Failed</sys:String>
+    <sys:String x:Key="LocHistory_Status_Stopped">Stopped</sys:String>
+    <sys:String x:Key="LocHistory_Integrity_NotChecked">Not checked</sys:String>
+    <sys:String x:Key="LocHistory_Integrity_CheckFailed">Check failed</sys:String>
+    <sys:String x:Key="LocHistory_Integrity_Different">Different from the original</sys:String>
+    <sys:String x:Key="LocHistory_Integrity_Verified">Verified</sys:String>
+    <sys:String x:Key="LocHistory_Integrity_MatchesSource">Matches the original</sys:String>
+    <sys:String x:Key="LocHistory_Title">History</sys:String>
+    <sys:String x:Key="LocHistory_Intro">Finished operations. The history stays on this computer.</sys:String>
+    <sys:String x:Key="LocHistory_Show">Show</sys:String>
+    <sys:String x:Key="LocHistory_FilterAll">All operations</sys:String>
+    <sys:String x:Key="LocHistory_FilterLastRun">Last run</sys:String>
+    <sys:String x:Key="LocHistory_FilterUnsuccessful">Failed and stopped</sys:String>
+    <sys:String x:Key="LocHistory_ShowInFolder">Show in folder</sys:String>
+    <sys:String x:Key="LocHistory_Empty">No operations to show.</sys:String>
+    <sys:String x:Key="LocHistory_Record">Record finished operations</sys:String>
+    <sys:String x:Key="LocHistory_RecordDesc">Turn it off and nothing new is recorded, and unfinished files do not come back after a sudden close.</sys:String>
+    <sys:String x:Key="LocHistory_Keep">Keep operations for</sys:String>
+    <sys:String x:Key="LocHistory_Keep30">Keep for 30 days</sys:String>
+    <sys:String x:Key="LocHistory_Keep90">Keep for 90 days</sys:String>
+    <sys:String x:Key="LocHistory_Keep365">Keep for one year</sys:String>
+    <sys:String x:Key="LocHistory_KeepAll">Keep the last 10,000</sys:String>
+    <sys:String x:Key="LocHistory_HideFolders">Leave folder paths out of the report</sys:String>
+    <sys:String x:Key="LocHistory_HideFoldersDesc">Keeps file names, hides folder paths. Turn it on before sharing a report.</sys:String>
+    <sys:String x:Key="LocHistory_Export">Export report</sys:String>
+    <sys:String x:Key="LocHistory_Clear">Clear history</sys:String>
+    <sys:String x:Key="LocHistory_ClearTitle">Clear the history?</sys:String>
+    <sys:String x:Key="LocHistory_ClearBody">All recorded operations are removed. Your files are not touched.</sys:String>
+    <sys:String x:Key="LocHistory_ClearFailed">The history could not be cleared.</sys:String>
+    <sys:String x:Key="LocHistory_Exported">The report was saved.</sys:String>
+    <sys:String x:Key="LocHistory_ExportFailed">The report could not be saved. Choose another folder.</sys:String>
+    <sys:String x:Key="LocHistory_FileGone">The file is no longer there.</sys:String>
+    <sys:String x:Key="LocHistory_FileFilter">CSV table (*.csv)|*.csv|JSON data (*.json)|*.json</sys:String>
+    <sys:String x:Key="LocHistory_InterruptedTitle">The last run did not finish</sys:String>
+    <sys:String x:Key="LocHistory_InterruptedBody">CHD Tool closed while it was working. Files that did not finish: {0}. Add them to the list again? Nothing starts until you press Start.</sys:String>
+    <sys:String x:Key="LocHistory_InterruptedAdd">Add to the list</sys:String>
+    <sys:String x:Key="LocHistory_InterruptedIgnore">Ignore</sys:String>
     <sys:String x:Key="LocConversion_SavingCreatedChd">Saving the created CHD file.</sys:String>
     <sys:String x:Key="LocConversion_ArchiveSuccess">Archive converted to CHD.</sys:String>
 
@@ -1570,10 +1650,7 @@ Path:
     <sys:String x:Key="LocRedumpDetails_NoSuggestedName">No matching Redump name was found for this file.</sys:String>
     <sys:String x:Key="LocRedumpDetails_NoUsefulHashes">This scan did not produce displayable hash values.</sys:String>
     <sys:String x:Key="LocRedumpDetails_HashesPending">Hash values are being calculated and will appear when the scan completes.</sys:String>
-    <sys:String x:Key="LocRedumpDetails_UnnamedFile">Unnamed file</sys:String>
 
-    <sys:String x:Key="LocRedumpDetails_DefaultNotesNone">No additional notes.</sys:String>
-    <sys:String x:Key="LocRedumpDetails_DefaultNotesNoDatabase">Load or import the local Redump database from Advanced options, then scan again.</sys:String>
 
     <sys:String x:Key="LocRedumpDetails_StatusNoteMatched">This item matches the local Redump database. Review the standard name and hashes.</sys:String>
     <sys:String x:Key="LocRedumpDetails_StatusNotePartial">Only a partial match was found. Review the related files or the CUE/GDI file.</sys:String>
@@ -1697,7 +1774,7 @@ Path:
 
     <sys:String x:Key="LocRedumpAutoSync_StartedFooter">Updating the Redump database in the background...</sys:String>
     <sys:String x:Key="LocRedumpAutoSync_CompletedFooter">Redump database updated in the background. Imported systems: {0}.</sys:String>
-    <sys:String x:Key="LocRedumpAutoSync_FailedFooter">Could not update the Redump database in the background. You can update it manually from Advanced options.</sys:String>
+    <sys:String x:Key="LocRedumpAutoSync_FailedFooter">Could not update the Redump database in the background. You can update it manually from Settings.</sys:String>
     <sys:String x:Key="LocRedumpAutoSync_SkippedRecentFooter">Redump update was skipped because the database was synced recently.</sys:String>
 
     <sys:String x:Key="LocFmt_M3uGeneratedFooter">Created {0} M3U playlist(s) for multi-disc games.</sys:String>
@@ -1717,6 +1794,8 @@ Path:
     <sys:String x:Key="LocQueue_VerificationBadgeRedumpMatched">Matches Redump</sys:String>
     <sys:String x:Key="LocQueue_VerificationBadgeMismatch">Mismatch</sys:String>
     <sys:String x:Key="LocQueue_VerificationBadgeInvalid">Invalid</sys:String>
+    <sys:String x:Key="LocQueue_VerificationBadgeNotFinished">Check not finished</sys:String>
+    <sys:String x:Key="LocQueue_VerificationBadgeNotCompared">Redump comparison not finished</sys:String>
 
     <sys:String x:Key="LocQueue_VerificationResultScopeInternalOnly">The CHD file is internally valid and usable.&#x0A;No damage was found in the container structure during verification.</sys:String>
     <sys:String x:Key="LocQueue_VerificationResultScopeRedumpMatched">The file matched the local Redump database. This is the most accurate verification result the app can provide.</sys:String>
@@ -1725,6 +1804,7 @@ Path:
     <sys:String x:Key="LocQueue_VerificationResultScopeNoDirectRedump">This input type is not matched directly with Redump. Use an extracted ISO/CUE/GDI image for Redump matching.</sys:String>
     <sys:String x:Key="LocQueue_VerificationResultScopeNoRedumpMatch">The file did not match the local Redump database. This is a warning, not a read failure or a reason to block conversion.</sys:String>
     <sys:String x:Key="LocQueue_VerificationResultScopeUnsupported">This file type does not currently support a detailed verification report.</sys:String>
+    <sys:String x:Key="LocQueue_VerificationResultScopeNotCompared">The comparison with the Redump database did not finish, so it says nothing about whether the file is good or damaged.</sys:String>
     <sys:String x:Key="LocQueue_VerificationResultPlayableCaveat">A successful check does not guarantee that the game will run on every emulator or device; compatibility depends on platform support, settings, and launch method.</sys:String>
 
 
@@ -1840,6 +1920,7 @@ Path:
     <sys:String x:Key="LocQueue_VerificationResultFileLabel">File</sys:String>
     <sys:String x:Key="LocQueue_VerificationResultStatusLabel">Status</sys:String>
     <sys:String x:Key="LocQueue_VerificationResultFailureAction">Recreate the CHD file from the original source, or try another copy.</sys:String>
+    <sys:String x:Key="LocQueue_VerificationResultNotFinishedAction">Run the check again. If it stops again, keep the source file and recreate the CHD from it, or try another copy.</sys:String>
     <sys:String x:Key="LocQueue_VerificationResultInternalDetails">The CHD file is internally valid and usable.&#x0A;No damage was found in the container structure during verification.</sys:String>
     <sys:String x:Key="LocExternalTools_SelectCsoKitToolTitle">Select csokit.exe</sys:String>
     <sys:String x:Key="LocExternalTools_InvalidCsoKitToolSelection">Select csokit.exe only and keep CsoKit.Native.dll beside it.</sys:String>
@@ -1934,6 +2015,7 @@ Path:
     <sys:String x:Key="LocLib_Col_Conflicts">Conflicts</sys:String>
     <sys:String x:Key="LocLib_Detail_Title">Details</sys:String>
     <sys:String x:Key="LocLib_Detail_Select">Select a result to see its details.</sys:String>
+    <sys:String x:Key="LocLib_Results_Empty">No results to show.</sys:String>
     <sys:String x:Key="LocLib_Detail_Game">DAT game</sys:String>
     <sys:String x:Key="LocLib_Detail_Platform">Platform</sys:String>
     <sys:String x:Key="LocLib_Detail_Region">Region</sys:String>

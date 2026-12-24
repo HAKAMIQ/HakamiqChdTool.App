@@ -68,6 +68,10 @@ and never write to or delete the source.
 The bundled MAME 0.289 `chdman` requires x86-64-v2. Runtime initialization checks
 the required CPUID feature bits before extracting or returning the executable.
 
+Every external tool joins one Windows job object that ends with the app
+(`ChildProcessJob`), so a crash or a forced close does not leave a tool running and
+writing. The restart helper and opened links are not tools and stay outside it.
+
 ### Launch requests and the Explorer menu
 
 Command-line arguments and requests from a second launch are untrusted.
@@ -94,8 +98,25 @@ rights, and writes or deletes only keys whose name starts with `HakamiqChdTool`.
 (`ChdmanCliRunner` allows `copy`, still without `--force`). The source is
 leased read-only until the result is decided; the new file is written under a
 temporary name next to its final path, verified, matched by SHA-1 against the
-source when the source stores SHA-1 values, and moved without overwriting.
+source when the source stores SHA-1 values, and moved without overwriting. In
+the source's own folder the new file always gets a different, free name.
 Replacing the source uses `File.Replace` and only happens when the user asks.
+
+### Deleting a source
+
+A converted source is deleted only when `chdman verify` passed and
+`Services/Conversion/ConversionProof.cs` read all its data back from the CHD. The
+proof reads descriptors with the app's own code, never chdman's, while the source
+files are leased against writers. Anything it does not know, any failure and any
+cancellation keep the source.
+
+### Operation history
+
+`Services/History` writes only under the app's data folder. It holds the paths of the
+user's files, so it can be turned off and cleared, and nothing sends it anywhere.
+Its lines are read as untrusted data: a line that does not parse is skipped, and an
+interrupted run is only offered; the paths go through normal queue intake after the
+user agrees. CSV cells that a spreadsheet would run as a formula are written as text.
 
 ### Network data
 

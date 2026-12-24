@@ -180,16 +180,15 @@
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
 
-                        <TextBlock Grid.Column="0"
-                                   Text="!"
-                                   FontSize="{DynamicResource FontSize.BodyStrong}"
-                                   FontWeight="{DynamicResource FontWeight.SemiBold}"
-                                   Foreground="{DynamicResource Brush.Warning}"
-                                   FlowDirection="LeftToRight"
-                                   Language="en-US"
-                                   TextAlignment="Left"
-                                   HorizontalAlignment="Center"
-                                   VerticalAlignment="Top" />
+                        <Path x:Name="MessageIcon"
+                              Grid.Column="0"
+                              Width="{DynamicResource Space.20}"
+                              Height="{DynamicResource Space.20}"
+                              VerticalAlignment="Top"
+                              Data="{StaticResource Icon.Warning}"
+                              Fill="{DynamicResource Brush.Warning}"
+                              FlowDirection="LeftToRight"
+                              Stretch="Uniform" />
 
                         <TextBlock Grid.Column="2"
                                    Text="{Binding Body, Mode=OneWay}"

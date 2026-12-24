@@ -516,11 +516,7 @@ public sealed class ChdCommandPreparationService : IChdCommandPreparationService
 
     public string BuildLogsDirectory()
     {
-        string path = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "HakamiqChdTool",
-            "Logs");
-
+        string path = AppPaths.LogsDirectory;
         Directory.CreateDirectory(path);
         return path;
     }

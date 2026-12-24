@@ -14,6 +14,9 @@ public partial class QueueWorkspaceView : UserControl
             typeof(QueueWorkspaceView),
             new PropertyMetadata("Convert"));
 
+    private const double AfterRunGap = 8;
+    private const double CompactQueueHeight = 240;
+
     public QueueWorkspaceView()
     {
         InitializeComponent();
@@ -74,9 +77,14 @@ public partial class QueueWorkspaceView : UserControl
         RunSummaryTitleText.Text = card.Title;
         RunSummaryMessageText.Text = card.Message;
         RunSummaryBar.Visibility = Visibility.Visible;
+        ArrangeCommandBar();
     }
 
-    public void HideRunSummary() => RunSummaryBar.Visibility = Visibility.Collapsed;
+    public void HideRunSummary()
+    {
+        RunSummaryBar.Visibility = Visibility.Collapsed;
+        ArrangeCommandBar();
+    }
 
     /// <summary>What to do after this run; picked per run and never saved.</summary>
     public HakamiqChdTool.App.Services.Power.AfterRunAction SelectedAfterRunAction =>
@@ -84,6 +92,30 @@ public partial class QueueWorkspaceView : UserControl
         && Enum.TryParse(tag, out HakamiqChdTool.App.Services.Power.AfterRunAction action)
             ? action
             : HakamiqChdTool.App.Services.Power.AfterRunAction.None;
+
+    /// <summary>In a narrow window the "when done" choice moves above the buttons instead of being cut off.</summary>
+    private void CommandBar_SizeChanged(object sender, SizeChangedEventArgs e) => ArrangeCommandBar();
+
+    private void ArrangeCommandBar()
+    {
+        // The cluster is the choice plus its information mark, so the width it needs
+        // includes the mark; measuring the box alone would stack a row too late.
+        double markWidth = double.IsNaN(AfterRunInfoButton.Width) ? 0 : AfterRunInfoButton.Width;
+        double afterRunWidth = AfterRunComboBox.Width + markWidth + AfterRunInfoButton.Margin.Left;
+        bool stacked = CommandBar.ActualWidth < afterRunWidth + QueueCommands.DesiredSize.Width + AfterRunGap;
+
+        // A narrow window is also a low one. While the result of a finished run shows, the list needs the room more than the
+        // choice for the next run and the counts, which the footer shows too.
+        RunSummaryMessageText.Visibility = stacked ? Visibility.Collapsed : Visibility.Visible;
+        RunSummaryBar.SetResourceReference(Border.PaddingProperty, stacked ? "Inset.8.4" : "Inset.12.8");
+        AfterRunCluster.Visibility = stacked && IsRunSummaryVisible ? Visibility.Collapsed : Visibility.Visible;
+        Grid.SetRow(QueueCommands, stacked ? 1 : 0);
+        Grid.SetColumnSpan(AfterRunCluster, stacked ? 2 : 1);
+        AfterRunCluster.Margin = stacked ? new Thickness(0, 0, 0, AfterRunGap) : default;
+    }
+
+    private void QueueHostSurface_SizeChanged(object sender, SizeChangedEventArgs e) =>
+        EmptyState.IsCompact = e.NewSize.Height < CompactQueueHeight;
 
     public void ResetAfterRunAction() => AfterRunComboBox.SelectedIndex = 0;
 

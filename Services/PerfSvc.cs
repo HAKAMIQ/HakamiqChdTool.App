@@ -1,3 +1,4 @@
+using HakamiqChdTool.App.Localization;
 using HakamiqChdTool.App.Models;
 using Serilog;
 using System;
@@ -142,11 +143,11 @@ public sealed class PerformanceAnalyzerService
 
             BottleneckKind.DiskIoSuspected => (
                 DiskIoSuspectedMessageKey,
-                [FormatBytesPerSecond(writeBps)]),
+                [BidiText.Words(FormatBytesPerSecond(writeBps))]),
 
             BottleneckKind.MemoryPressure => (
                 MemoryPressureMessageKey,
-                [FormatBytes(availableMemory)]),
+                [BidiText.Words(FormatBytes(availableMemory))]),
 
             BottleneckKind.Balanced => (
                 BalancedMessageKey,

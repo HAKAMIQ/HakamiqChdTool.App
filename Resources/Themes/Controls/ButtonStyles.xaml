@@ -11,7 +11,7 @@
 		<Setter Property="OverridesDefaultStyle" Value="True" />
 		<Setter Property="MinHeight" Value="{DynamicResource Space.32}" />
 		<Setter Property="MinWidth" Value="{DynamicResource Space.80}" />
-		<Setter Property="Padding" Value="12,5" />
+		<Setter Property="Padding" Value="{DynamicResource Inset.12.5}" />
 		<Setter Property="BorderThickness" Value="{DynamicResource Inset.1.All}" />
 		<Setter Property="Cursor" Value="{x:Static input:Cursors.Arrow}" />
 		<Setter Property="FontFamily" Value="{DynamicResource FontFamily.Base}" />
@@ -34,29 +34,35 @@
 		<Setter Property="Template">
 			<Setter.Value>
 				<ControlTemplate TargetType="{x:Type Button}">
-					<Border x:Name="Chrome"
+					<!-- The fill covers the whole button and the border lies on top, so no seam shows between them. -->
+					<Border x:Name="Fill"
                             Background="{TemplateBinding Background}"
-                            BorderBrush="{TemplateBinding BorderBrush}"
-                            BorderThickness="{TemplateBinding BorderThickness}"
                             CornerRadius="{DynamicResource Radius.Control}"
-                            Padding="{TemplateBinding Padding}"
                             SnapsToDevicePixels="True"
                             UseLayoutRounding="True">
-						<ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                          RecognizesAccessKey="True"
-                                          FlowDirection="{TemplateBinding FlowDirection}"
-                                          TextElement.Foreground="{TemplateBinding Foreground}"
-                                          SnapsToDevicePixels="True" />
+						<Border x:Name="Chrome"
+	                            BorderBrush="{TemplateBinding BorderBrush}"
+	                            BorderThickness="{TemplateBinding BorderThickness}"
+	                            CornerRadius="{DynamicResource Radius.Control}"
+	                            Padding="{TemplateBinding Padding}"
+	                            SnapsToDevicePixels="True"
+	                            UseLayoutRounding="True">
+							<ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+	                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+	                                          RecognizesAccessKey="True"
+	                                          FlowDirection="{TemplateBinding FlowDirection}"
+	                                          TextElement.Foreground="{TemplateBinding Foreground}"
+	                                          SnapsToDevicePixels="True" />
+						</Border>
 					</Border>
 
 					<ControlTemplate.Triggers>
 						<Trigger Property="IsMouseOver" Value="True">
-							<Setter TargetName="Chrome" Property="Background" Value="{DynamicResource Brush.Accent.Hover}" />
+							<Setter TargetName="Fill" Property="Background" Value="{DynamicResource Brush.Accent.Hover}" />
 						</Trigger>
 
 						<Trigger Property="IsPressed" Value="True">
-							<Setter TargetName="Chrome" Property="Background" Value="{DynamicResource Brush.Accent.Pressed}" />
+							<Setter TargetName="Fill" Property="Background" Value="{DynamicResource Brush.Accent.Pressed}" />
 						</Trigger>
 
 						<Trigger Property="IsKeyboardFocused" Value="True">
@@ -64,7 +70,7 @@
 						</Trigger>
 
 						<Trigger Property="IsEnabled" Value="False">
-							<Setter TargetName="Chrome" Property="Background" Value="{DynamicResource Brush.Control.Fill.Disabled}" />
+							<Setter TargetName="Fill" Property="Background" Value="{DynamicResource Brush.Control.Fill.Disabled}" />
 							<Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource Brush.Border.Subtle}" />
 							<Setter Property="Foreground" Value="{DynamicResource Brush.Text.Disabled}" />
 							<Setter Property="Cursor" Value="{x:Static input:Cursors.Arrow}" />
@@ -189,29 +195,35 @@
 		<Setter Property="Template">
 			<Setter.Value>
 				<ControlTemplate TargetType="{x:Type Button}">
-					<Border x:Name="Chrome"
+					<!-- The fill covers the whole button and the border lies on top, so no seam shows between them. -->
+					<Border x:Name="Fill"
                             Background="{TemplateBinding Background}"
-                            BorderBrush="{TemplateBinding BorderBrush}"
-                            BorderThickness="{TemplateBinding BorderThickness}"
                             CornerRadius="{DynamicResource Radius.Control}"
-                            Padding="{TemplateBinding Padding}"
                             SnapsToDevicePixels="True"
                             UseLayoutRounding="True">
-						<ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                          RecognizesAccessKey="True"
-                                          FlowDirection="{TemplateBinding FlowDirection}"
-                                          TextElement.Foreground="{TemplateBinding Foreground}"
-                                          SnapsToDevicePixels="True" />
+						<Border x:Name="Chrome"
+	                            BorderBrush="{TemplateBinding BorderBrush}"
+	                            BorderThickness="{TemplateBinding BorderThickness}"
+	                            CornerRadius="{DynamicResource Radius.Control}"
+	                            Padding="{TemplateBinding Padding}"
+	                            SnapsToDevicePixels="True"
+	                            UseLayoutRounding="True">
+							<ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+	                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+	                                          RecognizesAccessKey="True"
+	                                          FlowDirection="{TemplateBinding FlowDirection}"
+	                                          TextElement.Foreground="{TemplateBinding Foreground}"
+	                                          SnapsToDevicePixels="True" />
+						</Border>
 					</Border>
 
 					<ControlTemplate.Triggers>
 						<Trigger Property="IsMouseOver" Value="True">
-							<Setter TargetName="Chrome" Property="Background" Value="{DynamicResource ButtonDangerHoverBrush}" />
+							<Setter TargetName="Fill" Property="Background" Value="{DynamicResource ButtonDangerHoverBrush}" />
 						</Trigger>
 
 						<Trigger Property="IsPressed" Value="True">
-							<Setter TargetName="Chrome" Property="Background" Value="{DynamicResource ButtonDangerPressedBrush}" />
+							<Setter TargetName="Fill" Property="Background" Value="{DynamicResource ButtonDangerPressedBrush}" />
 						</Trigger>
 
 						<Trigger Property="IsKeyboardFocused" Value="True">
@@ -219,7 +231,7 @@
 						</Trigger>
 
 						<Trigger Property="IsEnabled" Value="False">
-							<Setter TargetName="Chrome" Property="Background" Value="{DynamicResource Brush.Control.Fill.Disabled}" />
+							<Setter TargetName="Fill" Property="Background" Value="{DynamicResource Brush.Control.Fill.Disabled}" />
 							<Setter TargetName="Chrome" Property="BorderBrush" Value="{DynamicResource Brush.Border.Subtle}" />
 							<Setter Property="Foreground" Value="{DynamicResource Brush.Text.Disabled}" />
 							<Setter Property="Cursor" Value="{x:Static input:Cursors.Arrow}" />

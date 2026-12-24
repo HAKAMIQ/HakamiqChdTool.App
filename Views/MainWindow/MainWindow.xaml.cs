@@ -200,7 +200,7 @@ public partial class MainWindow : Window
             RequestUiStateRefresh);
 
         _queue.ItemUpdated += OnQueueItemUpdated;
-        _queueController = new QueueController(_queue);
+        _queueController = new QueueController(_queue, OperationHistory.Current);
         _uiPort = new UiPortAdapter(this);
         _coordinator = new QueueRunCoordinator(_queueController, _uiPort);
 

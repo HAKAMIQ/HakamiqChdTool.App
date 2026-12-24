@@ -44,6 +44,9 @@ public sealed class ChdQueueItem
         set => _mode = string.IsNullOrWhiteSpace(value) ? DefaultMode : value.Trim();
     }
 
+    /// <summary>Set before the item reports a terminal status; null when it never ran.</summary>
+    public OperationResult? Result { get; set; }
+
     public QueueExecutionProfile ExecutionProfile { get; set; } = QueueExecutionProfile.Standard;
 
     public override string ToString()

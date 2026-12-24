@@ -62,6 +62,9 @@ public sealed class AppLanguageService
 
         window.SetResourceReference(FrameworkElement.FlowDirectionProperty, AppFlowDirectionResourceKey);
         window.SetResourceReference(FrameworkElement.LanguageProperty, AppXmlLanguageResourceKey);
+
+        // Sizes, times and paths keep Latin digits in Arabic: the font has no Arabic decimal separator and would draw a box.
+        NumberSubstitution.SetSubstitution(window, NumberSubstitutionMethod.European);
     }
 
     public string ToggleLanguage()

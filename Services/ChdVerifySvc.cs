@@ -15,11 +15,15 @@ public sealed class ChdVerificationService
 {
     private const string ValidMessageKey = "LocChdVerify_Valid";
     private const string InvalidMessageKey = "LocChdVerify_Invalid";
-    private const string ToolStartFailedMessageKey = "LocChdVerify_ToolStartFailed";
-    private const string ToolExecutionFailedMessageKey = "LocChdVerify_ToolExecutionFailed";
+    public const string ToolStartFailedMessageKey = "LocChdVerify_ToolStartFailed";
+    public const string ToolExecutionFailedMessageKey = "LocChdVerify_ToolExecutionFailed";
     private const string InvalidInputPathMessageKey = "LocChdVerify_InvalidInputPath";
     private const string InputFileNotFoundMessageKey = "LocChdVerify_InputFileNotFound";
     private const string UnsupportedFileTypeMessageKey = "LocChdVerify_UnsupportedFileType";
+
+    /// <summary>chdman never finished the check, so the file is neither proven good nor proven damaged.</summary>
+    public const string StalledMessageKey = "LocChdVerify_Stalled";
+
     private const string CancelledMessageKey = "LocStatus_UserCancelled";
     private const string InvalidChdmanPathMessageKey = "LocConversion_InvalidChdmanPath";
     private const string ChdmanNotFoundMessageKey = "LocConversion_ChdmanNotFound";
@@ -226,7 +230,8 @@ public sealed class ChdVerificationService
                     onProcessStarted,
                     cancellationToken,
                     exclusiveFileAccessPath: resolvedChdPath,
-                    priorityMode: priorityMode)
+                    priorityMode: priorityMode,
+                    stallPolicy: VerifyStallPolicy.Current)
                 .ConfigureAwait(false);
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
@@ -309,6 +314,26 @@ public sealed class ChdVerificationService
 
         string output = run.StandardOutput;
         string error = run.StandardError;
+
+        if (run.Stall is { } stall)
+        {
+            Log.Error("CHD verify was stopped because chdman was stuck. File: {ChdPath}, Reason: {Reason}", resolvedChdPath, stall);
+
+            return await BuildResultAsync(
+                    ChdVerificationStatus.Stalled,
+                    isSuccess: false,
+                    wasCancelled: false,
+                    exitCode: run.ExitCode,
+                    file: resolvedChdPath,
+                    commandLine: commandLine,
+                    output: output,
+                    error: (error + Environment.NewLine + "Stopped by the app: " + stall).Trim(),
+                    message: StalledMessageKey,
+                    logPath: logPath,
+                    exception: null,
+                    duration: stopwatch.Elapsed)
+                .ConfigureAwait(false);
+        }
 
         if (run.ExitCode == 0)
         {

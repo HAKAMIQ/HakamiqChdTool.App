@@ -2,6 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        xmlns:hk="clr-namespace:HkDesignSystem.Wpf.Controls;assembly=HkDesignSystem.WPF"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
@@ -174,7 +175,7 @@
                    BasedOn="{StaticResource SecondaryButtonStyle}">
                 <Setter Property="Height" Value="36" />
                 <Setter Property="MinHeight" Value="36" />
-                <Setter Property="Padding" Value="10,6" />
+                <Setter Property="Padding" Value="{DynamicResource Inset.10.6}" />
                 <Setter Property="HorizontalContentAlignment" Value="Stretch" />
                 <Setter Property="VerticalContentAlignment" Value="Center" />
             </Style>
@@ -182,7 +183,7 @@
             <Style x:Key="About.ContributorCard"
                    TargetType="{x:Type Border}"
                    BasedOn="{StaticResource InnerCardStyle}">
-                <Setter Property="Padding" Value="8,6" />
+                <Setter Property="Padding" Value="{DynamicResource Inset.8.6}" />
                 <Setter Property="Margin" Value="2" />
             </Style>
 
@@ -245,9 +246,12 @@
             SnapsToDevicePixels="True"
             UseLayoutRounding="True">
 
-        <Grid FlowDirection="{DynamicResource App.FlowDirection}"
-              Language="{DynamicResource App.XmlLanguage}"
-              SnapsToDevicePixels="True">
+        <hk:HkRegion x:Name="AboutRegion"
+                     FlowDirection="{DynamicResource App.FlowDirection}"
+                     Language="{DynamicResource App.XmlLanguage}"
+                     SnapsToDevicePixels="True"
+                     AutomationProperties.AutomationId="AboutRegion"
+                     AutomationProperties.Name="{DynamicResource LocAbout_WindowTitle}">
 
             <Grid.RowDefinitions>
                 <RowDefinition Height="{DynamicResource Grid.Space.48}" />
@@ -255,7 +259,7 @@
                 <RowDefinition Height="{DynamicResource Grid.Space.56}" />
             </Grid.RowDefinitions>
 
-            <Border Grid.Row="0"
+            <Border x:Name="AboutHeader" Grid.Row="0"
                     Background="{DynamicResource Brush.Layer.Surface}"
                     BorderBrush="{DynamicResource Brush.Border.Subtle}"
                     BorderThickness="{DynamicResource Inset.0.0.0.1}"
@@ -360,14 +364,14 @@
                                         BorderBrush="{DynamicResource Brush.Accent.SelectedBorder}"
                                         BorderThickness="{DynamicResource Inset.1.All}"
                                         CornerRadius="{DynamicResource Radius.Pill}">
-                                    <TextBlock Text="{Binding VersionLabel, Mode=OneWay}"
-                                               FontFamily="{DynamicResource FontFamily.Monospace}"
-                                               FlowDirection="LeftToRight"
-                                               Language="en-US"
-                                               TextAlignment="Center"
-                                               Foreground="{DynamicResource Brush.Accent.Text}"
-                                               Style="{StaticResource Text.Caption}"
-                                               d:Text="vX.Y.Z" />
+                                    <hk:HkTechnicalText x:Name="AboutVersion"
+                                                        Text="{Binding VersionLabel, Mode=OneWay}"
+                                                        FontFamily="{DynamicResource FontFamily.Monospace}"
+                                                        FontSize="{DynamicResource FontSize.Caption}"
+                                                        Foreground="{DynamicResource Brush.Accent.Text}"
+                                                        AutomationProperties.AutomationId="AboutVersion"
+                                                        AutomationProperties.Name="{DynamicResource LocAbout_VersionLabel}"
+                                                        Style="{StaticResource Hk.Technical.SelectLine}" />
                                 </Border>
                             </Grid>
 
@@ -416,7 +420,9 @@
                                     Background="{DynamicResource Brush.Border.Subtle}" />
 
                             <ItemsControl Grid.Row="6"
-                                          ItemsSource="{Binding Links, Mode=OneWay}">
+                                          ItemsSource="{Binding Links, Mode=OneWay}"
+                                          Focusable="False"
+                                          AutomationProperties.Name="{DynamicResource LocNav_Links}">
                                 <ItemsControl.ItemsPanel>
                                     <ItemsPanelTemplate>
                                         <UniformGrid Columns="{DynamicResource Layout.About.LinkColumns}" />
@@ -482,7 +488,9 @@
                                    d:Text="كل الشكر والتقدير لكل من ساهم بدعم المشروع." />
 
                         <ItemsControl Grid.Row="4"
-                                      ItemsSource="{Binding Credits, Mode=OneWay}">
+                                      ItemsSource="{Binding Credits, Mode=OneWay}"
+                                      Focusable="False"
+                                      AutomationProperties.Name="{Binding CreditsTitle, Mode=OneWay}">
                             <ItemsControl.ItemsPanel>
                                 <ItemsPanelTemplate>
                                     <UniformGrid Columns="3" />
@@ -559,7 +567,7 @@
                     <TextBlock Grid.Column="0"
                                VerticalAlignment="Center"
                                Text="{Binding LastErrorMessage, Mode=OneWay}"
-                               Foreground="{DynamicResource Brush.Error.Foreground}"
+                               Foreground="{DynamicResource Brush.Error}"
                                TextWrapping="Wrap"
                                TextTrimming="CharacterEllipsis"
                                Style="{StaticResource Text.Caption}" />
@@ -576,6 +584,6 @@
                             Style="{StaticResource PrimaryButtonStyle}" />
                 </Grid>
             </Border>
-        </Grid>
+        </hk:HkRegion>
     </Border>
 </Window>

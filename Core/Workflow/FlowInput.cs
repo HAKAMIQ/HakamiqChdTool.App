@@ -7,4 +7,8 @@ internal sealed record WorkflowPreparedInput(
     string? TempDirectoryToCleanup,
     double LastProgressPercent,
     string? LastOutputPath,
-    string? LastLogPath);
+    string? LastLogPath)
+{
+    /// <summary>The source archive has files that are not part of the converted image.</summary>
+    public bool ArchiveHasOtherFiles { get; init; }
+}

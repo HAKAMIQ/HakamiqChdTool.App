@@ -184,10 +184,17 @@ public partial class MainWindow
         {
             string chdman = _chdmanPathResolver.ResolvePath(_settings);
             window = new RecompressWindow { Owner = this };
+            var runId = Guid.NewGuid();
             var viewModel = new RecompressViewModel(
-                (path, options, progress, token) =>
-                    new HakamiqChdTool.App.Services.Recompress.ChdRecompressService(chdman, new ChdInfoService(), new ChdVerificationService())
-                        .RecompressAsync(path, options, progress, token),
+                async (path, options, progress, stages, token) =>
+                {
+                    OperationMeasure measure = OperationMeasure.Start(OperationKind.Recompress, path);
+                    var result = await new HakamiqChdTool.App.Services.Recompress.ChdRecompressService(chdman, new ChdInfoService(), new ChdVerificationService())
+                        .RecompressAsync(path, options, progress, token, stages)
+                        .ConfigureAwait(false);
+                    OperationHistory.Current?.Append(measure.Finish(result) with { RunId = runId });
+                    return result;
+                },
                 window,
                 ArabicUi.Get,
                 _settings.CompressionCodecs);
@@ -223,9 +230,16 @@ public partial class MainWindow
         {
             var service = new HakamiqChdTool.App.Services.Xbox.XboxConvertService(new ExternalToolProcessRunner());
             window = new XboxWindow { Owner = this };
+            var runId = Guid.NewGuid();
             var viewModel = new XboxViewModel(
                 service.DetectAsync,
-                service.ConvertAsync,
+                async (path, output, format, token) =>
+                {
+                    OperationMeasure measure = OperationMeasure.Start(OperationKind.Xbox, path);
+                    var result = await service.ConvertAsync(path, output, format, token).ConfigureAwait(false);
+                    OperationHistory.Current?.Append(measure.Finish(result) with { RunId = runId });
+                    return result;
+                },
                 window,
                 ArabicUi.Get,
                 HakamiqChdTool.App.Services.Xbox.XboxFormats.Parse(_settings.Xbox360Format),
@@ -247,6 +261,41 @@ public partial class MainWindow
 
         window.Closed += (_, _) => _xboxWindow = null;
         _xboxWindow = window;
+        window.Show();
+    }
+
+    private HistoryWindow? _historyWindow;
+
+    internal void OpenHistoryWindow()
+    {
+        if (_historyWindow is not null)
+        {
+            _historyWindow.Activate();
+            return;
+        }
+
+        if (OperationHistory.Current is not { } history)
+        {
+            return;
+        }
+
+        HistoryWindow window;
+        try
+        {
+            window = new HistoryWindow { Owner = this };
+            window.Attach(new HistoryViewModel(history, _settings, PersistSettings, window, ArabicUi.Get, typeof(App).Assembly.GetName().Version?.ToString(3) ?? string.Empty), history);
+        }
+        catch (Exception ex)
+        {
+            global::Serilog.Log.Error(ex, "History window construction failed.");
+            ShowNoticeDialog(
+                MainWindowMessages.StartupRuntimeErrorTitle,
+                MainWindowMessages.StartupRuntimeErrorBody(RuntimeDiagnosticFormatter.SummarizeException(ex)));
+            return;
+        }
+
+        window.Closed += (_, _) => _historyWindow = null;
+        _historyWindow = window;
         window.Show();
     }
 }

@@ -166,28 +166,21 @@ public partial class FooterStatusStripView : UserControl
             failed: safeFailed,
             skipped: safeSkipped);
 
-        string summaryFormatKey = "LocFooterFmt_Completed";
-        string summaryFallback = "Session completed: {0} succeeded, {1} failed, {2} skipped.";
-
         if (safeCompleted <= 0 && safeFailed > 0)
         {
-            SetFooterState("LocFooter_StateFailed", "Failed", "Brush.Text.Secondary");
-            summaryFormatKey = "LocFooterFmt_Failed";
-            summaryFallback = "Processing failed: {0} succeeded, {1} failed, {2} skipped.";
+            SetFooterState("LocFooter_StateFailed", "Failed", "Brush.Error");
         }
         else if (safeFailed > 0)
         {
-            SetFooterState("LocFooter_StateCompletedWithErrors", "Completed with errors", "Brush.Text.Secondary");
-            summaryFormatKey = "LocFooterFmt_CompletedWithErrors";
-            summaryFallback = "Processing completed with errors: {0} succeeded, {1} failed, {2} skipped.";
+            SetFooterState("LocFooter_StateCompletedWithErrors", "Completed with errors", "Brush.Warning");
         }
         else
         {
-            SetFooterState("LocFooter_StateCompleted", "Completed", "Brush.Accent.Text");
+            SetFooterState("LocFooter_StateCompleted", "Completed", "Brush.Success");
         }
 
         FooterQueueSummaryText.Text = ArabicUi.FormatText(
-            GetText(summaryFormatKey, summaryFallback),
+            GetText("LocFooterFmt_Completed", "Succeeded: {0} • Failed: {1} • Skipped: {2}"),
             safeCompleted,
             safeFailed,
             safeSkipped);
@@ -212,7 +205,7 @@ public partial class FooterStatusStripView : UserControl
 
     public void SetFailed(string? message)
     {
-        SetFooterState("LocFooter_StateError", "Error", "Brush.Text.Secondary");
+        SetFooterState("LocFooter_StateError", "Error", "Brush.Error");
 
         FooterQueueSummaryText.Text = CleanText(
             message,

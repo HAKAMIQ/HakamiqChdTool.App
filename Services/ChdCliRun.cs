@@ -21,6 +21,9 @@ public static class ChdmanCliRunner
         public bool WasCancelled { get; init; }
         public string StandardOutput { get; init; } = string.Empty;
         public string StandardError { get; init; } = string.Empty;
+
+        /// <summary>Set when the app stopped chdman because it was stuck.</summary>
+        public VerifyStall? Stall { get; init; }
     }
 
     public static string FormatCommandLineForDisplay(string executablePath, IReadOnlyList<string> arguments)
@@ -68,6 +71,7 @@ public static class ChdmanCliRunner
             : $"{Quote(executablePath)} {string.Join(" ", arguments.Select(Quote))}";
     }
 
+    /// <param name="stallPolicy">Set to stop a chdman that is stuck; used for verify only.</param>
     public static async Task<Result> ExecuteAsync(
         string executablePath,
         IReadOnlyList<string> arguments,
@@ -79,13 +83,15 @@ public static class ChdmanCliRunner
         TimeSpan? maxExecutionTime = null,
         string? monitoredOutputPath = null,
         IProgress<PerformanceSample>? performanceProgress = null,
-        ChdmanProcessPriorityMode priorityMode = ChdmanProcessPriorityMode.Quiet)
+        ChdmanProcessPriorityMode priorityMode = ChdmanProcessPriorityMode.Quiet,
+        VerifyStallPolicy? stallPolicy = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(executablePath);
         ArgumentNullException.ThrowIfNull(arguments);
 
         ValidateChdmanCommand(arguments);
 
+        ChdmanStallWatch? stallWatch = stallPolicy is null ? null : new(stallPolicy);
         IAsyncDisposable? pathLease = null;
         CancellationTokenSource? timeoutLinked = null;
         CancellationToken effectiveToken = cancellationToken;
@@ -120,7 +126,8 @@ public static class ChdmanCliRunner
                         effectiveToken,
                         monitoredOutputPath,
                         performanceProgress,
-                        priorityMode)
+                        priorityMode,
+                        stallWatch)
                     .ConfigureAwait(false);
 
                 return new Result
@@ -128,7 +135,8 @@ public static class ChdmanCliRunner
                     ExitCode = exitCode,
                     StandardOutput = stdOut,
                     StandardError = stdErr,
-                    WasCancelled = wasCancelled
+                    WasCancelled = wasCancelled,
+                    Stall = exitCode == ChdmanProcessRunner.StalledExitCode ? stallWatch?.Stall : null
                 };
             }
             catch (OperationCanceledException) when (effectiveToken.IsCancellationRequested)

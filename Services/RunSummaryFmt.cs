@@ -78,7 +78,7 @@ public static class LocalizedSessionRunSummaryFormatter
 
     private static string FormatResolvedStatusDetail(string statusDetail)
     {
-        string resolved = ArabicUi.ResolveDisplayString(statusDetail);
+        string resolved = ArabicUi.EndReason(statusDetail, "LocRowPhase_Failed");
         if (string.Equals(statusDetail, ConversionSafetyPolicy.InputReadFailureMessageKey, StringComparison.Ordinal)
             || string.Equals(statusDetail, ConversionSafetyPolicy.ChdmanInputReadWarningMessageKey, StringComparison.Ordinal))
         {

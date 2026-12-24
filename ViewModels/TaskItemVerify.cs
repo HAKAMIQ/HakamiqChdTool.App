@@ -1,3 +1,4 @@
+using HakamiqChdTool.App.Localization;
 using HakamiqChdTool.App.Models;
 using HakamiqChdTool.App.Services;
 using System;
@@ -231,14 +232,29 @@ public sealed partial class TaskQueueItemViewModel
             OperationLogDisplay);
 
     public bool HasVerificationResult =>
-        QueueVerificationResultPresenter.HasVerificationResult(IsVerificationReport, LogPath);
+        QueueVerificationResultPresenter.HasVerificationResult(IsVerificationReport, LogPath)
+        && VerificationResultBadgeText.Length > 0;
+
+    public QueueVerifyBadge VerificationBadge =>
+        QueueVerificationResultPresenter.ResolveBadge(
+            IntegrityState,
+            FinishedResultCode,
+            IsVerificationReport,
+            LogPath,
+            StatusDetail);
 
     public string VerificationResultBadgeText =>
-        QueueVerificationResultPresenter.BuildVerificationResultBadgeText(
-            IntegrityState,
-            FinalResult,
-            IsVerificationReport,
-            LogPath);
+        QueueVerificationResultPresenter.BadgeText(VerificationBadge);
+
+    // A run can end with the state of the row set and its result code still empty; the state then says how it ended.
+    private string FinishedResultCode => FinalResult != TaskFinalResultCodes.None
+        ? FinalResult
+        : CurrentState switch
+        {
+            TaskQueueStateCodes.Completed => InferSuccessfulFinalResultFromRequestedAction(),
+            TaskQueueStateCodes.Failed when RequestedAction == TaskActionCodes.VerifyChd => TaskFinalResultCodes.FailedVerify,
+            _ => TaskFinalResultCodes.None
+        };
 
     private void NotifyRedumpMetricsChanged()
     {

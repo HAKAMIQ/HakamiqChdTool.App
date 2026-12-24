@@ -1,4 +1,5 @@
 using HakamiqChdTool.App.Localization;
+using HakamiqChdTool.App.Models;
 using Serilog;
 using System;
 using System.Collections.Generic;
@@ -15,14 +16,17 @@ public sealed class QueueController : IDisposable
     private const int CancellationDrainTimeoutSeconds = 15;
 
     private readonly IQueueManager _queue;
+    private readonly IOperationRecorder? _recorder;
     private readonly Dictionary<Guid, TaskCompletionSource<bool>> _completionMap = [];
     private readonly object _completionGate = new();
 
     private int _activeRun;
     private int _disposed;
 
-    public QueueController(IQueueManager queue)
+    /// <param name="recorder">Told about each run and its finished items; it never changes the run.</param>
+    public QueueController(IQueueManager queue, IOperationRecorder? recorder = null)
     {
+        _recorder = recorder;
         _queue = queue ?? throw new ArgumentNullException(nameof(queue));
         _queue.ItemUpdated += QueueOnItemUpdated;
     }
@@ -64,6 +68,7 @@ public sealed class QueueController : IDisposable
 
             try
             {
+                _recorder?.BeginRun([.. accepted.Select(static item => new OperationRunItem(item.Id, KindOf(item), item.InputPath))]);
                 _queue.Start();
 
                 return await WaitUntilDoneAsync(accepted, cancellationToken).ConfigureAwait(false);
@@ -71,6 +76,7 @@ public sealed class QueueController : IDisposable
             finally
             {
                 UnregisterCompletions(accepted);
+                _recorder?.EndRun();
             }
         }
         finally
@@ -260,14 +266,31 @@ public sealed class QueueController : IDisposable
             return;
         }
 
+        TaskCompletionSource<bool>? completion;
         lock (_completionGate)
         {
-            if (_completionMap.Remove(item.Id, out TaskCompletionSource<bool>? completion))
-            {
-                _ = completion.TrySetResult(true);
-            }
+            _ = _completionMap.Remove(item.Id, out completion);
+        }
+
+        if (completion is null)
+        {
+            return;
+        }
+
+        try
+        {
+            _recorder?.Finished(item.Id, item.Result);
+        }
+        finally
+        {
+            _ = completion.TrySetResult(true);
         }
     }
+
+    private static OperationKind KindOf(ChdQueueItem item) =>
+        string.Equals(item.Mode, QueueConstants.DefaultModeVerify, StringComparison.OrdinalIgnoreCase) ? OperationKind.Verify
+        : string.Equals(System.IO.Path.GetExtension(item.InputPath), ".chd", StringComparison.OrdinalIgnoreCase) ? OperationKind.Extract
+        : OperationKind.Convert;
 
     private void StopQueueForCancellation()
     {

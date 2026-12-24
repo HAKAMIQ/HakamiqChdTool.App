@@ -30,6 +30,7 @@ public sealed class AppSettingsService : IDisposable
     private readonly SemaphoreSlim _saveGate = new(1, 1);
     private CancellationTokenSource? _saveCts;
     private int _disposed;
+    private string? _unreadableConfigPath;
 
     public AppSettingsService()
         : this(() => AppPaths.ConfigFilePath, AppPaths.LegacyConfigFilePath)
@@ -84,6 +85,7 @@ public sealed class AppSettingsService : IDisposable
         catch (Exception ex)
         {
             Logger.Warning(ex, "AppSettings: failed to load config; using defaults. Path={Path}", TryGetConfigPathForLog());
+            _unreadableConfigPath = TryGetConfigPathForLog();
             return new AppSettings();
         }
     }
@@ -270,6 +272,7 @@ public sealed class AppSettingsService : IDisposable
         }
 
         string json = JsonSerializer.Serialize(snapshot, JsonOptions);
+        KeepUnreadableConfig(configPath);
         WriteAtomically(configPath, json);
 
         if (snapshot.PortableMode && !string.IsNullOrWhiteSpace(_fallbackConfigPath))
@@ -291,11 +294,33 @@ public sealed class AppSettingsService : IDisposable
         }
 
         string json = JsonSerializer.Serialize(snapshot, JsonOptions);
+        KeepUnreadableConfig(configPath);
         await WriteAtomicallyAsync(configPath, json, cancellationToken).ConfigureAwait(false);
 
         if (snapshot.PortableMode && !string.IsNullOrWhiteSpace(_fallbackConfigPath))
         {
             TryDeleteLegacyConfig(_fallbackConfigPath);
+        }
+    }
+
+    // Settings that could not be loaded (locked or damaged) are about to be replaced by defaults: keep the user's file once.
+    private void KeepUnreadableConfig(string configPath)
+    {
+        string? unreadable = Interlocked.Exchange(ref _unreadableConfigPath, null);
+        if (!string.Equals(unreadable, configPath, StringComparison.OrdinalIgnoreCase) || !File.Exists(configPath))
+        {
+            return;
+        }
+
+        string keptPath = configPath + ".unreadable";
+        try
+        {
+            File.Copy(configPath, keptPath, overwrite: true);
+            Logger.Warning("AppSettings: the settings file that could not be loaded was kept. Path={Path}", keptPath);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            Logger.Warning(ex, "AppSettings: could not keep the unreadable settings file. Path={Path}", keptPath);
         }
     }
 

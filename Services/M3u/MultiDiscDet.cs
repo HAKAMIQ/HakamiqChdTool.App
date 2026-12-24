@@ -35,7 +35,8 @@ public sealed class MultiDiscSetDetector
         GameCatalogEntry[] entries =
         [
             .. chdPaths
-                .Where(static path => !string.IsNullOrWhiteSpace(path))
+                // Scan opens the file and probes it; only names with a disc number can belong to a set.
+                .Where(static path => !string.IsNullOrWhiteSpace(path) && GameCatalogMediaScanner.HasDiscNumber(path))
                 .Select(path => _mediaScanner.Scan(path))
                 .Where(static entry => entry.Type == GameCatalogEntryType.Chd)
         ];

@@ -12,6 +12,7 @@ $Solution = Join-Path $ProjectRoot 'HakamiqChdTool.App.sln'
 $AppProject = Join-Path $ProjectRoot 'HakamiqChdTool.App.csproj'
 $TestProject = Join-Path $ProjectRoot 'HakamiqChdTool.App.Tests\HakamiqChdTool.App.Tests.csproj'
 $AppAssembly = Join-Path $ProjectRoot 'bin\Debug\net10.0-windows10.0.17763.0\HakamiqChdTool.dll'
+$TestAssembly = Join-Path $ProjectRoot 'HakamiqChdTool.App.Tests\bin\Debug\net10.0-windows10.0.17763.0\HakamiqChdTool.App.Tests.dll'
 
 function Assert-CommandExists {
     param(
@@ -85,19 +86,48 @@ try {
 
     Assert-FileExists -Path $AppAssembly -Message 'App assembly was not found. Build Debug first:'
 
-    Write-Host 'Run PS2 advisory validation tests ...' -ForegroundColor Cyan
+    Write-Host 'Build PS2 advisory validation tests ...' -ForegroundColor Cyan
     Invoke-NativeCommand -FilePath 'dotnet' -Arguments @(
-        'run',
-        '--project',
+        'build',
         $TestProject,
         '-c',
         'Debug',
         '--no-restore',
-        '--nologo',
-        '--',
-        '--app-assembly',
-        $AppAssembly
+        '--nologo'
     )
+    Assert-FileExists -Path $TestAssembly -Message 'Test assembly was not found:'
+
+    # The tests write logs and a catalog database. A throwaway profile keeps them out of the user's data.
+    $TestProfile = Join-Path ([System.IO.Path]::GetTempPath()) ('hakamiq-chd-tests-' + [System.Guid]::NewGuid().ToString('N'))
+    $ProfileValues = [ordered]@{
+        HAKAMIQ_CHD_TEST_PROFILE = $TestProfile
+        USERPROFILE = $TestProfile
+        LOCALAPPDATA = Join-Path $TestProfile 'AppData\Local'
+        APPDATA = Join-Path $TestProfile 'AppData\Roaming'
+        TEMP = Join-Path $TestProfile 'AppData\Local\Temp'
+        TMP = Join-Path $TestProfile 'AppData\Local\Temp'
+    }
+    $SavedValues = @{}
+    foreach ($name in $ProfileValues.Keys) {
+        $SavedValues[$name] = [System.Environment]::GetEnvironmentVariable($name)
+    }
+
+    Write-Host 'Run PS2 advisory validation tests ...' -ForegroundColor Cyan
+    try {
+        foreach ($name in $ProfileValues.Keys) {
+            New-Item -ItemType Directory -Path $ProfileValues[$name] -Force | Out-Null
+            [System.Environment]::SetEnvironmentVariable($name, $ProfileValues[$name])
+        }
+
+        Invoke-NativeCommand -FilePath 'dotnet' -Arguments @($TestAssembly, '--app-assembly', $AppAssembly)
+    }
+    finally {
+        foreach ($name in $SavedValues.Keys) {
+            [System.Environment]::SetEnvironmentVariable($name, $SavedValues[$name])
+        }
+
+        Remove-Item -LiteralPath $TestProfile -Recurse -Force -ErrorAction SilentlyContinue
+    }
 
     Write-Host '[PASS] PS2 advisory validation tests completed.' -ForegroundColor Green
 }

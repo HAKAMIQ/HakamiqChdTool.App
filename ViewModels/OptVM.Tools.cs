@@ -114,4 +114,8 @@ public sealed partial class OptionsViewModel
 }
 
 /// <summary>A row of the bundled tools list; the title is LTR text (name and version).</summary>
-public sealed record BundledToolRow(string Title, string Purpose, string StateText, bool IsVerified);
+public sealed record BundledToolRow(string Title, string Purpose, string StateText, bool IsVerified)
+{
+    /// <summary>Screen readers speak this as the name of the list item.</summary>
+    public override string ToString() => Title;
+}

@@ -102,7 +102,8 @@ public sealed class ChdConversionService
         string? extractCdCueOutputPath = null,
         string? extractCdBinOutputPath = null,
         bool verifyExtractCdCueBinContract = true,
-        string? platformProfileId = null)
+        string? platformProfileId = null,
+        Action? onSourceComparison = null)
     {
         ChdConversionRequestGuard.ValidateToChdInputs(chdmanPath, inputPath, outputPath);
 
@@ -571,7 +572,6 @@ public sealed class ChdConversionService
             }
 
             chdmanStopwatch.Stop();
-
             string output = run.StandardOutput;
             string error = run.StandardError;
             long logicalInputBytes = ConversionMetricsResolver.TryParseLogicalSizeBytes(output, out long parsedLogicalInputBytes)
@@ -676,7 +676,7 @@ public sealed class ChdConversionService
                 inputPreparationReport,
                 executionReportContext);
 
-            return ChdConversionServiceSupport.BuildCompletedConversionResult(
+            ChdConversionResult completed = ChdConversionServiceSupport.BuildCompletedConversionResult(
                 inputPath,
                 outputPath,
                 displayCommandLine,
@@ -694,6 +694,7 @@ public sealed class ChdConversionService
                 resolvedHunkSizeBytes,
                 logicalInputBytes,
                 executionReportContext);
+            return await Conversion.ConversionProof.CompareIfAskedAsync(completed, isExtractCommand ? null : onSourceComparison, chdmanPath, resolvedInputPath, resolvedOutputPath, priorityMode, cancellationToken).ConfigureAwait(false);
         }
     }
 }

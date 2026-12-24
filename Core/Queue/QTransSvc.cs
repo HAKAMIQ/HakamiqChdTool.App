@@ -1,4 +1,5 @@
 using HakamiqChdTool.App.Core.Workflow;
+using HakamiqChdTool.App.Localization;
 using HakamiqChdTool.App.Models;
 using HakamiqChdTool.App.Services;
 using Serilog;
@@ -106,6 +107,14 @@ internal sealed class QueueTransitionService
             return;
         }
 
+        bool verifyOnly = string.Equals(item.Mode, QueueConstants.DefaultModeVerify, StringComparison.OrdinalIgnoreCase);
+        bool verified = verifyOnly;
+        OperationMeasure measure = OperationMeasure.Start(
+            verifyOnly ? OperationKind.Verify
+                : string.Equals(snapshot.RequestedAction, TaskActionCodes.RestoreDiscImageFromChd, StringComparison.Ordinal) ? OperationKind.Extract
+                : OperationKind.Convert,
+            snapshot.OriginalPath);
+
         item.Status = QueueConstants.StatusRunning;
         item.Progress = 0;
         _notifications.PublishItemUpdated(item);
@@ -114,7 +123,7 @@ internal sealed class QueueTransitionService
         {
             AppSettings settings = BuildEffectiveSettings(_state.GetSettings(), item.ExecutionProfile);
 
-            bool verifyOnly = string.Equals(item.Mode, QueueConstants.DefaultModeVerify, StringComparison.OrdinalIgnoreCase);
+            verified |= settings.VerifyAfterConversion;
             ChdWorkflowMode workflowMode = verifyOnly
                 ? ChdWorkflowMode.VerifyExistingChd
                 : ChdWorkflowMode.ProcessQueueItem;
@@ -164,11 +173,13 @@ internal sealed class QueueTransitionService
                 result = WorkflowExecutionResult.Cancelled(QueueConstants.OperationCancelledKey, result.OutputPath, result.LogPath);
             }
 
+            item.Result = measure.Finish(result, verified);
             ApplyWorkflowResult(item, result);
         }
         catch (OperationCanceledException)
         {
             WorkflowExecutionResult cancelled = WorkflowExecutionResult.Cancelled(QueueConstants.OperationCancelledKey);
+            item.Result = measure.Finish(cancelled, verified);
             ApplyWorkflowResult(item, cancelled);
 
             Logger.Information(
@@ -183,6 +194,7 @@ internal sealed class QueueTransitionService
                 QueueItemFailureKind.Failed,
                 RuntimeDiagnosticFormatter.SummarizeException(ex));
 
+            item.Result = measure.Finish(failure, verified);
             ApplyWorkflowResult(item, failure);
 
             Logger.Error(

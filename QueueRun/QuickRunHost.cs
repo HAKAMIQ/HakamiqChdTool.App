@@ -75,7 +75,7 @@ internal sealed class QuickRunHost : IAsyncDisposable
             id => _sinks.TryGetValue(id, out TaskQueueStateAdapter? sink) ? sink : null,
             RaiseChanged);
 
-        _controller = new QueueController(_queue);
+        _controller = new QueueController(_queue, OperationHistory.Current);
         _coordinator = new QueueRunCoordinator(_controller, new Port(this));
         _intake = new MainWindowViewModel(new Session(this), _coordinator, new ArrayList());
         _coordinator.RunStateChanged += RaiseChanged;
@@ -594,6 +594,10 @@ internal sealed class QuickRunHost : IAsyncDisposable
         }
 
         public void OpenXbox()
+        {
+        }
+
+        public void OpenHistory()
         {
         }
     }

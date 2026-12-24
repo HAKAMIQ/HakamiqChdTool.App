@@ -85,4 +85,6 @@ public interface IMainWindowSession
     void OpenRecompress();
 
     void OpenXbox();
+
+    void OpenHistory();
 }

@@ -153,6 +153,7 @@ internal static class WorkflowOutputPathContract
         }
 
         PendingWorkspacePathPolicy.WriteJobMarker(jobDirectory);
+        PendingWorkspaceHistory.Remember(workspaceRoot);
         TryMarkPendingWorkspaceTreeHidden(jobDirectory, workspaceRoot);
 
         string fileName = BuildExternalToolSafePendingFileName(outputExtension);
@@ -316,8 +317,14 @@ internal static class WorkflowOutputPathContract
                         File.Move(backupPath, targetPath);
                         finalWasBackedUp = false;
                     }
-                    catch
+                    catch (Exception restoreError)
                     {
+                        // The original failure is rethrown below; say where the user's previous file is.
+                        Serilog.Log.Error(
+                            restoreError,
+                            "The previous output could not be put back after a failed replace. It is kept at BackupPath={BackupPath} TargetPath={TargetPath}",
+                            backupPath,
+                            targetPath);
                     }
                 }
             }

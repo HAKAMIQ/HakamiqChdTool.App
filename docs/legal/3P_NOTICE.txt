@@ -17,10 +17,10 @@ Upstream:
 https://github.com/mamedev/mame
 
 Bundled version:
-0.286 (mame0286)
+0.289 (mame0289)
 
 Bundled SHA-256:
-a0ebe23efee237c29ce81f5436979b20ef9fba8d9605ddc77cad72c1db7e0c7a
+8a74468e3b0879698835b57c3b58e88e5a51e4de73bee6ef755c28530b5b040f
 
 Related files:
 CHDMAN_NOTICE.md
@@ -131,8 +131,10 @@ SharpCompress
 CommunityToolkit.Mvvm
 Ookii.Dialogs.Wpf
 LTRData.DiscUtils.Iso9660
+LTRData.DiscUtils.Udf
 System.Management
 Microsoft.Data.Sqlite
+SQLitePCLRaw.bundle_e_sqlite3
 
 Each library keeps its own license.
 
@@ -146,6 +148,39 @@ CHD Tool does not include Redump files, games, ROMs, BIOS files,
 disc images, CHD files, keys, firmware, or private user files.
 
 CHD Tool is not connected to Redump.
+
+--------------------------------------------------------------------------------
+HkDesignSystem.WPF
+--------------------------------------------------------------------------------
+
+CHD Tool includes HkDesignSystem.WPF 0.3.0-beta.5, a small library of window
+controls by HAKAMIQ, the author of CHD Tool.
+
+The compiled package (HkDesignSystem.WPF.dll and its .nupkg file) is licensed
+under the MIT License below. Its source code is not published and is not
+covered by this license.
+
+MIT License
+
+Copyright (c) 2026 HAKAMIQ
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 --------------------------------------------------------------------------------
 CHD Tool

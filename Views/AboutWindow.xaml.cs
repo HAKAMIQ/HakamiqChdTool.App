@@ -23,6 +23,7 @@ public partial class AboutWindow : Window
         InitializeComponent();
         HakamiqChdTool.App.Ui.Shell.WindowBackdrop.ApplyDialog(this);
         AppLanguageService.ApplyToWindow(this);
+        HakamiqChdTool.App.Ui.Shell.EscapeToClose.Attach(this, static () => false);
 
         DataContext = viewModel;
     }

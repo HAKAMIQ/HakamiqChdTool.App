@@ -116,9 +116,7 @@ public partial class MainWindow
             .BuildVerifyView(
                 item.FileName,
                 item.FileTitleDisplay,
-                item.VerificationResultBadgeText,
-                item.IntegrityState,
-                item.IntegrityStatusMessage,
+                item.VerificationBadge,
                 item.QueueRowDisplayDetailArabic,
                 chdLogicalReport);
 

@@ -8,6 +8,244 @@ Each version starts with a short `### Release notes` list written for users.
 Only that list is published as the GitHub Release text; the subsections after
 it are the detailed record.
 
+## v3.0.0 - 2026-12-24
+
+Version 2.0.2 was a local build and was never published; its changes are here.
+
+### Release notes
+
+- The original is deleted after conversion only when all its data was read back
+  from the new CHD. `chdman verify` alone proves that a CHD agrees with itself, not
+  that it has every track. A source that cannot be compared is kept, and the row
+  says why. Deleting stays off by default; with it on, CD images take longer and
+  need temporary space.
+- New History window: every finished conversion, check, extraction, recompression
+  and Xbox conversion with its result, reason, sizes, time and data check. It stays
+  on your computer, and can be turned off, limited in days or cleared.
+- History exports a CSV table for Excel or a JSON file, with or without folder
+  paths.
+- If the app closes unexpectedly during a run, the next start offers to add the
+  files that did not finish. Nothing starts on its own.
+- Esc closes the tool windows when nothing is running in them.
+- Discs in folders with paths longer than 260 characters convert, verify and
+  extract.
+- Recompress CHD files now works when you save into the folder of the original:
+  the new file is named `Game (Recompressed).chd` and nothing is overwritten.
+  Earlier versions reported every such file as failed.
+- The Recompress window now shows the step and percentage of the running file,
+  and for each file the result and its reason, the original and new sizes, the
+  space saved, the time, the integrity check and the path of the new file.
+- Recompress has a new option, off by default, to keep a verified copy even if it
+  saves less than 1%. It never replaces an original.
+- The CHD verification result: you can now select and copy the file name and the
+  report values with the mouse or the keyboard.
+- The sections of the verification result and About windows now have names for
+  screen readers.
+- Screen readers now read the option rows and the links in About by their names;
+  they used to hear internal names.
+- Windows High Contrast: the app now uses the colours of the contrast theme, and
+  follows it when you switch it on or off while the app is open.
+- Portable mode: conversion logs are now kept in the `.portable` folder with the
+  other logs, as Options says.
+- If replacing an existing output fails and the old file cannot be put back, the
+  log now says where the old file is kept.
+- CUE, GDI, TOC, NRG and CD ISO files convert when the file or its folder has an
+  Arabic, Japanese or accented name; chdman used to answer "No such file".
+  Archives with such names inside convert too.
+- TOC files: a track without a written length no longer leaves the conversion
+  running forever, and a second data track is no longer stored empty.
+- If the app closes unexpectedly, the tools it started stop with it instead of
+  running on in the background.
+- Large batches finish without freezing the window, and small files convert
+  faster.
+- After a crash, the next start offers to clean the unfinished files left beside
+  the output folder.
+- A settings file that cannot be read is kept as `config.json.unreadable` before
+  new settings are saved.
+- Clearer queue and results: finished files are marked green, a failed or skipped
+  file says why in its row, and the verification result shows a colour and an icon.
+- In Arabic, a sound CHD that Redump does not know no longer opens as a failure, and
+  a stopped check no longer says "Internally valid".
+- Error messages in Settings, Library and About can be read again; they had almost
+  the colour of the page.
+- Verify: a damaged CHD that makes chdman run forever no longer blocks the queue.
+  The app stops that chdman, says that the check did not finish, and goes on. It
+  does not call the file damaged, and never deletes or replaces a source for it.
+- Redump details: the result, its reason, the size and the console are right in
+  English too, and the hashes of a file are listed once.
+- "7-Zip", "SHA-1" and other names with numbers are drawn in the right order in
+  Arabic.
+- A failed row always gives a reason; in English some said that the operation was
+  still running.
+- Smaller windows and high scaling: the buttons and the "When done" choice are no
+  longer cut off, and the queue scrolls to its last file.
+- The app has its own colours. The name and logo use a crimson that belongs to CHD
+  Tool, and buttons and selections use a deep teal instead of the default Windows
+  blue. The colours were derived by rotating hue while holding lightness fixed, so
+  every contrast ratio stays exactly what it was and nothing became harder to read.
+- The CHD verification result window fits its content again. It used to scroll and
+  cut off the "What to do next" line, which is the one that tells you what to do.
+  The same fields now take about a third less height.
+- Explanations are asked for, not forced on you. Where an option genuinely needs
+  one, a small circled "!" sits beside it: click it and the explanation opens, Esc
+  or a click outside closes it. Fourteen explanations that used to appear whenever
+  the pointer passed over them are gone, including three that only repeated a
+  sentence the window was already showing, and two on buttons nobody can reach.
+- Option texts are written in plainer words. Each answers what the option does,
+  when to use it and whether it touches your files, and stops there.
+
+### Added
+
+- Conversion proof (`Services/Conversion/ConversionProof.cs`), run only when the
+  source may be deleted. DVD, hard-disk and raw CHDs: the source's SHA-1 against the
+  one in the CHD. CD and GD-ROM: the tracks are extracted to the temporary folder
+  and compared byte by byte with the source files, together with the track list.
+  Kept with a reason: data that differs, CATALOG, ISRC, FLAGS or INDEX 02 and up,
+  WAVE and MOTOROLA tracks, NRG files that are not one block of tracks, archives
+  with other files, and a comparison without enough temporary space.
+- One result record for the queue, Recompress and Xbox (`OperationResult`).
+- Operation history (`Services/History`): one JSON line per operation in `History`
+  under the app's data folder (`.portable` in portable mode), at most 10,000, kept
+  for 90 days by default. `History\runs` lists the items of a run while it is active.
+- History reports as CSV (UTF-8 with the list separator of the Windows region; cells
+  that look like formulas are kept as text) and JSON.
+- Recompress: `RecompressOptions.KeepBelowMinimum` and the window's check box keep a
+  verified copy below the 1% minimum. Replace always needs the 1%.
+- Recompress: results carry the integrity outcome, the time and the reason of a
+  failure (chdman's last line or the Windows message). A folder that cannot be
+  written and a full drive have their own messages.
+- Windows High Contrast support. The named colours in `Light.xaml` and `Dark.xaml`
+  are replaced by the contrast theme's colours according to their role
+  (`Ui/WpfAdapters/HighContrastPalette.cs`); templates and layout are unchanged,
+  and the normal themes keep their colours.
+- Verification result: the file name and report values use `HkTechnicalText`
+  from HkDesignSystem.WPF 0.3.0-beta.5, vendored in `vendor/nuget` and restored
+  through package source mapping. Paths and names keep left-to-right order in
+  Arabic, and the file name is a keyboard stop with a name for screen readers.
+  The dialog brings its own small template, so the library's theme is not loaded.
+- The library's controls are now used in every window they fit: values that can be
+  selected and copied (Redump hashes and name, output path, version, library
+  details), status lines, counts, and named regions for screen readers. Colours,
+  buttons and lists stay the app's own (`Resources/Style/HkControls.xaml`).
+- The compiled HkDesignSystem.WPF package is licensed under the MIT License
+  (`docs/legal/3P_NOTICE.txt`); its source code is not published.
+- `AppInfoButton` (`Resources/Style/InfoButton.xaml`) and the `InfoTip.EscapeCloses`
+  behaviour (`Ui/Shell/InfoTip.cs`): a circled "!" that opens its explanation on
+  click, closes on Esc or a click outside, stays inside the screen and is reachable
+  by keyboard. Used seven times. `HkDesignSystem.WPF 0.3.0-beta.5` has no flyout or
+  disclosure control, so nothing in the library is duplicated; the style header
+  records that, and is the single place to retire it if the library grows one.
+- `Icon.MoreInfo`: `Icon.Info` with the stem and dot mirrored about the circle
+  centre, so the ring and stroke weight stay the same glyph family.
+- Brand colours derived in CIELAB by rotating hue at fixed `L*`, which leaves every
+  WCAG contrast ratio unchanged.
+
+### Fixed
+
+- Source deletion trusted `chdman verify`, which passes for a CHD with a missing
+  track.
+- The track files of a TOC were not held open during conversion like those of a CUE.
+- chdman could not open paths of 260 characters or more; they now get the Windows
+  extended-length prefix.
+- Screen readers read the queue's cells as "Column Display Index" in English; they
+  now hear the state of the item.
+- The first CHD verification result of a session opened later than in 2.0.1, because
+  its first text box prepares the text editor. The name is now shown first and
+  becomes selectable right after.
+- Recompress refused the source's own folder unless Replace was on, and reported
+  each file as failed. The new file now gets ` (Recompressed)` and, if that name is
+  taken, a number; the name is checked again just before saving.
+- Recompress: files without gain could not run again after a choice was changed.
+- Recompress: an unexpected error in one file ended the run; it now fails that file.
+- Arabic: sizes, times and paths in the main window's counter, Recompress, Library,
+  cleanup and result windows used Arabic digits, and the decimal point was drawn as
+  an empty box. Every window now shows Latin digits (`AppLangSvc.cs`).
+- Arabic: `6.0 MB` was drawn as `MB 6.0` in Recompress, the run summary, cleanup and
+  disk-space messages, and a count after a size swapped places with it
+  (`BidiText.Words`).
+- Conversion logs ignored portable mode and were written to
+  `%LOCALAPPDATA%\HakamiqChdTool\Logs`.
+- A failed restore of the previous output was silent; it is now logged with the
+  path of the kept file.
+- `chdman createcd` opens the `-i` path with the system code page and failed on
+  any non-ASCII CUE, GDI, TOC or ISO path. The app now gives it a temporary descriptor
+  with an ASCII name that lists the same files (`ChdmanInputStage.cs`); the CHD is
+  byte-identical and ASCII paths are passed as before. An NRG is passed by its
+  Windows short name; a drive without short names still gives the chdman error.
+- List items without a name of their own were announced by their type, such as
+  `HakamiqChdTool.App.Views.Options.OptRow`. Each item type now returns its title,
+  and the two lists in About are named and are no longer empty keyboard stops.
+- chdman read a TOC track without a length as zero frames and never finished. It
+  read a length given alone for a `DATAFILE` from the second track on as a start,
+  so that track was stored empty and the conversion reported success. Such a TOC
+  is now passed through a temporary copy with a start and a length on each track
+  (`TocSheet.cs`); a TOC that chdman reads correctly is passed as it is.
+- 7-Zip printed entry names in the system code page while the app read UTF-8, so
+  a descriptor with a name outside that page was "unreadable". 7-Zip is now asked
+  for UTF-8 (`-sccUTF-8`).
+- The playlist step also opened and probed every CHD; only names with a disc
+  number are opened now.
+- chdman, 7-Zip, CsoKit, igir and the Xbox tools kept running after a crash or a
+  forced close. They now belong to a Windows job that ends with the app
+  (`Services/ExternalTools/ChildProcessJob.cs`).
+- The startup cleanup offer looked only in the old workspace folders, so a job
+  folder beside the output folder stayed after a crash. The folders in use are
+  now remembered in `workspaces.txt` (`PendingWorkspaceHistory.cs`); the marker,
+  the age limit and the user's confirmation are unchanged.
+- The playlist step scanned the output folder once per finished file; 400 files
+  froze the window for 107 seconds. Each folder is now scanned once.
+- The drive type was asked from WMI several times per file; the answer is reused
+  for one minute.
+- Settings that could not be loaded (locked or damaged file) were replaced by
+  defaults at the next save without a trace; the old file is now kept once.
+- `GenManifest.ps1` read the commit time through `Select-Object -First`, which
+  stops git early. The manifest of a local build then fell back to 1970, and two
+  builds of one commit could differ. CI sets `SOURCE_DATE_EPOCH` and was not
+  affected.
+- `3P_NOTICE.txt` named chdman 0.286; the bundled tool is 0.289. The repository
+  gate now checks the digest in the notices.
+
+- UI review of every window in both languages and themes:
+  - Queue rows follow the reading direction: in Arabic the name starts beside the
+    icon and the state is at the other end. The success colour of a finished row
+    never appeared (its style compared a result code with translated text). The
+    reason of a failed or skipped file is in its row instead of a tooltip.
+  - The verification outcome is decided by the state of the check, not by comparing
+    words: `Not matching` and `Mismatch` are the same in Arabic. "Internally valid"
+    needs a check that finished.
+  - Error text used the colour meant for text on a red button.
+  - Text boxes applied their padding twice; boxes, lists and buttons in one row now
+    have one height. Filled buttons have the size of the buttons beside them.
+  - The footer says the state once and marks problems with a colour.
+  - Smallest window: the "When done" choice moves above the buttons, and the queue
+    no longer keeps a height that pushed its end out of the window.
+  - Library says when there is nothing to show. The window behind Settings is called
+    Settings. Expanders, warning icons and closing buttons look the same everywhere.
+- `Views/VerifyResult.xaml`: five bordered cards became one card with a
+  label/value table. Content height drops about 35%, so the scrollbar and the cut
+  "What to do next" field are gone.
+- Fourteen hover tooltips removed. Three duplicated word for word the text their
+  own window already shows inline; two sat on `Visibility="Collapsed"` controls and
+  could never be read. Tooltip strings: 37 to 22, longest 165 to 70 characters.
+- The queue progress panel no longer has a tooltip that fired on every row the
+  pointer crossed; the name moved onto the progress bar, where a screen reader
+  looks for it.
+
+### Tests
+
+- `Ps2AdvTests.ps1` runs the tests with a throwaway profile, so they no longer
+  write logs and a catalog database to the user's data.
+- Three tests added: an information mark opens, reads, stays on screen and closes
+  on Esc without closing its window; hover tooltips are labels and not paragraphs
+  (fails over 80 characters in either language); and the queue command bar still
+  fits once the mark joins the "When done" choice. 370 pass, none skipped.
+
+### Known limits
+
+- Portable mode keeps settings and logs next to the app. The Redump catalog, the
+  organizer journal and igir work files stay in `%LOCALAPPDATA%`.
+- An NRG under a non-ASCII path needs Windows short names on its drive.
+
 ## v2.0.1 - 2026-12-01
 
 ### Release notes

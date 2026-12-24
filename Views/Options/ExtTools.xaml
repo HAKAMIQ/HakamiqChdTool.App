@@ -1,6 +1,7 @@
 <UserControl x:Class="HakamiqChdTool.App.Views.Options.ExternalToolsSettingsView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:hk="clr-namespace:HkDesignSystem.Wpf.Controls;assembly=HkDesignSystem.WPF"
              xmlns:opt="clr-namespace:HakamiqChdTool.App.Views.Options"
              FlowDirection="{DynamicResource App.FlowDirection}"
              Language="{DynamicResource App.XmlLanguage}"
@@ -75,15 +76,13 @@
                                     </Style>
                                 </TextBlock.Style>
                             </TextBlock>
-                            <TextBlock Text="{Binding ExternalToolsCsoKitVersion}"
-                                       Visibility="{Binding ExternalToolsCsoKitIsAvailable, Converter={StaticResource BooleanToVisibilityConverter}}"
-                                       Margin="{DynamicResource Inset.8.0.0.0}"
-                                       FontSize="{DynamicResource FontSize.Caption}"
-                                       Foreground="{DynamicResource Brush.Text.Secondary}"
-                                       FlowDirection="LeftToRight"
-                                       Language="en-US"
-                                       NumberSubstitution.Substitution="European"
-                                       VerticalAlignment="Center" />
+                            <hk:HkTechnicalText Text="{Binding ExternalToolsCsoKitVersion}"
+                                                Visibility="{Binding ExternalToolsCsoKitIsAvailable, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                                Margin="{DynamicResource Inset.8.0.0.0}"
+                                                FontSize="{DynamicResource FontSize.Caption}"
+                                                Foreground="{DynamicResource Brush.Text.Secondary}"
+                                                VerticalAlignment="Center"
+                                                Style="{StaticResource Hk.Technical}" />
                         </StackPanel>
                         <opt:OptRow.Extra>
                             <StackPanel>
@@ -140,14 +139,13 @@
                                 </TextBlock.Style>
                             </TextBlock>
                             <!-- The version is hidden when igir is unavailable, so "unavailable" is not shown twice. -->
-                            <TextBlock Text="{Binding ExternalToolsIgirVersion}" Visibility="{Binding ExternalToolsIgirIsAvailable, Converter={StaticResource BooleanToVisibilityConverter}}"
-                                       Margin="{DynamicResource Inset.8.0.0.0}"
-                                       FontSize="{DynamicResource FontSize.Caption}"
-                                       Foreground="{DynamicResource Brush.Text.Secondary}"
-                                       FlowDirection="LeftToRight"
-                                       Language="en-US"
-                                       NumberSubstitution.Substitution="European"
-                                       VerticalAlignment="Center" />
+                            <hk:HkTechnicalText Text="{Binding ExternalToolsIgirVersion}"
+                                                Visibility="{Binding ExternalToolsIgirIsAvailable, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                                Margin="{DynamicResource Inset.8.0.0.0}"
+                                                FontSize="{DynamicResource FontSize.Caption}"
+                                                Foreground="{DynamicResource Brush.Text.Secondary}"
+                                                VerticalAlignment="Center"
+                                                Style="{StaticResource Hk.Technical}" />
                         </StackPanel>
                         <opt:OptRow.Extra>
                             <Grid>

@@ -19,6 +19,7 @@ available in Arabic and English, with light and dark themes.
 - **Verify** existing CHD files, with optional Redump DAT matching that you
   provide.
 - **Extract** CHD back to CUE/BIN (CD), GDI (Dreamcast GD-ROM), ISO (DVD) or IMG (hard disk).
+- **History** of finished operations on your computer, with CSV and JSON reports.
 - **Batch queue** with progress, cancel and retry for single files or whole
   folders.
 - **Checks before work starts**: unreadable files, unsafe CUE paths, missing
@@ -31,17 +32,68 @@ available in Arabic and English, with light and dark themes.
 
 ## Download
 
-**Latest: v2.0.1.** If you are not sure which file to pick, download the first one.
+**Latest: v3.0.0.** If you are not sure which file to pick, download the first one.
 
 | File | When to use it |
 | --- | --- |
-| [`HakamiqChdTool-v2.0.1-win-x64-self-contained.zip`](https://github.com/HAKAMIQ/HakamiqChdTool.App/releases/download/v2.0.1/HakamiqChdTool-v2.0.1-win-x64-self-contained.zip) | **Recommended.** Includes the .NET 10 runtime; nothing else to install. |
-| [`HakamiqChdTool-v2.0.1-win-x64-runtime-required.zip`](https://github.com/HAKAMIQ/HakamiqChdTool.App/releases/download/v2.0.1/HakamiqChdTool-v2.0.1-win-x64-runtime-required.zip) | Smaller. Needs the [.NET 10 Desktop Runtime x64](https://dotnet.microsoft.com/download/dotnet/10.0). |
+| [`HakamiqChdTool-v3.0.0-win-x64-self-contained.zip`](https://github.com/HAKAMIQ/HakamiqChdTool.App/releases/download/v3.0.0/HakamiqChdTool-v3.0.0-win-x64-self-contained.zip) | **Recommended.** Includes the .NET 10 runtime; nothing else to install. |
+| [`HakamiqChdTool-v3.0.0-win-x64-runtime-required.zip`](https://github.com/HAKAMIQ/HakamiqChdTool.App/releases/download/v3.0.0/HakamiqChdTool-v3.0.0-win-x64-runtime-required.zip) | Smaller. Needs the [.NET 10 Desktop Runtime x64](https://dotnet.microsoft.com/download/dotnet/10.0). |
 
 The release page also lists `igir-5.8.1-source.tar.gz`, the GPL-3.0 source of
 the bundled igir; you do not need it to use the app. GitHub shows the SHA-256
 of each file next to it. All versions are on the
 [Releases page](https://github.com/HAKAMIQ/HakamiqChdTool.App/releases).
+
+### What's new in v3.0.0
+
+Changes since v2.0.1:
+
+- The original is deleted after conversion only when all its data was read back
+  from the new CHD; otherwise it is kept and the row says why. Off by default.
+- New History window with every finished operation, kept only on your computer, and
+  CSV or JSON reports with or without folder paths.
+- After an unexpected close, the next start offers to add the files that did not
+  finish.
+- Folders with paths longer than 260 characters work.
+- Esc closes the tool windows when nothing is running in them.
+- Recompress CHD files works when you save into the folder of the original: the
+  new file is named `Game (Recompressed).chd` and nothing is overwritten.
+- The Recompress window shows progress, sizes, space saved, time, the integrity
+  check and the new file for each game, and can keep copies that save under 1%.
+- The CHD verification result: you can now select and copy the file name and the
+  report values with the mouse or the keyboard.
+- The sections of the verification result and About windows now have names for
+  screen readers.
+- Screen readers now read the option rows and the links in About by their names;
+  they used to hear internal names.
+- Windows High Contrast: the app now uses the colours of the contrast theme, and
+  follows it when you switch it on or off while the app is open.
+- Portable mode: conversion logs are now kept in the `.portable` folder with the
+  other logs, as Options says.
+- If replacing an existing output fails and the old file cannot be put back, the
+  log now says where the old file is kept.
+- CUE, GDI, TOC, NRG and CD ISO files convert when the file or its folder has an
+  Arabic, Japanese or accented name; chdman used to answer "No such file".
+  Archives with such names inside convert too.
+- TOC files: a track without a written length no longer leaves the conversion
+  running forever, and a second data track is no longer stored empty.
+- If the app closes unexpectedly, the tools it started stop with it instead of
+  running on in the background.
+- Large batches finish without freezing the window, and small files convert
+  faster.
+- After a crash, the next start offers to clean the unfinished files left beside
+  the output folder.
+- A settings file that cannot be read is kept as `config.json.unreadable` before
+  new settings are saved.
+- The app has its own colours: a crimson name and logo, and a deep teal for
+  buttons and selections instead of the default Windows blue. They were derived so
+  that every contrast ratio stays exactly what it was.
+- Explanations are asked for, not forced: where an option needs one, a small
+  circled "!" sits beside it. Click it to open, Esc or a click outside to close.
+  Fourteen explanations that appeared whenever the pointer passed over them are
+  gone, and the option texts are written in plainer words.
+- The CHD verification result window fits its content: no scrollbar, and the
+  "What to do next" line is no longer cut off.
 
 ### What's new in v2.0.1
 
@@ -59,8 +111,9 @@ A fix release for v2.0.0:
 
 - Xbox section: converts Xbox games to XISO and Xbox 360 games to Games on
   Demand or ZAR, checked against the source before they are kept.
-- Recompress CHD files: makes existing CHDs smaller, verified, and kept only
-  when they save at least 1%.
+- Recompress CHD files: makes existing CHDs smaller and verified, beside the
+  original or in another folder, kept only when they save at least 1% unless you
+  choose otherwise.
 - Optional Explorer right-click menu with a small quick window, a watch folder,
   and command-line options for scripts (`--start`, `--exit-when-done`).
 - A result bar after each run with counts, space saved and time, and "When

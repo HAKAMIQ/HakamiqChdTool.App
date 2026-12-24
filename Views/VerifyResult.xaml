@@ -2,6 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        xmlns:hk="clr-namespace:HkDesignSystem.Wpf.Controls;assembly=HkDesignSystem.WPF"
         Title="{Binding Title, Mode=OneWay}"
         Width="560"
         MinWidth="520"
@@ -59,8 +60,9 @@
                         Value="{DynamicResource Inset.1.All}" />
                 <Setter Property="CornerRadius"
                         Value="{DynamicResource Radius.Card}" />
+                <!-- The app's standard card padding, as in CardStyles.xaml. -->
                 <Setter Property="Padding"
-                        Value="{DynamicResource Inset.14.10}" />
+                        Value="{DynamicResource Inset.16.All}" />
                 <Setter Property="Margin"
                         Value="{DynamicResource Inset.0.0.0.10}" />
                 <Setter Property="HorizontalAlignment"
@@ -78,6 +80,18 @@
                         Value="{DynamicResource Inset.8.6}" />
                 <Setter Property="Margin"
                         Value="{DynamicResource Inset.0.0.0.6}" />
+            </Style>
+
+            <!-- One label/value row. Every field lives in the same card, so the dialog
+                 costs one frame instead of five and nothing is pushed out of view. -->
+            <Style x:Key="VerificationResultDialog.FieldRow"
+                   TargetType="{x:Type Grid}">
+                <Setter Property="Margin"
+                        Value="{DynamicResource Inset.0.0.0.8}" />
+                <Setter Property="SnapsToDevicePixels"
+                        Value="True" />
+                <Setter Property="UseLayoutRounding"
+                        Value="True" />
             </Style>
 
             <Style x:Key="VerificationResultDialog.GeneralText"
@@ -113,6 +127,10 @@
                         Value="NoWrap" />
                 <Setter Property="TextTrimming"
                         Value="CharacterEllipsis" />
+                <!-- The label names the first line of its value, so it rides at the top
+                     of a value that wraps to several lines. -->
+                <Setter Property="VerticalAlignment"
+                        Value="Top" />
             </Style>
 
             <Style x:Key="VerificationResultDialog.BodyText"
@@ -147,32 +165,80 @@
                         Value="CharacterEllipsis" />
             </Style>
 
-            <Style x:Key="VerificationResultDialog.TechnicalValueText"
-                   TargetType="{x:Type TextBlock}">
+            <!-- Selectable value (copy with the mouse or Ctrl+C). A value longer than the dialog scrolls; the tooltip shows all of it. -->
+            <Style x:Key="VerificationResultDialog.TechnicalValue"
+                   TargetType="{x:Type hk:HkTechnicalText}">
+                <Setter Property="IsTextSelectionEnabled"
+                        Value="True" />
                 <Setter Property="FontFamily"
                         Value="{DynamicResource FontFamily.Mono}" />
                 <Setter Property="FontSize"
                         Value="{DynamicResource FontSize.BodySmall}" />
                 <Setter Property="FontWeight"
                         Value="{DynamicResource FontWeight.SemiBold}" />
-                <Setter Property="Foreground"
-                        Value="{DynamicResource Brush.Text.Primary}" />
                 <Setter Property="FlowDirection"
                         Value="{DynamicResource TechnicalText.FlowDirection}" />
-                <Setter Property="Language"
-                        Value="{DynamicResource TechnicalText.Language}" />
-                <Setter Property="TextAlignment"
-                        Value="Left" />
                 <Setter Property="HorizontalAlignment"
-                        Value="Stretch" />
-                <Setter Property="TextWrapping"
-                        Value="NoWrap" />
-                <Setter Property="TextTrimming"
-                        Value="CharacterEllipsis" />
-                <Setter Property="SnapsToDevicePixels"
+                        Value="Left" />
+                <Setter Property="Foreground"
+                        Value="{DynamicResource Brush.Text.Primary}" />
+                <!-- The library's default style would load its whole theme when the first dialog opens; this template needs none of it. -->
+                <Setter Property="OverridesDefaultStyle"
                         Value="True" />
-                <Setter Property="UseLayoutRounding"
-                        Value="True" />
+                <!-- As in the library's own style: only the text inside takes the focus, so each value is one Tab stop. -->
+                <Setter Property="Focusable"
+                        Value="False" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type hk:HkTechnicalText}">
+                            <TextBox Style="{x:Null}"
+                                     Text="{Binding Text, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                     IsReadOnly="True"
+                                     IsReadOnlyCaretVisible="True"
+                                     CaretBrush="{TemplateBinding Foreground}"
+                                     IsTabStop="{TemplateBinding IsTabStop}"
+                                     Foreground="{TemplateBinding Foreground}"
+                                     Background="{DynamicResource Brush.Transparent}"
+                                     BorderThickness="{DynamicResource Inset.None}"
+                                     Padding="{DynamicResource Inset.None}"
+                                     FlowDirection="LeftToRight"
+                                     Language="en-US"
+                                     NumberSubstitution.Substitution="European"
+                                     SelectionBrush="{DynamicResource Brush.Accent}"
+                                     SelectionOpacity="0.45"
+                                     AutomationProperties.AutomationId="{Binding Path=(AutomationProperties.AutomationId), RelativeSource={RelativeSource TemplatedParent}, StringFormat={}{0}.Value}"
+                                     AutomationProperties.Name="{Binding Path=(AutomationProperties.Name), RelativeSource={RelativeSource TemplatedParent}}">
+                                <TextBox.Resources>
+                                    <!-- The app-wide ScrollViewer style sets the page direction, which mirrors the letters here in Arabic. -->
+                                    <Style TargetType="{x:Type ScrollViewer}">
+                                        <Setter Property="FlowDirection"
+                                                Value="LeftToRight" />
+                                    </Style>
+                                </TextBox.Resources>
+                            </TextBox>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <!-- Until the dialog is on the screen the file name is plain text in the same place: the first text box of the app
+                     prepares the whole text editor, which delayed the dialog. See OnContentRendered. -->
+                <Style.Triggers>
+                    <Trigger Property="IsTextSelectionEnabled"
+                             Value="False">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="{x:Type hk:HkTechnicalText}">
+                                    <TextBlock Style="{x:Null}"
+                                               Margin="{DynamicResource Inset.2.0}"
+                                               Text="{Binding Text, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                               Foreground="{TemplateBinding Foreground}"
+                                               FlowDirection="LeftToRight"
+                                               Language="en-US"
+                                               NumberSubstitution.Substitution="European" />
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Trigger>
+                </Style.Triggers>
             </Style>
 
             <Style x:Key="VerificationResultDialog.CompactPrimaryButton"
@@ -267,99 +333,122 @@
                               SnapsToDevicePixels="True">
 
                     <StackPanel>
+                        <!-- One card for every field. The label column is shared, so the labels
+                             line up and each short value sits on the same line as its label
+                             instead of under it: the five frames, their paddings and their
+                             margins are gone, and the last field is no longer pushed out. -->
                         <Border Style="{StaticResource VerificationResultDialog.Card}">
-                            <Grid>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="{DynamicResource Grid.Space.4}" />
-                                    <RowDefinition Height="Auto" />
-                                </Grid.RowDefinitions>
+                            <StackPanel Grid.IsSharedSizeScope="True">
 
-                                <TextBlock Grid.Row="0"
-                                           Text="{Binding FileLabel, Mode=OneWay}"
-                                           Style="{StaticResource VerificationResultDialog.LabelText}" />
+                                <Grid Style="{StaticResource VerificationResultDialog.FieldRow}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"
+                                                          SharedSizeGroup="VerifyFieldLabel" />
+                                        <ColumnDefinition Width="{DynamicResource Grid.Space.12}" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
 
-                                <TextBlock Grid.Row="2"
-                                           Text="{Binding FileName, Mode=OneWay}"
-                                           ToolTip="{Binding FileName, Mode=OneWay}"
-                                           Style="{StaticResource VerificationResultDialog.TechnicalValueText}" />
-                            </Grid>
-                        </Border>
+                                    <TextBlock Grid.Column="0"
+                                               Text="{Binding FileLabel, Mode=OneWay}"
+                                               Style="{StaticResource VerificationResultDialog.LabelText}" />
 
-                        <Border Style="{StaticResource VerificationResultDialog.Card}">
-                            <Grid>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="{DynamicResource Grid.Space.4}" />
-                                    <RowDefinition Height="Auto" />
-                                </Grid.RowDefinitions>
+                                    <hk:HkTechnicalText x:Name="VerifiedFileName"
+                                                        Grid.Column="2"
+                                                        IsTabStop="True"
+                                                        IsTextSelectionEnabled="False"
+                                                        AutomationProperties.AutomationId="VerifiedFileName"
+                                                        AutomationProperties.Name="{Binding FileLabel, Mode=OneWay}"
+                                                        Text="{Binding FileName, Mode=OneWay}"
+                                                        ToolTip="{Binding FileName, Mode=OneWay}"
+                                                        Style="{StaticResource VerificationResultDialog.TechnicalValue}" />
+                                </Grid>
 
-                                <TextBlock Grid.Row="0"
-                                           Text="{Binding StatusLabel, Mode=OneWay}"
-                                           Style="{StaticResource VerificationResultDialog.LabelText}" />
+                                <hk:HkRegion x:Name="VerificationRegion"
+                                             Style="{StaticResource VerificationResultDialog.FieldRow}"
+                                             AutomationProperties.AutomationId="VerificationRegion"
+                                             AutomationProperties.Name="{Binding StatusLabel, Mode=OneWay}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"
+                                                          SharedSizeGroup="VerifyFieldLabel" />
+                                        <ColumnDefinition Width="{DynamicResource Grid.Space.12}" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
 
-                                <TextBlock Grid.Row="2"
-                                           Text="{Binding Status, Mode=OneWay}"
-                                           Style="{StaticResource VerificationResultDialog.ValueText}" />
-                            </Grid>
-                        </Border>
+                                    <TextBlock x:Name="ResultStatusLabel"
+                                               Grid.Column="0"
+                                               Text="{Binding StatusLabel, Mode=OneWay}"
+                                               Style="{StaticResource VerificationResultDialog.LabelText}" />
 
-                        <Border Style="{StaticResource VerificationResultDialog.Card}">
-                            <Grid>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="{DynamicResource Grid.Space.6}" />
-                                    <RowDefinition Height="Auto" />
-                                </Grid.RowDefinitions>
+                                    <DockPanel Grid.Column="2">
+                                        <!-- The result in one look: ShowOutcome sets the colour of both and the icon. -->
+                                        <Path x:Name="ResultStatusIcon"
+                                              DockPanel.Dock="Left"
+                                              Width="{DynamicResource Space.16}"
+                                              Height="{DynamicResource Space.16}"
+                                              Margin="{DynamicResource Inset.0.0.6.0}"
+                                              VerticalAlignment="Center"
+                                              FlowDirection="LeftToRight"
+                                              Stretch="Uniform" />
+                                        <TextBlock x:Name="ResultStatusValue"
+                                                   Text="{Binding Status, Mode=OneWay}"
+                                                   FontSize="{DynamicResource FontSize.BodyStrong}"
+                                                   Style="{StaticResource VerificationResultDialog.ValueText}" />
+                                    </DockPanel>
+                                </hk:HkRegion>
 
-                                <TextBlock Grid.Row="0"
-                                           Text="{Binding DetailsTitle, Mode=OneWay}"
-                                           Style="{StaticResource VerificationResultDialog.LabelText}" />
+                                <Grid Style="{StaticResource VerificationResultDialog.FieldRow}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"
+                                                          SharedSizeGroup="VerifyFieldLabel" />
+                                        <ColumnDefinition Width="{DynamicResource Grid.Space.12}" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
 
-                                <TextBlock Grid.Row="2"
-                                           Text="{Binding Details, Mode=OneWay}"
-                                           Style="{StaticResource VerificationResultDialog.BodyText}" />
-                            </Grid>
-                        </Border>
+                                    <TextBlock Grid.Column="0"
+                                               Text="{Binding DetailsTitle, Mode=OneWay}"
+                                               Style="{StaticResource VerificationResultDialog.LabelText}" />
 
-                        <Border Style="{StaticResource VerificationResultDialog.Card}"
-                                Visibility="{Binding HasCaveat, Converter={StaticResource BooleanToVisibilityConverter}, Mode=OneWay}">
+                                    <TextBlock Grid.Column="2"
+                                               Text="{Binding Details, Mode=OneWay}"
+                                               Style="{StaticResource VerificationResultDialog.BodyText}" />
+                                </Grid>
 
-                            <Grid>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="{DynamicResource Grid.Space.6}" />
-                                    <RowDefinition Height="Auto" />
-                                </Grid.RowDefinitions>
+                                <Grid Style="{StaticResource VerificationResultDialog.FieldRow}"
+                                      Visibility="{Binding HasCaveat, Converter={StaticResource BooleanToVisibilityConverter}, Mode=OneWay}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"
+                                                          SharedSizeGroup="VerifyFieldLabel" />
+                                        <ColumnDefinition Width="{DynamicResource Grid.Space.12}" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
 
-                                <TextBlock Grid.Row="0"
-                                           Text="{Binding CaveatTitle, Mode=OneWay}"
-                                           Style="{StaticResource VerificationResultDialog.LabelText}" />
+                                    <TextBlock Grid.Column="0"
+                                               Text="{Binding CaveatTitle, Mode=OneWay}"
+                                               Style="{StaticResource VerificationResultDialog.LabelText}" />
 
-                                <TextBlock Grid.Row="2"
-                                           Text="{Binding Caveat, Mode=OneWay}"
-                                           Style="{StaticResource VerificationResultDialog.BodyText}" />
-                            </Grid>
-                        </Border>
+                                    <TextBlock Grid.Column="2"
+                                               Text="{Binding Caveat, Mode=OneWay}"
+                                               Style="{StaticResource VerificationResultDialog.BodyText}" />
+                                </Grid>
 
-                        <Border Style="{StaticResource VerificationResultDialog.Card}"
-                                Visibility="{Binding HasFailureAction, Converter={StaticResource BooleanToVisibilityConverter}, Mode=OneWay}">
+                                <Grid Style="{StaticResource VerificationResultDialog.FieldRow}"
+                                      Visibility="{Binding HasFailureAction, Converter={StaticResource BooleanToVisibilityConverter}, Mode=OneWay}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"
+                                                          SharedSizeGroup="VerifyFieldLabel" />
+                                        <ColumnDefinition Width="{DynamicResource Grid.Space.12}" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
 
-                            <Grid>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="{DynamicResource Grid.Space.6}" />
-                                    <RowDefinition Height="Auto" />
-                                </Grid.RowDefinitions>
+                                    <TextBlock Grid.Column="0"
+                                               Text="{Binding FailureActionTitle, Mode=OneWay}"
+                                               Style="{StaticResource VerificationResultDialog.LabelText}" />
 
-                                <TextBlock Grid.Row="0"
-                                           Text="{Binding FailureActionTitle, Mode=OneWay}"
-                                           Style="{StaticResource VerificationResultDialog.LabelText}" />
-
-                                <TextBlock Grid.Row="2"
-                                           Text="{Binding FailureAction, Mode=OneWay}"
-                                           Style="{StaticResource VerificationResultDialog.BodyText}" />
-                            </Grid>
+                                    <TextBlock Grid.Column="2"
+                                               Text="{Binding FailureAction, Mode=OneWay}"
+                                               Style="{StaticResource VerificationResultDialog.BodyText}" />
+                                </Grid>
+                            </StackPanel>
                         </Border>
 
                         <Expander Margin="{DynamicResource Inset.0.2.0.0}"
@@ -374,7 +463,9 @@
                             </Expander.Header>
 
                             <ItemsControl Margin="{DynamicResource Inset.0.8.0.0}"
-                                          ItemsSource="{Binding ChdLogicalReport.Metrics, Mode=OneWay}">
+                                          ItemsSource="{Binding ChdLogicalReport.Metrics, Mode=OneWay}"
+                                          Focusable="False"
+                                          AutomationProperties.Name="{Binding ChdLogicalReport.Title, Mode=OneWay}">
 
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
@@ -390,10 +481,11 @@
                                                            Text="{Binding Label, Mode=OneWay}"
                                                            Style="{StaticResource VerificationResultDialog.LabelText}" />
 
-                                                <TextBlock Grid.Column="2"
-                                                           Text="{Binding Value, Mode=OneWay}"
-                                                           ToolTip="{Binding Value, Mode=OneWay}"
-                                                           Style="{StaticResource VerificationResultDialog.TechnicalValueText}" />
+                                                <hk:HkTechnicalText Grid.Column="2"
+                                                                    AutomationProperties.Name="{Binding Label, Mode=OneWay}"
+                                                                    Text="{Binding Value, Mode=OneWay}"
+                                                                    ToolTip="{Binding Value, Mode=OneWay}"
+                                                                    Style="{StaticResource VerificationResultDialog.TechnicalValue}" />
                                             </Grid>
                                         </Border>
                                     </DataTemplate>

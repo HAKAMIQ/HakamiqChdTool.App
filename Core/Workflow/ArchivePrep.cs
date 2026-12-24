@@ -214,7 +214,10 @@ internal sealed class ArchiveWorkflowPreparationService(
                 extractionDirectory,
                 20,
                 string.Empty,
-                string.Empty));
+                string.Empty)
+            {
+                ArchiveHasOtherFiles = extractionResult.HasOtherFiles
+            });
         }
         finally
         {

@@ -52,15 +52,23 @@ internal sealed class OrphanedWorkItemScanner
     /// <summary>Workflows of the calling job that are already registered; any additional active workflow blocks the scan.</summary>
     public int OwnActiveWorkflows { get; init; }
 
+    /// <summary>Tests only: the test host is dotnet.exe, so any other .NET tool on the machine would block the scan.</summary>
+    internal bool IgnoreOtherProcesses { get; init; }
+
     public OrphanedWorkItemScanResult Scan(
         TimeSpan minimumAge,
         IEnumerable<string>? additionalPendingRoots)
     {
         return new OrphanedWorkItemScanner(_settings, minimumAge, additionalPendingRoots)
         {
-            OwnActiveWorkflows = OwnActiveWorkflows
+            OwnActiveWorkflows = OwnActiveWorkflows,
+            IgnoreOtherProcesses = IgnoreOtherProcesses
         }.Scan();
     }
+
+    /// <summary>Also looks in the workspace folders remembered from earlier runs, where a crash may have left a job.</summary>
+    public OrphanedWorkItemScanResult ScanAtStartup() =>
+        Scan(_minimumAge, [.. _additionalPendingRoots, .. PendingWorkspaceHistory.Load()]);
 
     public OrphanedWorkItemScanResult Scan()
     {
@@ -81,7 +89,7 @@ internal sealed class OrphanedWorkItemScanner
             return OrphanedWorkItemScanResult.Empty;
         }
 
-        if (HasPotentiallyActiveSiblingWorkload())
+        if (!IgnoreOtherProcesses && HasPotentiallyActiveSiblingWorkload())
         {
             Logger.Debug("Orphaned work item scan skipped because another Hakamiq/chdman/7zip process appears to be active.");
             return OrphanedWorkItemScanResult.Empty;

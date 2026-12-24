@@ -17,6 +17,9 @@ public sealed class ArchiveExtractionResult
 
     public IReadOnlyList<string> ExtractedFiles { get; init; } = Array.Empty<string>();
 
+    /// <summary>The archive has files that were not extracted because the disc image does not use them.</summary>
+    public bool HasOtherFiles { get; init; }
+
     public string Output { get; init; } = string.Empty;
 
     public string Error { get; init; } = string.Empty;

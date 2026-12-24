@@ -17,7 +17,7 @@ internal static partial class Program
         Dictionary<string, string> english = LoadStrings("EnglishStrings.xaml");
         Dictionary<string, string> arabic = LoadStrings("ArabicStrings.xaml");
         string En(string key) => english[key];
-        static string Plain(string value) => value.Replace("‎", string.Empty, StringComparison.Ordinal);
+        static string Plain(string value) => value.Replace("\u200E", string.Empty, StringComparison.Ordinal).Replace("\u200F", string.Empty, StringComparison.Ordinal);
 
         RunSummaryCard done = RunSummaryCardBuilder.Build(Metrics(12, savedBytes: 4_521_000_000), false, TimeSpan.FromSeconds(1085), En);
         AssertEqual(RunSummaryOutcome.Success, done.Outcome, "A run without failures is a success.");
@@ -35,7 +35,7 @@ internal static partial class Program
         RunSummaryCard arabicCard = RunSummaryCardBuilder.Build(Metrics(5, savedBytes: 300 * 1024 * 1024), false, TimeSpan.FromSeconds(42), key => arabic[key]);
         AssertEqual("اكتملت المعالجة", arabicCard.Title, "The Arabic title is used.");
         AssertEqual("5 ناجح · وفرت 300.0 MB · استغرقت 0:42", Plain(arabicCard.Message), "The Arabic line is built from Arabic text.");
-        AssertTrue(arabicCard.Message.Contains("‎300.0 MB‎", StringComparison.Ordinal), "Sizes are kept left-to-right inside Arabic text.");
+        AssertTrue(arabicCard.Message.Contains("\u200E300.0\u200E \u200EMB\u200E \u200F· ", StringComparison.Ordinal), "Every word of a size is kept left-to-right and the separator right-to-left inside Arabic text.");
 
         foreach (string key in new[]
         {
@@ -77,6 +77,6 @@ internal static partial class Program
 
         Dictionary<string, string> english = LoadStrings("EnglishStrings.xaml");
         string saved = RunSummaryCardBuilder.Build(Metrics(2, savedBytes: 2L * 1024 * 1024 * 1024), false, TimeSpan.FromSeconds(30), key => english[key]).Message;
-        AssertTrue(saved.Contains("2.00 GB", StringComparison.Ordinal), "The line given to the balloon carries the space saved.");
+        AssertTrue(saved.Replace("\u200E", string.Empty, StringComparison.Ordinal).Contains("2.00 GB", StringComparison.Ordinal), "The line given to the balloon carries the space saved.");
     }
 }

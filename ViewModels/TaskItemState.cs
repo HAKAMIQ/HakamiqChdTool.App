@@ -1,6 +1,7 @@
 using HakamiqChdTool.App.Core.Queue;
 using HakamiqChdTool.App.Localization;
 using HakamiqChdTool.App.Models;
+using HakamiqChdTool.App.Services;
 using HakamiqChdTool.App.ViewModels.Virtualization;
 using System;
 using System.ComponentModel;
@@ -75,25 +76,31 @@ public sealed partial class TaskQueueItemViewModel
         ApplySinkFlowFields(row);
     }
 
+    /// <param name="statusCode">A text resource key. Text that the app has already put in words is kept as it is.</param>
+    /// <param name="detail">A text resource key or a path; used when there is no <paramref name="result"/>.</param>
+    /// <param name="result">The Redump result, when this is one.</param>
     public void SetIntegrityView(
         IntegrityValidationState state,
-        string statusMessage,
-        string detailTooltip)
+        string statusCode,
+        string detail,
+        DeepHashAnalysisResult? result = null)
     {
-        _integrityTooltip = detailTooltip ?? string.Empty;
-        _integrityStatusMessage = string.IsNullOrEmpty(statusMessage) ? "-" : statusMessage;
+        _redumpResult = result;
+        _integrityDetail = detail ?? string.Empty;
+        _integrityStatusCode = string.IsNullOrEmpty(statusCode) ? "-" : statusCode;
         _integrityState = state;
 
-        OnPropertyChanged(nameof(IntegrityDetailTooltip));
+        OnPropertyChanged(nameof(RedumpResult));
+        OnPropertyChanged(nameof(IntegrityDetail));
         OnPropertyChanged(nameof(IntegrityStatusMessage));
         OnPropertyChanged(nameof(IntegrityState));
         OnPropertyChanged(nameof(IntegrityGlyph));
         OnPropertyChanged(nameof(IntegrityForegroundBrush));
         OnPropertyChanged(nameof(IsRedumpVerified));
         OnPropertyChanged(nameof(IntegrityColumnDisplayArabic));
-        OnPropertyChanged(nameof(HasIntegrityColumnDetail));
         OnPropertyChanged(nameof(RedumpStatusDisplay));
-        OnPropertyChanged(nameof(RedumpDetailsDisplay));
+        OnPropertyChanged(nameof(OperationReportMessage));
+        OnPropertyChanged(nameof(VerificationResultBadgeText));
         OnPropertyChanged(nameof(RedumpProgressStatusDisplay));
         OnPropertyChanged(nameof(HasRedumpResult));
         OnPropertyChanged(nameof(CanApplyRedumpSuggestedName));
@@ -256,7 +263,7 @@ public sealed partial class TaskQueueItemViewModel
     private void SeedFromRow(QueueRowData row)
     {
         ApplySinkFlowFields(row);
-        SetIntegrityView(row.IntegrityState, row.IntegrityMessage, string.Empty);
+        SetIntegrityView(row.IntegrityState, row.IntegrityMessage, row.IntegrityDetail, row.RedumpResult);
         IsNamingCompliant = row.IsNamingCompliant;
         SuggestedStandardName = row.SuggestedStandardName;
         IntakeAdvisory = row.IntakeAdvisory;

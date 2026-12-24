@@ -20,6 +20,12 @@
         "resolved": "2.0.1",
         "contentHash": "dtxmeZXzV2GzSm91aZ3hqzgoeVoARSkDPVCYfhVUNyyKBWYxMgNC0EcLiSYxD4Uc4alq/2qb3SmV8DgAENLRLQ=="
       },
+      "HkDesignSystem.WPF": {
+        "type": "Direct",
+        "requested": "[0.3.0-beta.5, 0.3.0-beta.5]",
+        "resolved": "0.3.0-beta.5",
+        "contentHash": "JdQpNy+W4rviPqFoYna7FwamF7mvxYM9pK4YPy7aR5QDkeQR7Rk+8kMwbRqEsGYtiGeNXDPt6OqPSeX2EjYCrw=="
+      },
       "Humanizer.Core": {
         "type": "Direct",
         "requested": "[3.0.10, )",

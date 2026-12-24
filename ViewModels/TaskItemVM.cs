@@ -72,8 +72,9 @@ public sealed partial class TaskQueueItemViewModel : INotifyPropertyChanged, IDi
     private bool _isIndeterminate;
 
     private IntegrityValidationState _integrityState = IntegrityValidationState.None;
-    private string _integrityStatusMessage = "-";
-    private string _integrityTooltip = string.Empty;
+    private string _integrityStatusCode = "-";
+    private string _integrityDetail = string.Empty;
+    private DeepHashAnalysisResult? _redumpResult;
     private long _inputBytes;
     private long _outputBytes;
     private long _cleanupDeletedBytes;
@@ -703,10 +704,6 @@ public sealed partial class TaskQueueItemViewModel : INotifyPropertyChanged, IDi
 
     public string RedumpStatusDisplay => IntegrityColumnDisplayArabic;
 
-    public string RedumpDetailsDisplay => string.IsNullOrWhiteSpace(IntegrityDetailTooltip)
-        ? ArabicUi.Get("LocRedump_NoDetails")
-        : IntegrityDetailTooltip;
-
     public bool HasRedumpResult => IntegrityState != IntegrityValidationState.None;
 
     public string SuggestedStandardName
@@ -906,31 +903,18 @@ public sealed partial class TaskQueueItemViewModel : INotifyPropertyChanged, IDi
         }
     }
 
-    public string IntegrityStatusMessage
-    {
-        get => _integrityStatusMessage;
-        private set
-        {
-            if (SetField(ref _integrityStatusMessage, value))
-            {
-                OnPropertyChanged(nameof(OperationReportMessage));
-                OnPropertyChanged(nameof(VerificationResultBadgeText));
-            }
-        }
-    }
+    /// <summary>The status as a text resource key, or text that is already in words.</summary>
+    public string IntegrityStatusCode => _integrityStatusCode;
 
-    public string IntegrityDetailTooltip
-    {
-        get => _integrityTooltip;
-        private set
-        {
-            if (SetField(ref _integrityTooltip, value))
-            {
-                OnPropertyChanged(nameof(OperationReportMessage));
-                OnPropertyChanged(nameof(VerificationResultBadgeText));
-            }
-        }
-    }
+    /// <summary>The status in the current language.</summary>
+    public string IntegrityStatusMessage => ArabicUi.IntegrityStatusText(_integrityStatusCode);
+
+    /// <summary>The reason of a status that did not come from a Redump result.</summary>
+    public string IntegrityDetail => ArabicUi.IntegrityStatusText(_integrityDetail);
+
+    public string IntegrityDetailCode => _integrityDetail;
+
+    public DeepHashAnalysisResult? RedumpResult => _redumpResult;
 
     public event PropertyChangedEventHandler? PropertyChanged;
 

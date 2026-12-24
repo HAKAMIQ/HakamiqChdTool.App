@@ -406,11 +406,7 @@ public sealed partial class TaskQueueItemViewModel
     public string IntegrityColumnDisplayArabic =>
         ArabicUi.IntegrityColumnDisplay(
             IntegrityState,
-            IntegrityStatusMessage);
-
-    public bool HasIntegrityColumnDetail =>
-        !string.IsNullOrWhiteSpace(
-            IntegrityDetailTooltip);
+            IntegrityStatusCode);
 
     public bool HasIntakeAdvisory =>
         IntakeAdvisory is not null;
@@ -656,34 +652,14 @@ public sealed partial class TaskQueueItemViewModel
                     "LocStatus_UserCancelled"),
 
             TaskFinalResultCodes.SourceUnreadable =>
-                string.IsNullOrWhiteSpace(StatusDetail)
-                    ? ArabicUi.Get(
-                        "LocStatus_SourceUnreadableBlocked")
-                    : ArabicUi.QueueCardArabicOnly(
-                        ChdmanOutputParser
-                            .StripPercentTokensForNarrative(
-                                StatusDetail)),
+                BuildEndReason("LocStatus_SourceUnreadableBlocked"),
 
             TaskFinalResultCodes.Failed
                 or TaskFinalResultCodes.FailedConvert
                 or TaskFinalResultCodes.FailedVerify
-                or TaskFinalResultCodes.FailedExtract =>
-                string.IsNullOrWhiteSpace(StatusDetail)
-                    ? ArabicUi.Get(
-                        "LocRowPhase_Failed")
-                    : ArabicUi.QueueCardArabicOnly(
-                        ChdmanOutputParser
-                            .StripPercentTokensForNarrative(
-                                StatusDetail)),
-
-            TaskFinalResultCodes.PasswordRequired =>
-                string.IsNullOrWhiteSpace(StatusDetail)
-                    ? ArabicUi.Get(
-                        "LocRowPhase_Failed")
-                    : ArabicUi.QueueCardArabicOnly(
-                        ChdmanOutputParser
-                            .StripPercentTokensForNarrative(
-                                StatusDetail)),
+                or TaskFinalResultCodes.FailedExtract
+                or TaskFinalResultCodes.PasswordRequired =>
+                BuildEndReason("LocRowPhase_Failed"),
 
             _ when TaskQueueStateCodes.IsWaiting(
                 displayState) =>
@@ -705,6 +681,11 @@ public sealed partial class TaskQueueItemViewModel
                             StatusDetail))
         };
     }
+
+    private string BuildEndReason(string fallbackKey) =>
+        ArabicUi.EndReason(
+            ChdmanOutputParser.StripPercentTokensForNarrative(StatusDetail),
+            fallbackKey);
 
     private string BuildActiveRunningDetailArabic()
     {

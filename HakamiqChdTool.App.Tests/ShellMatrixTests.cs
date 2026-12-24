@@ -134,6 +134,12 @@ internal static partial class Program
                         else
                         {
                             int realized = LayoutDescendants<DataGridRow>(grid).Count();
+                            foreach (DataGridCell cell in LayoutDescendants<DataGridCell>(grid).Take(3))
+                            {
+                                string cellName = System.Windows.Automation.Peers.UIElementAutomationPeer.CreatePeerForElement(cell).GetName();
+                                AssertFalse(IsInternalText(cellName) || cellName.Contains("Column", StringComparison.Ordinal), $"MainWindow/{language}/{theme}: a queue cell is read as '{cellName}'.");
+                            }
+
                             notes.Add($"MainWindow/{language}/{theme}: {grid.Items.Count} items, {realized} realized rows");
                             if (grid.Items.Count != 5000)
                             {

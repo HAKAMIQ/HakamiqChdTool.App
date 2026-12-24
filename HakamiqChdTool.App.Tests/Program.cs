@@ -32,6 +32,22 @@ internal static partial class Program
             return RunCsoKitStubFixture(csoKitStubDescriptor, args);
         }
 
+        if (File.Exists(Path.Combine(AppContext.BaseDirectory, ChdmanStubDescriptorName)))
+        {
+            return RunChdmanStub(args);
+        }
+
+        // Every test, however it is started, uses a profile of its own; never the settings and logs of the user.
+        if (!TestProfile.IsActive)
+        {
+            return TestProfile.RunInNewProfile(args);
+        }
+
+        if (args is ["--profile-probe"])
+        {
+            return RunProfileProbe();
+        }
+
         if (Array.Exists(args, argument => string.Equals(argument, "--mutex-probe", StringComparison.Ordinal)))
         {
             string mutexName = Array.Exists(args, argument => string.Equals(argument, "--mutex-probe-invalid-name", StringComparison.Ordinal))
@@ -45,6 +61,11 @@ internal static partial class Program
             }
             Console.WriteLine(mutexError is not null ? "ERROR" : acquired ? "ACQUIRED" : "EXISTING");
             return mutexError is null && !acquired ? 0 : 1;
+        }
+
+        if (args is ["--history-writer", string historyDirectory])
+        {
+            return RunHistoryWriter(historyDirectory);
         }
 
         string appAssemblyPath = ReadRequiredArgument(args, "--app-assembly");
@@ -99,6 +120,7 @@ internal static partial class Program
         {
             TestCase[] tests =
             [
+                new("Tests never use the profile of the user", () => TestRunnerNeverUsesTheProfileOfTheUser(workDirectory)),
                 new("Redump CSO consent and compliance preserve conversion state", () => RunIsolatedUiChild("redump-cso-consent", workDirectory)),
                 new("Redump CSO V2 verifies real decompressed content and cleans up", () => TestRedumpCsoV2(app, workDirectory).GetAwaiter().GetResult()),
                 new("SYSTEM.CNF is read from ISO 2048", () => TestIsoSystemCnfScan(app, workDirectory)),
@@ -134,7 +156,7 @@ internal static partial class Program
                 new("CHD info parser captures combined and data SHA1", () => TestChdInfoSha1Parsing(app)),
                 new("Extracted single-file proof compares the output data SHA1", () => TestExtractedSingleFileProof(app, workDirectory)),
                 new("Verified extraction source cleanup requires output proof", () => TestExtractionSourceCleanupRequiresOutputProof(app)),
-                new("Verified conversion source cleanup contract is unchanged", () => TestConversionSourceCleanupContractUnchanged(app)),
+                new("Verified conversion source cleanup requires a source proof", () => TestConversionSourceCleanupRequiresSourceProof(app)),
                 new("Verified conversion source cleanup includes CSO", () => TestVerifiedConversionSourceCleanupIncludesCso(app, workDirectory)),
                 new("Final extract output uses CHD stem and requested extension", () => TestFinalExtractOutputPathUsesChdStem(app, workDirectory)),
                 new("Final extract output can organize by platform", () => TestFinalExtractOutputPathCanOrganizeByPlatform(app, workDirectory)),
@@ -254,6 +276,16 @@ internal static partial class Program
                 new("Organizer moves and undoes a verified GDI track set", () => TestOrganizerMovesAndUndoesGdiSetAsync(workDirectory).GetAwaiter().GetResult()),
                 new("Organizer restores an earlier CUE/BIN member after a mid-group conflict", () => TestOrganizerRollsBackCueBinSetOnMidGroupConflict(workDirectory)),
                 new("Organizer cancellation restores an earlier CUE/BIN group member", () => TestOrganizerCancellationRestoresCueBinGroup(workDirectory)),
+                new("chdman logs follow portable mode", TestChdmanLogsFollowPortableMode),
+                new("the next start finds a job left by a crash", () => TestStartupScanFindsCrashedJob(workDirectory)),
+                new("M3U scan stays fast for large batches", () => TestM3uScanStaysFastForLargeBatches(workDirectory)),
+                new("storage device lookup is reused", () => TestStorageDeviceLookupIsReused(workDirectory)),
+                new("archive entries keep non-ASCII names", () => TestArchiveEntriesKeepNonAsciiNames(workDirectory)),
+                new("createcd accepts Arabic and accented paths", () => TestCreateCdAcceptsNonAsciiPaths(workDirectory)),
+                new("TOC tracks keep their full length", () => TestTocTracksKeepTheirLength(workDirectory)),
+                new("external tools end with the app", TestExternalToolsEndWithTheApp),
+                new("settings that cannot be loaded are kept before defaults are saved", () => TestUnreadableSettingsAreKept(workDirectory)),
+                new("a failed restore keeps and reports the previous output", () => TestFailedRestoreReportsPreviousOutput(workDirectory)),
                 new("igir arguments permit only the pinned read-only report workflow", () => TestIgirArgumentsAreReportOnly(workDirectory)),
                 new("igir executable validation is separate from CsoKit validation", () => TestIgirCandidateValidation(app, workDirectory)),
                 new("igir locator fails closed for missing and tampered executables", () => TestIgirLocatorRejectsMissingAndTampered(app, workDirectory)),
@@ -373,6 +405,7 @@ internal static partial class Program
                 new("Quick window waits for Start, runs, and shows the result", () => TestQuickWindowViewModelFlow(workDirectory)),
                 new("Run summary shows outcome, counts, saved space and time in both languages", TestRunSummaryCardContent),
                 new("Options text has no tashkeel and no repeated or duplicate words", TestOptionsTextIsPlainAndNotRepeated),
+                new("Hover tooltips are labels, not paragraphs", TestHoverTooltipsAreLabelsNotParagraphs),
                 new("Options offer only choices that work", TestOptionsOfferOnlyWorkingChoices),
                 new("Helper tools follow the priority setting", TestHelperToolsFollowThePrioritySetting),
                 new("Watch folder reports a deleted folder once", TestWatchFolderReportsALostFolderOnce),
@@ -411,8 +444,24 @@ internal static partial class Program
                 new("The watch folder needs an existing folder", TestWatchFolderNeedsAnExistingFolder),
                 new("Options window shows the CPU name, igir version and Windows hints readably", TestOptionsWindowLayoutFixes),
                 new("Tray balloon after a run shows the run summary with the space saved", TestTrayBalloonUsesRunSummary),
-                new("Recompress picks codecs by media type and never targets the source folder or an existing file", TestRecompressPlanning),
+                new("Recompress picks codecs by media type and never targets an existing file", TestRecompressPlanning),
                 new("Recompress with real chdman keeps the data, saves space and leaves no temporary files", TestRecompressWithRealChdman),
+                new("Verify watch: what counts as stuck", TestVerifyStallRule),
+                new("Verify watch: a stuck chdman is stopped, slow ones are not", () => TestStuckVerifyIsStoppedAndSlowOnesAreNot(workDirectory)),
+                new("Verify watch: a file that hangs chdman does not stop the batch", () => TestStuckVerifyDoesNotStopTheBatch(workDirectory)),
+                new("Verify watch: an unfinished check never removes a source", () => TestUnfinishedVerifyNeverRemovesTheSource(workDirectory)),
+                new("Conversion proof: a source is deleted only when all its data is in the CHD", TestSourceIsDeletedOnlyWhenItsDataIsInTheChd),
+                new("Conversion proof: a verified CHD with a missing track keeps the source", TestVerifiedChdWithMissingTrackKeepsTheSource),
+                new("History: every operation and outcome gives the same kind of result", TestEveryOperationGivesOneKindOfResult),
+                new("History: a queue run is recorded as it goes", TestQueueRunIsRecorded),
+                new("History: retention, limit, cut lines, off and clear", TestOperationHistoryKeepsLimitsAndPrivacy),
+                new("History: a killed run loses only the running operation", TestKilledRunLosesOnlyTheRunningOperation),
+                new("History: CSV and JSON reports", TestOperationReports),
+                new("History: window filters, exports, clears and saves its options", TestHistoryViewModel),
+                new("History: window texts, names and entry points", TestHistoryStringsAndWindow),
+                new("Esc closes every window that is not working", TestEscapeClosesIdleWindows),
+                new("Long paths: a disc in a folder over 260 characters converts, verifies and extracts", TestLongPathsWorkFromEndToEnd),
+                new("Conversion proof: TOC and NRG sources are compared", TestTocAndNrgAreComparedWithTheirChd),
                 new("Recompress window list, start rules, results, summary and retry", TestRecompressViewModel),
                 new("Recompress texts exist in both languages and controls have names", TestRecompressStringsAndWindow),
                 new("Target emulator adjusts hunk size and codecs and Automatic changes nothing", TestTargetEmulatorPolicy),
@@ -429,7 +478,17 @@ internal static partial class Program
                 new("Watch folder setting loads, saves and has text and controls", TestWatchFolderSettingInOptions),
                 // Runs last: it owns a WPF Application on its own thread, and that process-wide state must not precede other window tests.
                 new("Library window lays out without clipping in both languages and themes", () => TestLibraryWindowRealLayout(workDirectory)),
+                new("List items have names a screen reader can speak", TestListItemsHaveReadableNames),
                 new("Dialogs lay out without clipping across languages, themes and display sizes", () => TestWindowsMatrixLayout(workDirectory)),
+                new("A stopped or unreadable check is never called valid", TestVerificationResultNeedsAFinishedCheck),
+                new("The library's controls: named regions, readable and selectable values in every window", () => RunIsolatedUiChild("hk-controls", workDirectory)),
+                new("An information mark opens on click, reads, stays on screen and closes on Esc", () => TestInformationMarkOpensReadsAndCloses(workDirectory)),
+                new("Redump results: every status in both languages, with all known values once", () => RunIsolatedUiChild("redump-results", workDirectory)),
+                new("Names like 7-Zip and SHA-1 are drawn in the right order in Arabic", () => RunIsolatedUiChild("arabic-names", workDirectory)),
+                new("A failed row gives its reason in both languages", () => RunIsolatedUiChild("failure-texts", workDirectory)),
+                new("The verdict of a check is the same in both languages", () => RunIsolatedUiChild("verdicts", workDirectory)),
+                new("Error text uses the readable error colour", TestErrorTextUsesReadableColour),
+                new("The main window and results show names, states and the list in every size", () => RunIsolatedUiChild("mainwindow-details", workDirectory)),
                 new("Main window lays out and virtualizes 5,000 queue rows", () => TestMainWindowLayoutAndVirtualization(workDirectory)),
                 new("Tray menu rows follow the theme colours", TestTrayMenuRowsFollowTheTheme)
             ];
@@ -1491,9 +1550,9 @@ internal static partial class Program
             "Source CHD deletion should be allowed after extraction only when output proof is recorded.");
     }
 
-    private static void TestConversionSourceCleanupContractUnchanged(AppReflection app)
+    private static void TestConversionSourceCleanupRequiresSourceProof(AppReflection app)
     {
-        AssertTrue(
+        AssertFalse(
             app.ResolveSourceCleanupVerifiedFlag(
                 sourcePath: "source.iso",
                 outputPath: "output.chd",
@@ -1501,7 +1560,17 @@ internal static partial class Program
                 requestVerify: true,
                 verifyAfterConversion: true,
                 sourceDeletionProofVerified: false),
-            "Verified conversion cleanup behavior should remain unchanged.");
+            "A verified CHD alone must not allow deleting the converted source.");
+
+        AssertTrue(
+            app.ResolveSourceCleanupVerifiedFlag(
+                sourcePath: "source.iso",
+                outputPath: "output.chd",
+                terminalOutcomeName: "Healthy",
+                requestVerify: true,
+                verifyAfterConversion: true,
+                sourceDeletionProofVerified: true),
+            "A verified CHD that was compared with its source allows deleting it.");
 
         AssertFalse(
             app.ResolveSourceCleanupVerifiedFlag(
@@ -1510,7 +1579,7 @@ internal static partial class Program
                 terminalOutcomeName: "Healthy",
                 requestVerify: true,
                 verifyAfterConversion: false,
-                sourceDeletionProofVerified: false),
+                sourceDeletionProofVerified: true),
             "Conversion cleanup must still require VerifyAfterConversion.");
     }
 

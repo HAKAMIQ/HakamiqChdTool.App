@@ -46,6 +46,7 @@ public partial class OptionsWindow : Window
 
         InitializeComponent();
         AppLanguageService.ApplyToWindow(this);
+        EscapeToClose.Attach(this, static () => false);
         WindowBackdrop.ApplyDialog(this);
 
         ResultSettings = currentSettings.Clone();

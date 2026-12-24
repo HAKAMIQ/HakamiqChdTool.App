@@ -161,6 +161,9 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
         OpenXboxCommand = new RelayCommand(
             () => _session.OpenXbox());
 
+        OpenHistoryCommand = new RelayCommand(
+            () => _session.OpenHistory());
+
         RetryQueueItemCommand = new RelayCommand<TaskQueueItemViewModel?>(
             item => _session.RetryQueueItem(item),
             item => item is not null && !_session.IsQueueInteractionLocked);
@@ -216,6 +219,8 @@ public sealed partial class MainWindowViewModel : ObservableObject, IDisposable
     public IRelayCommand OpenRecompressCommand { get; }
 
     public IRelayCommand OpenXboxCommand { get; }
+
+    public IRelayCommand OpenHistoryCommand { get; }
     public IRelayCommand<TaskQueueItemViewModel?> RetryQueueItemCommand { get; }
     public IRelayCommand<TaskQueueItemViewModel?> RemoveQueueItemCommand { get; }
     public IRelayCommand<TaskQueueItemViewModel?> CancelQueueJobCommand { get; }

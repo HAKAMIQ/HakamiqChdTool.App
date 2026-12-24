@@ -39,7 +39,6 @@
               Drop="ForwardTaskGridDrop"
               dd:DragDrop.IsDragSource="True"
               dd:DragDrop.IsDropTarget="False"
-              CellStyle="{StaticResource FluentDataGridCell}"
               RowStyle="{StaticResource FluentDataGridRow}"
               Style="{StaticResource FluentMinimalDataGrid}"
               Tag="{Binding DataContext, RelativeSource={RelativeSource AncestorType={x:Type Window}}}"
@@ -54,6 +53,15 @@
             <Style TargetType="{x:Type ScrollBar}"
                    BasedOn="{StaticResource FluentScrollBarStyle}" />
         </DataGrid.Resources>
+
+        <!-- The row is named after its file; its one cell says how far it is. Without a name WPF speaks "Column Display Index" in English. -->
+        <DataGrid.CellStyle>
+            <Style TargetType="{x:Type DataGridCell}"
+                   BasedOn="{StaticResource FluentDataGridCell}">
+                <Setter Property="AutomationProperties.Name"
+                        Value="{Binding QueueRowDisplayPhaseIsolated, Mode=OneWay}" />
+            </Style>
+        </DataGrid.CellStyle>
 
         <DataGrid.ContextMenu>
             <ContextMenu DataContext="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource Mode=Self}}"

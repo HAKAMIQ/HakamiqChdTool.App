@@ -113,7 +113,7 @@
            TargetType="{x:Type Button}">
         <Setter Property="MinHeight" Value="{DynamicResource Space.32}" />
         <Setter Property="MinWidth" Value="{DynamicResource Space.80}" />
-        <Setter Property="Padding" Value="12,5" />
+        <Setter Property="Padding" Value="{DynamicResource Inset.12.5}" />
         <Setter Property="Background" Value="{DynamicResource Brush.Control.Fill.Rest}" />
         <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Primary}" />
         <Setter Property="BorderBrush" Value="{DynamicResource Brush.Control.Stroke.Default}" />
@@ -179,7 +179,7 @@
            TargetType="{x:Type primitives:ToggleButton}">
         <Setter Property="MinHeight" Value="{DynamicResource Space.32}" />
         <Setter Property="MinWidth" Value="{DynamicResource Space.80}" />
-        <Setter Property="Padding" Value="12,5" />
+        <Setter Property="Padding" Value="{DynamicResource Inset.12.5}" />
         <Setter Property="Background" Value="{DynamicResource Brush.Control.Fill.Rest}" />
         <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Primary}" />
         <Setter Property="BorderBrush" Value="{DynamicResource Brush.Control.Stroke.Default}" />
@@ -459,6 +459,70 @@
         <Setter Property="FocusVisualStyle" Value="{StaticResource FluentFocusVisualStyle}" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
         <Setter Property="UseLayoutRounding" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Expander}">
+                    <DockPanel>
+                        <ToggleButton x:Name="HeaderSite"
+                                      DockPanel.Dock="Top"
+                                      MinWidth="0"
+                                      HorizontalAlignment="Left"
+                                      Content="{TemplateBinding Header}"
+                                      ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                      ContentTemplateSelector="{TemplateBinding HeaderTemplateSelector}"
+                                      Foreground="{TemplateBinding Foreground}"
+                                      FocusVisualStyle="{TemplateBinding FocusVisualStyle}"
+                                      IsChecked="{Binding IsExpanded, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                            <ToggleButton.Template>
+                                <ControlTemplate TargetType="{x:Type ToggleButton}">
+                                    <Border MinHeight="{TemplateBinding MinHeight}"
+                                            Background="{DynamicResource Brush.Transparent}">
+                                        <StackPanel Orientation="Horizontal"
+                                                    VerticalAlignment="Center">
+                                            <Path x:Name="Arrow"
+                                                  Width="{DynamicResource Space.10}"
+                                                  Height="{DynamicResource Space.10}"
+                                                  Margin="{DynamicResource Inset.0.0.6.0}"
+                                                  VerticalAlignment="Center"
+                                                  Data="{DynamicResource Icon.ChevronDown}"
+                                                  Fill="{DynamicResource Brush.Text.Secondary}"
+                                                  Stretch="Uniform"
+                                                  RenderTransformOrigin="0.5,0.5">
+                                                <Path.RenderTransform>
+                                                    <RotateTransform Angle="-90" />
+                                                </Path.RenderTransform>
+                                            </Path>
+                                            <ContentPresenter VerticalAlignment="Center"
+                                                              RecognizesAccessKey="True"
+                                                              TextElement.Foreground="{TemplateBinding Foreground}" />
+                                        </StackPanel>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsChecked" Value="True">
+                                            <Setter TargetName="Arrow" Property="RenderTransform">
+                                                <Setter.Value>
+                                                    <RotateTransform Angle="0" />
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Trigger>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="Arrow" Property="Fill" Value="{DynamicResource Brush.Text.Primary}" />
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </ToggleButton.Template>
+                        </ToggleButton>
+                        <ContentPresenter x:Name="ExpandSite"
+                                          Visibility="Collapsed" />
+                    </DockPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsExpanded" Value="True">
+                            <Setter TargetName="ExpandSite" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
     </Style>
 
 </ResourceDictionary>

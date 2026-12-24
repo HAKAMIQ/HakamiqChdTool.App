@@ -10,7 +10,11 @@ namespace HakamiqChdTool.App.Services;
 
 public sealed record ChdLogicalProbeReportMetric(
     string Label,
-    string Value);
+    string Value)
+{
+    /// <summary>Screen readers speak this as the name of the list item.</summary>
+    public override string ToString() => string.Concat(Label, ": ", Value);
+}
 
 public sealed record ChdProbeReportView(
     string Title,

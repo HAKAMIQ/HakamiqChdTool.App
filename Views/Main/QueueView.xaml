@@ -2,6 +2,7 @@
              x:Name="QueueWorkspaceRoot"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:hk="clr-namespace:HkDesignSystem.Wpf.Controls;assembly=HkDesignSystem.WPF"
              xmlns:main="clr-namespace:HakamiqChdTool.App.Views.Main"
              FlowDirection="{DynamicResource App.FlowDirection}"
              Language="{DynamicResource App.XmlLanguage}"
@@ -19,7 +20,9 @@
             Background="{DynamicResource Brush.Layer.Surface}"
             ClipToBounds="True">
 
-        <Grid Background="{DynamicResource Brush.Layer.Surface}">
+        <hk:HkRegion Background="{DynamicResource Brush.Layer.Surface}"
+                     AutomationProperties.AutomationId="QueueRegion"
+                     AutomationProperties.Name="{DynamicResource LocUi_QueueSection_Title}">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
@@ -39,6 +42,7 @@
                     BorderThickness="1"
                     CornerRadius="{DynamicResource Radius.Control.Large}"
                     AutomationProperties.AutomationId="RunSummaryBar"
+                    ToolTip="{Binding Text, ElementName=RunSummaryMessageText}"
                     AutomationProperties.LiveSetting="Polite"
                     AutomationProperties.Name="{Binding Text, ElementName=RunSummaryTitleText}">
                 <Grid>
@@ -92,6 +96,7 @@
                             Grid.Column="6"
                             Width="32"
                             Height="32"
+                            MinWidth="0"
                             VerticalAlignment="Center"
                             Click="RunSummaryCloseButton_Click"
                             Style="{StaticResource TransparentButtonStyle}"
@@ -111,7 +116,7 @@
 
             <Grid x:Name="QueueHostSurface"
                   Grid.Row="2"
-                  MinHeight="{DynamicResource Layout.Queue.MinHeight}"
+                  SizeChanged="QueueHostSurface_SizeChanged"
                   Background="{DynamicResource Brush.Layer.Canvas}"
                   ClipToBounds="True">
 
@@ -167,7 +172,8 @@
                             </Style>
                         </Border.Style>
 
-                        <main:QueueEmptyStateView OperationModeKey="{Binding OperationModeKey, ElementName=QueueWorkspaceRoot}" />
+                        <main:QueueEmptyStateView x:Name="EmptyState"
+                                                  OperationModeKey="{Binding OperationModeKey, ElementName=QueueWorkspaceRoot}" />
                     </Border>
                 </Grid>
 
@@ -186,30 +192,50 @@
                     BorderBrush="{DynamicResource Brush.Border.Subtle}"
                     BorderThickness="{DynamicResource Inset.0.1.0.0}">
 
-                <Grid>
+                <Grid x:Name="CommandBar"
+                      SizeChanged="CommandBar_SizeChanged">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="{DynamicResource Grid.Space.8}" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
 
-                    <ComboBox x:Name="AfterRunComboBox"
-                              Grid.Column="0"
-                              HorizontalAlignment="Left"
-                              VerticalAlignment="Center"
-                              MinWidth="150"
-                              MinHeight="32"
-                              SelectedIndex="0"
-                              ToolTip="{DynamicResource LocAfterRun_Tip}"
-                              AutomationProperties.AutomationId="AfterRunComboBox"
-                              AutomationProperties.Name="{DynamicResource LocAfterRun_Label}">
-                        <ComboBoxItem Tag="None" Content="{DynamicResource LocAfterRun_None}" />
-                        <ComboBoxItem Tag="Sleep" Content="{DynamicResource LocAfterRun_Sleep}" />
-                        <ComboBoxItem Tag="Shutdown" Content="{DynamicResource LocAfterRun_Shutdown}" />
-                    </ComboBox>
+                    <!-- The choice and its mark move as one: ArrangeCommandBar spans and
+                         hides this cluster, so the mark never strands itself on a narrow
+                         window. This option can sleep or shut the machine down, which is
+                         worth a sentence the user can actually stop and read. -->
+                    <StackPanel x:Name="AfterRunCluster"
+                                Grid.Row="0"
+                                Grid.Column="0"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                Orientation="Horizontal">
+                        <ComboBox x:Name="AfterRunComboBox"
+                                  VerticalAlignment="Center"
+                                  Width="{DynamicResource Queue.AfterRun.Width}"
+                                  MinHeight="32"
+                                  FontSize="{DynamicResource FontSize.BodySmall}"
+                                  SelectedIndex="0"
+                                  AutomationProperties.AutomationId="AfterRunComboBox"
+                                  AutomationProperties.Name="{DynamicResource LocAfterRun_Label}">
+                            <ComboBoxItem Tag="None" Content="{DynamicResource LocAfterRun_None}" />
+                            <ComboBoxItem Tag="Sleep" Content="{DynamicResource LocAfterRun_Sleep}" />
+                            <ComboBoxItem Tag="Shutdown" Content="{DynamicResource LocAfterRun_Shutdown}" />
+                        </ComboBox>
+                        <ToggleButton x:Name="AfterRunInfoButton"
+                                      Tag="{DynamicResource LocAfterRun_Tip}"
+                                      Style="{StaticResource AppInfoButton}"
+                                      AutomationProperties.AutomationId="AfterRunInfoButton" />
+                    </StackPanel>
 
-                    <Border Grid.Column="2"
-                            HorizontalAlignment="Center"
+                    <Border x:Name="QueueCommands"
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            HorizontalAlignment="Right"
                             VerticalAlignment="Center"
                             Padding="{DynamicResource Inset.None}"
                             Background="{DynamicResource Brush.Transparent}"
@@ -265,6 +291,6 @@
                     </Border>
                 </Grid>
             </Border>
-        </Grid>
+        </hk:HkRegion>
     </Border>
 </UserControl>

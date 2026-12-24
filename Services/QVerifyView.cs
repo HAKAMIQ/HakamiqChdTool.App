@@ -7,6 +7,41 @@ using System.IO;
 
 namespace HakamiqChdTool.App.Services;
 
+/// <summary>How the result dialog marks the result. The words are in <see cref="QueueVerifyView.Status"/>.</summary>
+public enum QueueVerifyOutcome
+{
+    /// <summary>The CHD passed its check.</summary>
+    Valid,
+
+    /// <summary>The CHD passed its own check, but no Redump entry confirms it.</summary>
+    Unconfirmed,
+
+    Failed
+}
+
+/// <summary>What the check of a row found. Everything the dialog says and how it looks follows from this, never from its words.</summary>
+public enum QueueVerifyBadge
+{
+    /// <summary>There is no finished check to show.</summary>
+    None,
+    InternallyValid,
+    RedumpMatched,
+    RedumpMismatch,
+    NoRedumpMatch,
+    NoDirectRedump,
+    NoDatabase,
+    RedumpUnsupported,
+
+    /// <summary>The Redump comparison ended with an error, which says nothing about the file.</summary>
+    NotCompared,
+
+    /// <summary>chdman did not start or did not finish, so the file is neither good nor damaged.</summary>
+    NotFinished,
+
+    /// <summary>chdman finished and reported that the CHD is not good.</summary>
+    Invalid
+}
+
 public sealed record QueueVerifyView(
     string Title,
     string Message,
@@ -20,7 +55,8 @@ public sealed record QueueVerifyView(
     string Caveat,
     string FailureActionTitle,
     string FailureAction,
-    ChdProbeReportView? ChdLogicalReport)
+    ChdProbeReportView? ChdLogicalReport,
+    QueueVerifyOutcome Outcome = QueueVerifyOutcome.Valid)
 {
     public bool HasCaveat => !string.IsNullOrWhiteSpace(Caveat);
 
@@ -83,94 +119,101 @@ public static class QueueVerificationResultPresenter
         return isVerificationReport || IsVerificationLogPath(logPath);
     }
 
-    public static string BuildVerificationResultBadgeText(
+    /// <param name="statusDetail">The text resource key of the reason, which tells a failed check from one that did not finish.</param>
+    public static QueueVerifyBadge ResolveBadge(
         IntegrityValidationState integrityState,
         string finalResult,
         bool isVerificationReport,
-        string? logPath)
+        string? logPath,
+        string? statusDetail = null)
     {
-        if (integrityState == IntegrityValidationState.Verified)
+        // A check that failed or did not finish stays so, whatever Redump could say about the file.
+        if (string.Equals(finalResult, TaskFinalResultCodes.FailedVerify, StringComparison.Ordinal))
         {
-            return ArabicUi.Get("LocQueue_VerificationBadgeRedumpMatched");
+            return statusDetail?.Trim() is ChdVerificationService.StalledMessageKey
+                or ChdVerificationService.ToolStartFailedMessageKey
+                or ChdVerificationService.ToolExecutionFailedMessageKey
+                ? QueueVerifyBadge.NotFinished
+                : QueueVerifyBadge.Invalid;
         }
 
-        if (integrityState is IntegrityValidationState.Failed or IntegrityValidationState.Error)
+        switch (integrityState)
         {
-            return ArabicUi.Get("LocQueue_VerificationBadgeMismatch");
+            case IntegrityValidationState.Verified: return QueueVerifyBadge.RedumpMatched;
+            case IntegrityValidationState.Failed: return QueueVerifyBadge.RedumpMismatch;
+            case IntegrityValidationState.Error: return QueueVerifyBadge.NotCompared;
+            case IntegrityValidationState.NoRedumpMatch: return QueueVerifyBadge.NoRedumpMatch;
+            case IntegrityValidationState.NoDirectRedump: return QueueVerifyBadge.NoDirectRedump;
+            case IntegrityValidationState.NoDat: return QueueVerifyBadge.NoDatabase;
+            case IntegrityValidationState.Unsupported: return QueueVerifyBadge.RedumpUnsupported;
         }
 
-        if (integrityState == IntegrityValidationState.NoRedumpMatch)
-        {
-            return ArabicUi.Get("LocDeepHash_StatusModified");
-        }
-
-        if (integrityState == IntegrityValidationState.NoDirectRedump)
-        {
-            return ArabicUi.Get("LocDeepHash_StatusUnsupportedDirect");
-        }
-
-        if (integrityState == IntegrityValidationState.NoDat)
-        {
-            return ArabicUi.Get("LocDeepHash_StatusNoDatabase");
-        }
-
-        if (string.Equals(finalResult, TaskFinalResultCodes.FailedVerify, StringComparison.Ordinal)
-            || integrityState == IntegrityValidationState.Unsupported)
-        {
-            return ArabicUi.Get("LocQueue_VerificationBadgeInvalid");
-        }
-
-        if (isVerificationReport || IsVerificationLogPath(logPath))
-        {
-            return ArabicUi.Get("LocQueue_VerificationBadgeInternallyValid");
-        }
-
-        return string.Empty;
+        // Only a check that finished well may be called valid: a stopped or unreadable one proved nothing.
+        bool finishedWell = finalResult is TaskFinalResultCodes.Healthy
+            or TaskFinalResultCodes.Moved
+            or TaskFinalResultCodes.Extracted;
+        return finishedWell && (isVerificationReport || IsVerificationLogPath(logPath))
+            ? QueueVerifyBadge.InternallyValid
+            : QueueVerifyBadge.None;
     }
+
+    public static string BadgeText(QueueVerifyBadge badge) => badge switch
+    {
+        QueueVerifyBadge.InternallyValid => ArabicUi.Get("LocQueue_VerificationBadgeInternallyValid"),
+        QueueVerifyBadge.RedumpMatched => ArabicUi.Get("LocQueue_VerificationBadgeRedumpMatched"),
+        QueueVerifyBadge.RedumpMismatch => ArabicUi.Get("LocQueue_VerificationBadgeMismatch"),
+        QueueVerifyBadge.NoRedumpMatch => ArabicUi.Get("LocDeepHash_StatusModified"),
+        QueueVerifyBadge.NoDirectRedump => ArabicUi.Get("LocDeepHash_StatusUnsupportedDirect"),
+        QueueVerifyBadge.NoDatabase => ArabicUi.Get("LocDeepHash_StatusNoDatabase"),
+        QueueVerifyBadge.RedumpUnsupported => ArabicUi.Get("LocDeepHash_StatusUnsupported"),
+        QueueVerifyBadge.NotCompared => ArabicUi.Get("LocQueue_VerificationBadgeNotCompared"),
+        QueueVerifyBadge.NotFinished => ArabicUi.Get("LocQueue_VerificationBadgeNotFinished"),
+        QueueVerifyBadge.Invalid => ArabicUi.Get("LocQueue_VerificationBadgeInvalid"),
+        _ => string.Empty
+    };
+
+    public static QueueVerifyOutcome Outcome(QueueVerifyBadge badge) => badge switch
+    {
+        QueueVerifyBadge.InternallyValid or QueueVerifyBadge.RedumpMatched => QueueVerifyOutcome.Valid,
+        QueueVerifyBadge.Invalid or QueueVerifyBadge.RedumpMismatch => QueueVerifyOutcome.Failed,
+        _ => QueueVerifyOutcome.Unconfirmed
+    };
 
     public static QueueVerifyView BuildVerifyView(
         string? fileName,
         string fileTitleDisplay,
-        string verificationResultBadgeText,
-        IntegrityValidationState integrityState,
-        string? integrityStatusMessage,
-        string queueRowDisplayDetailArabic,
+        QueueVerifyBadge badge,
+        string rowDetail,
         ChdProbeReportView? chdLogicalReport)
     {
-        string status = string.IsNullOrWhiteSpace(verificationResultBadgeText)
-            ? queueRowDisplayDetailArabic
-            : verificationResultBadgeText;
+        string status = badge == QueueVerifyBadge.None ? rowDetail : BadgeText(badge);
+        string fileDisplay = string.IsNullOrWhiteSpace(fileName) ? fileTitleDisplay : fileName.Trim();
+        QueueVerifyOutcome outcome = Outcome(badge);
+        string details = badge switch
+        {
+            QueueVerifyBadge.InternallyValid => ArabicUi.Get("LocQueue_VerificationResultInternalDetails"),
+            QueueVerifyBadge.RedumpMatched => ArabicUi.Get("LocQueue_VerificationResultScopeRedumpMatched"),
+            QueueVerifyBadge.NoRedumpMatch => ArabicUi.Get("LocQueue_VerificationResultScopeNoRedumpMatch"),
+            QueueVerifyBadge.NoDatabase => ArabicUi.Get("LocQueue_VerificationResultScopeNoDat"),
+            QueueVerifyBadge.NoDirectRedump => ArabicUi.Get("LocQueue_VerificationResultScopeNoDirectRedump"),
+            QueueVerifyBadge.RedumpUnsupported => ArabicUi.Get("LocQueue_VerificationResultScopeUnsupported"),
+            QueueVerifyBadge.NotCompared => ArabicUi.Get("LocQueue_VerificationResultScopeNotCompared"),
+            QueueVerifyBadge.Invalid or QueueVerifyBadge.RedumpMismatch => ArabicUi.Get("LocQueue_VerificationResultFailureDetails"),
+            _ => rowDetail
+        };
 
-        string fileDisplay = string.IsNullOrWhiteSpace(fileName)
-            ? fileTitleDisplay
-            : fileName.Trim();
-
-        bool isFailure = IsFailureResult(integrityState, status);
-
-        string details = BuildVerificationDetailsText(
-            isFailure,
-            integrityState,
-            integrityStatusMessage,
-            queueRowDisplayDetailArabic);
-
-        string caveat = isFailure
+        // "A good check does not promise that the game runs" fits only a check that ended.
+        string caveat = outcome == QueueVerifyOutcome.Failed || badge is QueueVerifyBadge.NotFinished or QueueVerifyBadge.None
             ? string.Empty
             : ArabicUi.Get("LocQueue_VerificationResultPlayableCaveat");
 
-        string failureAction = isFailure
-            ? ArabicUi.Get("LocQueue_VerificationResultFailureAction")
+        string action = badge == QueueVerifyBadge.NotFinished ? ArabicUi.Get("LocQueue_VerificationResultNotFinishedAction")
+            : outcome == QueueVerifyOutcome.Failed ? ArabicUi.Get("LocQueue_VerificationResultFailureAction")
             : string.Empty;
-
-        string message = BuildVerificationResultMessage(
-            fileDisplay,
-            status,
-            details,
-            caveat,
-            failureAction);
 
         return new QueueVerifyView(
             ArabicUi.Get("LocQueue_VerificationResultDialogTitle"),
-            message,
+            BuildVerificationResultMessage(fileDisplay, status, details, caveat, action),
             ArabicUi.Get("LocQueue_VerificationResultFileLabel"),
             fileDisplay,
             ArabicUi.Get("LocQueue_VerificationResultStatusLabel"),
@@ -180,53 +223,9 @@ public static class QueueVerificationResultPresenter
             ArabicUi.Get("LocQueue_VerificationResultWarningTitle"),
             caveat,
             ArabicUi.Get("LocQueue_VerificationResultActionTitle"),
-            failureAction,
-            chdLogicalReport);
-    }
-
-    private static bool IsFailureResult(
-        IntegrityValidationState integrityState,
-        string status)
-    {
-        if (integrityState is IntegrityValidationState.Failed
-            or IntegrityValidationState.Error
-            or IntegrityValidationState.Unsupported)
-        {
-            return true;
-        }
-
-        string invalid = ArabicUi.Get("LocQueue_VerificationBadgeInvalid");
-        string mismatch = ArabicUi.Get("LocQueue_VerificationBadgeMismatch");
-
-        return string.Equals(status, invalid, StringComparison.Ordinal)
-            || string.Equals(status, mismatch, StringComparison.Ordinal);
-    }
-
-    private static string BuildVerificationDetailsText(
-        bool isFailure,
-        IntegrityValidationState integrityState,
-        string? integrityStatusMessage,
-        string queueRowDisplayDetailArabic)
-    {
-        if (isFailure)
-        {
-            return ArabicUi.Get("LocQueue_VerificationResultFailureDetails");
-        }
-
-        if (integrityState == IntegrityValidationState.Verified)
-        {
-            return ArabicUi.Get("LocQueue_VerificationResultScopeRedumpMatched");
-        }
-
-        if (integrityState is IntegrityValidationState.NoRedumpMatch
-            or IntegrityValidationState.NoDat
-            or IntegrityValidationState.NoDirectRedump
-            or IntegrityValidationState.Unsupported)
-        {
-            return BuildVerificationScopeText(integrityState);
-        }
-
-        return ArabicUi.Get("LocQueue_VerificationResultInternalDetails");
+            action,
+            chdLogicalReport,
+            outcome);
     }
 
     private static string BuildVerificationResultMessage(
@@ -269,20 +268,6 @@ public static class QueueVerificationResultPresenter
         }
 
         return queueRowDisplayDetailArabic;
-    }
-
-    private static string BuildVerificationScopeText(IntegrityValidationState integrityState)
-    {
-        return integrityState switch
-        {
-            IntegrityValidationState.Verified => ArabicUi.Get("LocQueue_VerificationResultScopeRedumpMatched"),
-            IntegrityValidationState.Failed or IntegrityValidationState.Error => ArabicUi.Get("LocQueue_VerificationResultScopeMismatch"),
-            IntegrityValidationState.NoRedumpMatch => ArabicUi.Get("LocQueue_VerificationResultScopeNoRedumpMatch"),
-            IntegrityValidationState.NoDat => ArabicUi.Get("LocQueue_VerificationResultScopeNoDat"),
-            IntegrityValidationState.NoDirectRedump => ArabicUi.Get("LocQueue_VerificationResultScopeNoDirectRedump"),
-            IntegrityValidationState.Unsupported => ArabicUi.Get("LocQueue_VerificationResultScopeUnsupported"),
-            _ => ArabicUi.Get("LocQueue_VerificationResultScopeInternalOnly")
-        };
     }
 
     private static bool IsVerificationLogPath(string? logPath)

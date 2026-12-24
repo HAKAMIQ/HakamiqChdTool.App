@@ -85,6 +85,7 @@ public sealed partial class ChdWorkflowOrchestrator
                         currentSourcePath,
                         currentDetectedPlatform,
                         prepared.LastProgressPercent,
+                        prepared.ArchiveHasOtherFiles,
                         cancellationToken)
                     .ConfigureAwait(false),
 

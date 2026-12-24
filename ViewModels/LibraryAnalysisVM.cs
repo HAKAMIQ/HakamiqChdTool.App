@@ -36,9 +36,17 @@ public sealed record LibraryResultRow(
     string Evidence,
     string Reasons,
     string DiscSet,
-    string ReviewReason);
+    string ReviewReason)
+{
+    /// <summary>Screen readers speak this as the name of the list item.</summary>
+    public override string ToString() => string.Join(", ", Source, StatusText);
+}
 
-public sealed record LibraryStatusFilter(DatMatchStatus? Status, string Label);
+public sealed record LibraryStatusFilter(DatMatchStatus? Status, string Label)
+{
+    /// <summary>Screen readers speak this as the name of the list item.</summary>
+    public override string ToString() => Label;
+}
 
 /// <summary>
 /// Drives library analysis and the explicit, journaled organizer actions in the Library window.

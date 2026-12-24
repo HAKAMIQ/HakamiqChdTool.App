@@ -299,6 +299,7 @@ public sealed class SevenZipArchiveExtractionService
             {
                 IsSuccess = true,
                 ExitCode = 0,
+                HasOtherFiles = preflight.HasOtherFiles,
                 ExtractedPath = extractedPath,
                 ExtractedFiles = extractedFiles,
                 Output = result.StandardOutput,
@@ -374,7 +375,8 @@ public sealed class SevenZipArchiveExtractionService
         string Message,
         string? CandidateEntryPath,
         string[] EntryArguments,
-        long DeclaredExpandedBytes);
+        long DeclaredExpandedBytes,
+        bool HasOtherFiles = false);
 
     private static async Task<SevenZipArchivePreflight> PreflightArchiveAsync(
         string sevenZipPath,
@@ -682,7 +684,8 @@ public sealed class SevenZipArchiveExtractionService
             string.Empty,
             candidateEntryPath,
             entryArguments,
-            declaredExpandedBytes);
+            declaredExpandedBytes,
+            HasOtherFiles: listedEntries.Count(entry => !entry.IsDirectory) > entryArguments.Length);
     }
 
     private static string[] BuildPreflightEntryArguments(

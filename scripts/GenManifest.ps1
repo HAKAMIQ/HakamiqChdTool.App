@@ -122,7 +122,8 @@ function Get-DeterministicManifestTimestamp {
 
     $git = Get-Command git -ErrorAction SilentlyContinue
     if ($null -ne $git) {
-        [string] $commitEpochText = (& $git.Source -C $ProjectRoot show -s --format=%ct HEAD 2>$null | Select-Object -First 1)
+        # Do not pipe git into Select-Object -First: it stops git early and $LASTEXITCODE is then -1.
+        [string] $commitEpochText = & $git.Source -C $ProjectRoot show -s --format=%ct HEAD 2>$null
         if ($LASTEXITCODE -eq 0 -and
             -not [string]::IsNullOrWhiteSpace($commitEpochText) -and
             [Int64]::TryParse($commitEpochText, [ref] $epoch) -and

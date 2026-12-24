@@ -106,7 +106,7 @@
                                    FontFamily="{DynamicResource FontFamily.Base}"
                                    FontSize="{DynamicResource FontSize.Caption}"
                                    FontWeight="{DynamicResource FontWeight.SemiBold}"
-                                   Foreground="{DynamicResource Brush.Accent}"
+                                   Foreground="{DynamicResource Brush.Accent.Text}"
                                    Text="{DynamicResource LocQueue_RedumpValidatingTitle}"
                                    TextAlignment="{DynamicResource App.DefaultTextAlignment}"
                                    TextTrimming="CharacterEllipsis"

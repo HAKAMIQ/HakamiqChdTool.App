@@ -1,0 +1,123 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:shell="clr-namespace:HakamiqChdTool.App.Ui.Shell">
+
+    <!-- The one way this app explains a control that needs more than its label.
+
+         An explanation belongs behind a deliberate click, not under the pointer:
+         a hover tooltip fires wherever the mouse happens to rest, so a paragraph
+         appears unasked and disappears before it can be read. This button shows
+         the same text only when the user asks for it, in one place, in one shape.
+
+         Put the explanation in Tag. Keep hover tooltips for naming an icon-only
+         button ("Close", "Retry") and for showing a long file name or full path
+         in full - a label or a value, never a paragraph.
+
+         Why this is a local style and not a library control: HkDesignSystem.WPF
+         0.3.0-beta.5 ships HkCountBadge, HkFocusRestoration, HkFocusTarget,
+         HkHorizontalKeyScroll, HkRegion, HkSplitterAccess, HkStatusSegment and
+         HkTechnicalText. It has no flyout, popup or disclosure control, so there
+         is nothing here to reuse and nothing being duplicated. If the library
+         later grows one, this style is the single place to retire. -->
+    <Style x:Key="AppInfoButton" TargetType="{x:Type ToggleButton}">
+        <Setter Property="Width" Value="{DynamicResource Space.20}" />
+        <Setter Property="Height" Value="{DynamicResource Space.20}" />
+        <Setter Property="Padding" Value="{DynamicResource Inset.None}" />
+        <Setter Property="Margin" Value="{DynamicResource Inset.6.0.0.0}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="Background" Value="{DynamicResource Brush.Transparent}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.Transparent}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource Inset.None}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Secondary}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="UseLayoutRounding" Value="True" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource FluentFocusVisualStyle}" />
+        <Setter Property="shell:InfoTip.EscapeCloses" Value="True" />
+        <Setter Property="AutomationProperties.Name" Value="{DynamicResource LocCommon_MoreInfo}" />
+        <Setter Property="AutomationProperties.HelpText" Value="{Binding Tag, RelativeSource={RelativeSource Self}}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ToggleButton}">
+                    <Grid Background="{DynamicResource Brush.Transparent}">
+                        <Border x:Name="Root"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="{DynamicResource Radius.Circular}"
+                                SnapsToDevicePixels="True"
+                                UseLayoutRounding="True">
+                            <Viewbox Width="{DynamicResource Space.14}"
+                                     Height="{DynamicResource Space.14}"
+                                     HorizontalAlignment="Center"
+                                     VerticalAlignment="Center"
+                                     Stretch="Uniform"
+                                     FlowDirection="LeftToRight">
+                                <Path Data="{StaticResource Icon.MoreInfo}"
+                                      Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type ToggleButton}}}"
+                                      Stretch="Uniform" />
+                            </Viewbox>
+                        </Border>
+
+                        <Popup x:Name="PART_InfoPopup"
+                               AllowsTransparency="True"
+                               Focusable="False"
+                               FlowDirection="{TemplateBinding FlowDirection}"
+                               IsOpen="{TemplateBinding IsChecked}"
+                               Placement="Bottom"
+                               PlacementTarget="{Binding ElementName=Root}"
+                               PopupAnimation="Fade"
+                               StaysOpen="False">
+                            <Border Margin="{DynamicResource Inset.6.All}"
+                                    MaxWidth="{DynamicResource Layout.ToolTip.MaxWidth}"
+                                    Padding="{DynamicResource Inset.12.10}"
+                                    Background="{DynamicResource ComboBoxPopupBackgroundBrush}"
+                                    BorderBrush="{DynamicResource ComboBoxPopupBorderBrush}"
+                                    BorderThickness="{DynamicResource Inset.1.All}"
+                                    CornerRadius="{DynamicResource Radius.Flyout}"
+                                    FlowDirection="{TemplateBinding FlowDirection}"
+                                    Language="{TemplateBinding Language}"
+                                    SnapsToDevicePixels="True"
+                                    UseLayoutRounding="True">
+                                <!-- No drop shadow: this app raises a surface with its fill and
+                                     its border, the way the combo box dropdown does. VerifyRepo
+                                     forbids that effect outright, because it renders in software. -->
+                                <TextBlock Text="{Binding Tag, RelativeSource={RelativeSource AncestorType={x:Type ToggleButton}}, Converter={StaticResource BidiTextConverter}, ConverterParameter=Mixed}"
+                                           MaxWidth="{DynamicResource Layout.ToolTip.TextMaxWidth}"
+                                           TextWrapping="Wrap"
+                                           TextTrimming="None"
+                                           LineHeight="{DynamicResource Font.LineHeight.ToolTip}"
+                                           Foreground="{DynamicResource Brush.Text.Primary}"
+                                           FontFamily="{DynamicResource FontFamily.Base}"
+                                           FontSize="{DynamicResource FontSize.Caption}"
+                                           FlowDirection="{TemplateBinding FlowDirection}"
+                                           Language="{TemplateBinding Language}"
+                                           TextAlignment="{DynamicResource App.DefaultTextAlignment}" />
+                            </Border>
+                        </Popup>
+                    </Grid>
+
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource Brush.HoverSurface}" />
+                            <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Primary}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Root" Property="Background" Value="{DynamicResource Brush.PressedSurface}" />
+                            <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Primary}" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter Property="Foreground" Value="{DynamicResource Brush.Accent.Text}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{DynamicResource Brush.Text.Disabled}" />
+                            <Setter Property="Cursor" Value="Arrow" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

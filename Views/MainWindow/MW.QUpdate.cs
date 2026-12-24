@@ -142,7 +142,7 @@ public partial class MainWindow
 
             if (_loggedExecutionSignatures.Add(queueSignature))
             {
-                string errorText = ArabicUi.ResolveDisplayString(item.Error);
+                string errorText = ArabicUi.EndReason(item.Error, "LocRowPhase_Failed");
                 AppendExecutionLog($"{row.FileName}: {errorText}");
             }
         }

@@ -142,6 +142,8 @@ public sealed class ExternalToolProcessRunner
             {
                 return new ExternalToolProcessResult(1, false, string.Empty, "Process did not start.");
             }
+
+            ExternalTools.ChildProcessJob.Attach(process);
         }
         catch (Exception ex) when (ex is ArgumentException
                                   or InvalidOperationException

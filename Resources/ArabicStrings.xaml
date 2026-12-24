@@ -1,4 +1,4 @@
-<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:sys="clr-namespace:System;assembly=System.Runtime">
 
@@ -89,10 +89,13 @@
     <sys:String x:Key="LocUi_PlaceholderDash">—</sys:String>
     <sys:String x:Key="LocUi_DropZone_Line1">اختر وضع العملية لعرض الملفات المدعومة.</sys:String>
     <sys:String x:Key="LocUi_DropZone_Line2">أفلت الملفات هنا أو استخدم أزرار الإضافة.</sys:String>
-    <sys:String x:Key="LocUi_DropZone_Convert">أضف ملفات أو اسحبها هنا للتحويل إلى CHD.&#x0A;الصيغ المدعومة:</sys:String>
+    <sys:String x:Key="LocUi_DropZone_Convert">أضف ملفات أو اسحبها هنا للتحويل إلى CHD.</sys:String>
+    <sys:String x:Key="LocUi_DropZone_ConvertNote">الصيغ المدعومة:</sys:String>
     <sys:String x:Key="LocUi_DropZone_ConvertFormats">ISO, CSO, ZSO, CUE/&#x2060;BIN, GDI, TOC, NRG, CCD, MDS, ECM, IMG/&#x2060;HDD, ZIP, 7Z, RAR</sys:String>
-    <sys:String x:Key="LocUi_DropZone_Extract">أضف ملفات CHD أو اسحبها هنا للاستخراج.&#x0A;تستخرج أقراص CD إلى CUE + BIN، وأقراص DVD إلى ISO.</sys:String>
-    <sys:String x:Key="LocUi_DropZone_Verify">أضف ملفات CHD أو اسحبها هنا للتحقق من سلامتها.&#x0A;يتم التحقق من الملف دون استخراج محتواه.</sys:String>
+    <sys:String x:Key="LocUi_DropZone_Extract">أضف ملفات CHD أو اسحبها هنا للاستخراج.</sys:String>
+    <sys:String x:Key="LocUi_DropZone_ExtractNote">تستخرج أقراص CD إلى CUE + BIN، وأقراص DVD إلى ISO.</sys:String>
+    <sys:String x:Key="LocUi_DropZone_Verify">أضف ملفات CHD أو اسحبها هنا للتحقق من سلامتها.</sys:String>
+    <sys:String x:Key="LocUi_DropZone_VerifyNote">يتم التحقق من الملف دون استخراج محتواه.</sys:String>
     <sys:String x:Key="LocUi_DropZone_ScanConvert">اختر مجلدا لفحص ملفات CUE / GDI / ISO والأرشيفات المدعومة جزئيا، ثم تحويل الصور الصالحة فقط إلى CHD.</sys:String>
     <sys:String x:Key="LocUi_DropZone_ScanExtract">اختر مجلدا لفحص ملفات CHD واستخراج الملفات المدعومة منها.</sys:String>
     <sys:String x:Key="LocUi_DropZone_ActionHint">أفلت الملفات هنا أو استخدم أزرار الإضافة.</sys:String>
@@ -184,6 +187,7 @@
 
     <sys:String x:Key="LocUi_Card_Input_Title">الإدخال</sys:String>
     <sys:String x:Key="LocUi_Card_Mode_Title">وضع التشغيل</sys:String>
+    <sys:String x:Key="LocUi_Mode_Help">تحويل: من ISO أو CUE أو GDI إلى CHD. يقبل كذلك ZIP و RAR و 7Z إذا كان بداخلها قرص واحد.&#x0A;استخراج: يعيد CHD إلى صيغته الأصلية. أقراص CD إلى CUE+BIN، و DVD إلى ISO، والأقراص الصلبة إلى IMG.&#x0A;فحص: يتأكد أن ملف CHD سليم وغير تالف.</sys:String>
     <sys:String x:Key="LocUi_Card_Actions_Title">المعالجة</sys:String>
     <sys:String x:Key="LocUi_Card_Tools_Title">الأدوات</sys:String>
     <sys:String x:Key="LocUi_Mode_Convert">تحويل إلى CHD</sys:String>
@@ -193,11 +197,6 @@
     <sys:String x:Key="LocUi_Mode_IncludeSubfolders_Tooltip">عند التفعيل، ستتم إضافة الملفات الموجودة داخل المجلدات الفرعية تلقائيا. يمكن تعديل هذا السلوك من الإعدادات المتقدمة.</sys:String>
     <sys:String x:Key="LocUi_Mode_ScanConvert">وضع التوافق القديم: فحص ثم تحويل</sys:String>
     <sys:String x:Key="LocUi_Mode_ScanExtract">وضع التوافق القديم: فحص ثم استخراج</sys:String>
-    <sys:String x:Key="LocUi_Mode_Convert_Tooltip">يقبل ملفات ISO/CUE/GDI مباشرة. كما يدعم الأرشيفات (ZIP/RAR/7Z) في حال احتوت على صورة قرص واحدة قابلة للتحويل.</sys:String>
-    <sys:String x:Key="LocUi_Mode_Extract_Tooltip">يستخرج ملف CHD حسب نوعه: أقراص CD إلى (CUE+BIN)، أقراص DVD إلى ISO، والأقراص الصلبة إلى IMG. يتم استخراج ملفات RAW فقط في الحالات الآمنة.</sys:String>
-    <sys:String x:Key="LocUi_Mode_Verify_Tooltip">يقبل ملفات CHD ويتحقق من سلامتها ومطابقتها للمعايير.</sys:String>
-    <sys:String x:Key="LocUi_Mode_ScanConvert_Tooltip">وضع توافق قديم؛ استخدم خيار تضمين المجلدات الفرعية مع عملية التحويل الأساسية.</sys:String>
-    <sys:String x:Key="LocUi_Mode_ScanExtract_Tooltip">وضع توافق قديم؛ استخدم خيار تضمين المجلدات الفرعية مع عملية الاستخراج الأساسية.</sys:String>
     <sys:String x:Key="LocUi_Footer_ChdNotConvertible">لا يمكن تحويل ملف CHD إلى CHD. اختر التحقق أو الاستخراج.</sys:String>
     <sys:String x:Key="LocUi_Tool_RemoveCompleted">إزالة المهام المكتملة</sys:String>
     <sys:String x:Key="LocUi_Tool_OpenSource">فتح مجلد المصدر</sys:String>
@@ -287,9 +286,7 @@
     <sys:String x:Key="LocFooter_StoppedByUser">تم إيقاف المعالجة</sys:String>
     <sys:String x:Key="LocFooterFmt_QueuedReady">{0} / {1}</sys:String>
     <sys:String x:Key="LocFooterFmt_Processing">المهمة {0} من {1} — {2}</sys:String>
-    <sys:String x:Key="LocFooterFmt_Completed">اكتملت المعالجة — نجاح: {0} • فشل: {1} • تخطي: {2}</sys:String>
-    <sys:String x:Key="LocFooterFmt_CompletedWithErrors">اكتملت المعالجة مع أخطاء — نجاح: {0} • فشل: {1} • تخطي: {2}</sys:String>
-    <sys:String x:Key="LocFooterFmt_Failed">فشل المعالجة — نجاح: {0} • فشل: {1} • تخطي: {2}</sys:String>
+    <sys:String x:Key="LocFooterFmt_Completed">نجاح: {0} • فشل: {1} • تخطي: {2}</sys:String>
 
     <sys:String x:Key="LocFmt_FooterQueueStats">انتظار: {0} • تشغيل: {1} • مكتمل: {2} • فشل: {3} • تخطي: {4}</sys:String>
     <sys:String x:Key="LocFmt_ToolbarQueueStats">المهام: {0} • انتظار: {1} • تشغيل: {2} • مكتمل: {3} • فشل: {4} • تخطي: {5}</sys:String>
@@ -506,6 +503,7 @@
     <sys:String x:Key="LocChdVerify_Invalid">فشل التحقق من ملف CHD.</sys:String>
     <sys:String x:Key="LocChdVerify_ToolStartFailed">تعذر تشغيل أداة chdman.</sys:String>
     <sys:String x:Key="LocChdVerify_ToolExecutionFailed">تعذر تنفيذ عملية التحقق.</sys:String>
+    <sys:String x:Key="LocChdVerify_Stalled">لم يكتمل الفحص: توقفت أداة chdman عن التقدم فأنهاها التطبيق. قد يكون الملف تالفا، لكن هذا غير مؤكد. بقي الملف المصدر كما هو.</sys:String>
     <sys:String x:Key="LocChdVerify_InvalidInputPath">مسار ملف CHD غير صالح.</sys:String>
     <sys:String x:Key="LocChdVerify_InputFileNotFound">تعذر العثور على ملف CHD.</sys:String>
     <sys:String x:Key="LocChdVerify_UnsupportedFileType">نوع الملف غير مدعوم للتحقق.</sys:String>
@@ -560,12 +558,12 @@
     <sys:String x:Key="LocRunSummary_Cancelled">{0} ألغي</sys:String>
     <sys:String x:Key="LocRunSummary_Saved">وفرت {0}</sys:String>
     <sys:String x:Key="LocRunSummary_Time">استغرقت {0}</sys:String>
-    <sys:String x:Key="LocRunSummary_Separator">·</sys:String>
+    <sys:String x:Key="LocRunSummary_Separator">&#x200F;·</sys:String>
     <sys:String x:Key="LocRunSummary_Details">التفاصيل</sys:String>
     <sys:String x:Key="LocRunSummary_Close">إغلاق ملخص المعالجة</sys:String>
     <sys:String x:Key="LocRecompress_Title">إعادة ضغط ملفات CHD</sys:String>
     <sys:String x:Key="LocRecompress_ToolsTitle">أدوات</sys:String>
-    <sys:String x:Key="LocRecompress_Intro">يصغر ملفات CHD الموجودة بضغط أقوى. البيانات داخلها لا تتغير: كل ملف جديد يتحقق منه ويطابق مع الأصل قبل حفظه، ولا يحفظ إلا إذا وفر واحدا بالمئة على الأقل.</sys:String>
+    <sys:String x:Key="LocRecompress_Intro">يصغر ملفات CHD الموجودة بضغط أقوى. البيانات داخلها لا تتغير: كل ملف جديد يتحقق منه ويطابق مع الأصل قبل حفظه.</sys:String>
     <sys:String x:Key="LocRecompress_AddFiles">إضافة ملفات CHD</sys:String>
     <sys:String x:Key="LocRecompress_AddFolder">إضافة مجلد</sys:String>
     <sys:String x:Key="LocRecompress_Clear">مسح القائمة</sys:String>
@@ -576,12 +574,10 @@
     <sys:String x:Key="LocRecompress_PresetFast">سريع: zstd وتحميل أسرع</sys:String>
     <sys:String x:Key="LocRecompress_PresetDefault">الافتراضي في chdman</sys:String>
     <sys:String x:Key="LocRecompress_Replace">استبدال الملفات الأصلية</sys:String>
-    <sys:String x:Key="LocRecompress_ReplaceDesc">بعد التحقق من الملف الجديد ومطابقته للأصل وكونه أصغر، يحل محل الأصل. عند إيقاف هذا الخيار تحفظ الملفات الجديدة في المجلد أدناه ولا يستبدل أي ملف.</sys:String>
+    <sys:String x:Key="LocRecompress_ReplaceDesc">يستبدل الملف الأصلي فقط إذا كان الجديد سليما ووفر 1% على الأقل. لو أوقفته، تحفظ الملفات الجديدة في المجلد أدناه ولا يحذف شيء.</sys:String>
     <sys:String x:Key="LocRecompress_OutputFolder">حفظ الملفات الجديدة في</sys:String>
     <sys:String x:Key="LocRecompress_Start">ابدأ</sys:String>
     <sys:String x:Key="LocRecompress_Stop">إيقاف</sys:String>
-    <sys:String x:Key="LocRecompress_Waiting">بالانتظار</sys:String>
-    <sys:String x:Key="LocRecompress_Working">جار إعادة الضغط والتحقق…</sys:String>
     <sys:String x:Key="LocRecompress_Summary">{0} من {1} ملف أصبحت أصغر · وفرت {2}</sys:String>
     <sys:String x:Key="LocRecompress_SummaryFailed">{0} فشل</sys:String>
     <sys:String x:Key="LocRecompress_PickSourceFolder">اختر مجلدا فيه ملفات CHD</sys:String>
@@ -590,14 +586,49 @@
     <sys:String x:Key="LocRecompress_Failed">فشلت العملية. لم يتغير الملف الأصلي؛ راجع السجل.</sys:String>
     <sys:String x:Key="LocRecompress_NotChd">ليس ملف CHD قابلا للقراءة.</sys:String>
     <sys:String x:Key="LocRecompress_UnknownMedia">نوع CHD غير معروف؛ لم يتغير الملف.</sys:String>
-    <sys:String x:Key="LocRecompress_SameFolder">اختر مجلدا آخر، أو فعل استبدال الملفات الأصلية.</sys:String>
-    <sys:String x:Key="LocRecompress_Exists">تم التخطي: يوجد ملف بالاسم نفسه في مجلد الحفظ.</sys:String>
+    <sys:String x:Key="LocRecompress_Exists">يوجد ملف بالاسم نفسه في مجلد الحفظ.</sys:String>
     <sys:String x:Key="LocRecompress_VerifyFailed">فشل التحقق من الملف الجديد فحذف. لم يتغير الملف الأصلي.</sys:String>
+    <sys:String x:Key="LocRecompress_VerifyStalled">لم يكتمل فحص الملف الجديد لأن أداة chdman توقفت عن التقدم، فحذف. لم يتغير الملف الأصلي.</sys:String>
     <sys:String x:Key="LocRecompress_HashMismatch">الملف الجديد لا يطابق الأصل فحذف. لم يتغير الملف الأصلي.</sys:String>
-    <sys:String x:Key="LocRecompress_NoGain">التوفير أقل من واحد بالمئة بهذا الإعداد. بقي الأصل كما هو.</sys:String>
+    <sys:String x:Key="LocRecompress_NoGain">التوفير أقل من واحد بالمئة بهذا الإعداد. حذف الملف الجديد وبقي الأصل.</sys:String>
     <sys:String x:Key="LocRecompress_Saved">حفظت نسخة أصغر بعد التحقق منها.</sys:String>
     <sys:String x:Key="LocRecompress_Replaced">استبدل بنسخة أصغر بعد التحقق منها.</sys:String>
     <sys:String x:Key="LocRecompress_Cancelled">تم الإيقاف. لم يتغير الملف الأصلي.</sys:String>
+    <sys:String x:Key="LocRecompress_KeptLarger">حفظ بعد التحقق منه كما اخترت، مع أنه ليس أصغر من الأصل.</sys:String>
+    <sys:String x:Key="LocRecompress_KeptBelowMinimum">حفظ بعد التحقق منه كما اخترت، مع أن التوفير أقل من واحد بالمئة.</sys:String>
+    <sys:String x:Key="LocRecompress_DiskFull">امتلأ قرص الحفظ. لم يتغير الملف الأصلي.</sys:String>
+    <sys:String x:Key="LocRecompress_BadFolder">لا يمكن حفظ الملفات الجديدة في هذا المجلد. اختر مجلدا آخر.</sys:String>
+    <sys:String x:Key="LocRecompress_State_Waiting">بالانتظار</sys:String>
+    <sys:String x:Key="LocRecompress_State_Working">قيد التنفيذ</sys:String>
+    <sys:String x:Key="LocRecompress_State_Saved">اكتمل</sys:String>
+    <sys:String x:Key="LocRecompress_State_Replaced">تم الاستبدال</sys:String>
+    <sys:String x:Key="LocRecompress_State_Kept">تم الاحتفاظ به</sys:String>
+    <sys:String x:Key="LocRecompress_State_Skipped">تم التخطي</sys:String>
+    <sys:String x:Key="LocRecompress_State_Failed">فشل</sys:String>
+    <sys:String x:Key="LocRecompress_State_Stopped">تم الإيقاف</sys:String>
+    <sys:String x:Key="LocRecompress_Stage_Reading">قراءة الملف الأصلي</sys:String>
+    <sys:String x:Key="LocRecompress_Stage_Compressing">الخطوة 1 من 2: الضغط</sys:String>
+    <sys:String x:Key="LocRecompress_Stage_Verifying">الخطوة 2 من 2: التحقق</sys:String>
+    <sys:String x:Key="LocRecompress_Stage_Comparing">المقارنة بالأصل</sys:String>
+    <sys:String x:Key="LocRecompress_Stage_Saving">الحفظ</sys:String>
+    <sys:String x:Key="LocRecompress_Original">الأصلي {0}</sys:String>
+    <sys:String x:Key="LocRecompress_New">الناتج {0}</sys:String>
+    <sys:String x:Key="LocRecompress_SavedAmount">التوفير {0}&#x200F; ({1})</sys:String>
+    <sys:String x:Key="LocRecompress_LargerAmount">أكبر بمقدار {0}&#x200F; ({1})</sys:String>
+    <sys:String x:Key="LocRecompress_SameSize">الحجم نفسه</sys:String>
+    <sys:String x:Key="LocRecompress_Time">المدة {0}</sys:String>
+    <sys:String x:Key="LocRecompress_Integrity_VerifyFailed">سلامة البيانات: فشل التحقق</sys:String>
+    <sys:String x:Key="LocRecompress_Integrity_Mismatch">سلامة البيانات: لا تطابق الأصل</sys:String>
+    <sys:String x:Key="LocRecompress_Integrity_Matched">سلامة البيانات: تم التحقق منها وهي مطابقة للأصل</sys:String>
+    <sys:String x:Key="LocRecompress_Integrity_Verified">سلامة البيانات: تم التحقق منها. لا يحتوي الأصل على بصمة للمقارنة</sys:String>
+    <sys:String x:Key="LocRecompress_OutputFile">الملف الناتج</sys:String>
+    <sys:String x:Key="LocRecompress_SameFolderHint">في مجلد الملف الأصلي تضاف (Recompressed) إلى آخر الاسم الجديد.</sys:String>
+    <sys:String x:Key="LocRecompress_KeepBelow">الاحتفاظ بالملف الجديد حتى لو وفر أقل من واحد بالمئة</sys:String>
+    <sys:String x:Key="LocRecompress_KeepBelowDesc">يحفظ الملف الجديد حتى لو لم يوفر مساحة. لا يمس الملف الأصلي.</sys:String>
+    <sys:String x:Key="LocRecompress_SummaryKept">{0} محفوظ بتوفير أقل من واحد بالمئة</sys:String>
+    <sys:String x:Key="LocRecompress_SummarySkipped">{0} تم تخطيه</sys:String>
+    <sys:String x:Key="LocRecompress_SummaryStopped">{0} تم إيقافه</sys:String>
+    <sys:String x:Key="LocRecompress_RunPosition">الملف {0} من {1}</sys:String>
     <sys:String x:Key="LocXbox_SectionTitle">Xbox</sys:String>
     <sys:String x:Key="LocXbox_Open">تحويل ألعاب Xbox</sys:String>
     <sys:String x:Key="LocXbox_Title">تحويل ألعاب Xbox و &#x200E;Xbox&#x200E; &#x200E;360&#x200E;</sys:String>
@@ -641,7 +672,7 @@
     <sys:String x:Key="LocAdv_TargetEmulatorNoZstdLabel">RetroArch والمحاكيات القديمة</sys:String>
     <sys:String x:Key="LocAdv_TargetEmulatorNoZstdDescription">يستبعد zstd من الضغط: يصبح «سريع» و«متوازن» ضغطا أقصى. بعض المحاكيات ونوى RetroArch القديمة، مثل Beetle PSX، لا تقرأ ملفات CHD المضغوطة بـ zstd.</sys:String>
     <sys:String x:Key="LocAfterRun_Label">عند انتهاء القائمة</sys:String>
-    <sys:String x:Key="LocAfterRun_Tip">ما يفعله الجهاز عند انتهاء هذه المعالجة. يطبق على هذه المرة فقط، ولا يحدث شيء إذا أوقفت المعالجة.</sys:String>
+    <sys:String x:Key="LocAfterRun_Tip">ما يفعله الجهاز بعد انتهاء المعالجة. لهذه المرة فقط، ولا ينفذ إذا أوقفتها.</sys:String>
     <sys:String x:Key="LocAfterRun_None">بعد الانتهاء: لا شيء</sys:String>
     <sys:String x:Key="LocAfterRun_Sleep">بعد الانتهاء: سكون</sys:String>
     <sys:String x:Key="LocAfterRun_Shutdown">بعد الانتهاء: إيقاف التشغيل</sys:String>
@@ -699,31 +730,17 @@
     <sys:String x:Key="LocRedumpV2_NormalizeChd">قراءة بيانات القرص من ملف CHD...</sys:String>
     <sys:String x:Key="LocRedumpV2_NormalizeArchive">استخراج بيانات الأرشيف للفحص...</sys:String>
     <sys:String x:Key="LocRedumpV2_NormalizeDolphinUnavailable">هذه الصيغة تحتاج تطبيعا مؤقتا إلى ISO/GCM، لكن أداة التطبيع غير متاحة حاليا.</sys:String>
-    <sys:String x:Key="LocRedumpV2_Ps3JbIrdOnly">مجلد PS3 JB لا يتحول إلى Redump ISO؛ هذا مسار IRD فقط.</sys:String>
+    <sys:String x:Key="LocRedumpV2_Ps3JbIrdOnly">مجلد PS&#x200E;3&#x200E; JB لا يتحول إلى Redump ISO؛ هذا مسار IRD فقط.</sys:String>
     <sys:String x:Key="LocRedumpV2_Ps3DecryptedNotOriginal">نسخة PS3 مفكوكة التشفير. استخدم ملف IRD للتحقق من المحتوى.</sys:String>
     <sys:String x:Key="LocRedumpV2_SpecializedPlatform">طابق الملف سجلا في Redump لمنصة {0}، لكن لا يفترض التطابق مع Redump لهذه المنصة أو نوع القرص دون مسار تحقق مخصص، لذلك لا يعرض كملف موثق.</sys:String>
     <sys:String x:Key="LocRedumpV2_MediaSystemMismatch">سجل Redump المطابق ({0}) لا يتوافق مع بنية هذا القرص ({1})، لذلك لا تقبل المطابقة كتحقق.</sys:String>
-    <sys:String x:Key="LocRedumpV2_ProofIncomplete">هذه ليست مطابقة كاملة مع Redump. يجب أن تكون جميع مسارات القرص موجودة وأن تتطابق في الحجم وMD5 وSHA-1 وCRC32 (تطابق {0} من أصل {1}).</sys:String>
+    <sys:String x:Key="LocRedumpV2_ProofIncomplete">هذه ليست مطابقة كاملة مع Redump. يجب أن تكون جميع مسارات القرص موجودة وأن تتطابق في الحجم وMD5 وSHA-&#x200E;1&#x200E; وCRC32 (تطابق {0} من أصل {1}).</sys:String>
     <sys:String x:Key="LocRedumpV2_StatusVerifiedFastPath">مطابق عبر بصمة بيانات CHD</sys:String>
-    <sys:String x:Key="LocRedumpV2_DetailFastPath">تمت المطابقة من قيمة SHA-1 لبيانات CHD الخام وحجمها المنطقي دون استخراجها. لا يستخدم هذا الفحص إلا للمنصات التي ثبتت صحته عليها بأقراص حقيقية.</sys:String>
+    <sys:String x:Key="LocRedumpV2_DetailFastPath">تمت المطابقة من قيمة SHA-&#x200E;1&#x200E; لبيانات CHD الخام وحجمها المنطقي دون استخراجها. لا يستخدم هذا الفحص إلا للمنصات التي ثبتت صحته عليها بأقراص حقيقية.</sys:String>
     <sys:String x:Key="LocDeepHash_TipNoHashableFiles">لا توجد ملفات قابلة للفحص.</sys:String>
-    <sys:String x:Key="LocDeepHash_TipHashFilesHeader">الملفات التي تم فحصها:</sys:String>
-    <sys:String x:Key="LocDeepHash_TipTotalFiles">إجمالي الملفات: {0:N0}</sys:String>
-    <sys:String x:Key="LocDeepHash_TipTotalSize">إجمالي الحجم: {0}</sys:String>
-    <sys:String x:Key="LocDeepHash_TipFileSize">الحجم: {0}</sys:String>
-    <sys:String x:Key="LocDeepHash_TipHitResultsHeader">نتائج المطابقة:</sys:String>
-    <sys:String x:Key="LocDeepHash_TipPlatform">المنصة: {0}</sys:String>
-    <sys:String x:Key="LocDeepHash_TipStandardName">الاسم القياسي: {0}</sys:String>
-    <sys:String x:Key="LocDeepHash_TipRecordName">اسم السجل: {0}</sys:String>
-    <sys:String x:Key="LocDeepHash_TipMatchSource">طريقة التحقق: {0}</sys:String>
-    <sys:String x:Key="LocDeepHash_TipCrc">CRC: {0}</sys:String>
-    <sys:String x:Key="LocDeepHash_TipRegion">المنطقة: {0}</sys:String>
-    <sys:String x:Key="LocDeepHash_TipVersion">الإصدار: {0}</sys:String>
     <sys:String x:Key="LocDeepHash_MissingOutsideDescriptorFolder">{0} خارج مجلد ملف الوصف</sys:String>
     <sys:String x:Key="LocDeepHash_DescriptorMissingPaths">ملف الوصف يشير إلى مسارات مفقودة:&#x0a;{0}&#x0a;&#x0a;{1}</sys:String>
 
-    <sys:String x:Key="LocDeepHash_ByteCount">{0:N0} {1}</sys:String>
-    <sys:String x:Key="LocDeepHash_ByteSize">{0:0.##} {1} ({2:N0} {3})</sys:String>
     <sys:String x:Key="LocValue_Unavailable">غير متوفر</sys:String>
     <sys:String x:Key="LocUnit_Byte">بايت</sys:String>
     <sys:String x:Key="LocWorkflow_ArchiveStageRequestedButInputIsNotArchive">تم طلب تجهيز أرشيف، لكن الملف المحدد ليس أرشيفا.</sys:String>
@@ -760,11 +777,11 @@
     <sys:String x:Key="LocWorkflow_CcdStagingFailed">تعذر تجهيز ملف ‎.img‎ الخاص بـ CloneCD في المجلد المؤقت. تحقق من المساحة الفارغة في قرص النظام ومن إمكانية قراءة الصورة.</sys:String>
     <sys:String x:Key="LocWorkflow_GdRomCueStagingFailed">تعذر تجهيز مسارات قرص Dreamcast في المجلد المؤقت. تأكد من المساحة الفارغة في قرص النظام وأن الملفات قابلة للقراءة.</sys:String>
     <sys:String x:Key="LocWorkflow_CcdImageNotAligned">حجم ملف ‎.img‎ الخاص بـ CloneCD ليس من مضاعفات 2352 بايت، لذلك فالصورة ناقصة أو ليست صورة قرص CD خاما.</sys:String>
-    <sys:String x:Key="LocWorkflow_StatusCreateMds">تم التعرف على صورة Alcohol 120% ‏(‎.mds‎). سينشأ ملف CUE مؤقت ويحول القرص باستخدام createcd. لن تحفظ بيانات القناة الفرعية إن وجدت في ملف ‎.mdf‎.</sys:String>
-    <sys:String x:Key="LocWorkflow_StatusCreateMdsDvd">تم التعرف على صورة DVD من Alcohol 120% ‏(‎.mds‎). سيحول ملف ‎.mdf‎ باستخدام createdvd.</sys:String>
-    <sys:String x:Key="LocWorkflow_MdsInvalid">تعذرت قراءة ملف ‎.mds‎ الخاص بـ Alcohol 120%، أو أنه يصف ترتيب مسارات لا يمكن تحويله بأمان.</sys:String>
-    <sys:String x:Key="LocWorkflow_MdsUnsupportedVersion">إصدار ملف ‎.mds‎ هذا غير مدعوم. تدعم ملفات MDS من الإصدار 1 فقط، أما MDS 2 وMDX فلا.</sys:String>
-    <sys:String x:Key="LocWorkflow_MdsMultiSession">تحتوي صورة Alcohol 120% هذه على أكثر من جلسة. لا تحول الأقراص متعددة الجلسات تجنبا لفقدان إحدى الجلسات.</sys:String>
+    <sys:String x:Key="LocWorkflow_StatusCreateMds">تم التعرف على صورة Alcohol &#x200E;120&#x200E;% ‏(‎.mds‎). سينشأ ملف CUE مؤقت ويحول القرص باستخدام createcd. لن تحفظ بيانات القناة الفرعية إن وجدت في ملف ‎.mdf‎.</sys:String>
+    <sys:String x:Key="LocWorkflow_StatusCreateMdsDvd">تم التعرف على صورة DVD من Alcohol &#x200E;120&#x200E;% ‏(‎.mds‎). سيحول ملف ‎.mdf‎ باستخدام createdvd.</sys:String>
+    <sys:String x:Key="LocWorkflow_MdsInvalid">تعذرت قراءة ملف ‎.mds‎ الخاص بـ Alcohol &#x200E;120&#x200E;%، أو أنه يصف ترتيب مسارات لا يمكن تحويله بأمان.</sys:String>
+    <sys:String x:Key="LocWorkflow_MdsUnsupportedVersion">إصدار ملف ‎.mds‎ هذا غير مدعوم. تدعم ملفات MDS من الإصدار 1 فقط، أما MDS &#x200E;2&#x200E; وMDX فلا.</sys:String>
+    <sys:String x:Key="LocWorkflow_MdsMultiSession">تحتوي صورة Alcohol &#x200E;120&#x200E;% هذه على أكثر من جلسة. لا تحول الأقراص متعددة الجلسات تجنبا لفقدان إحدى الجلسات.</sys:String>
     <sys:String x:Key="LocWorkflow_MdsImageMissing">لم يعثر على ملف ‎.mdf‎ الخاص بملف ‎.mds‎ هذا في نفس المجلد.</sys:String>
     <sys:String x:Key="LocWorkflow_MdsImageSizeMismatch">حجم ملف ‎.mdf‎ لا يطابق ما يصفه ملف ‎.mds‎، لذلك فالصورة ناقصة أو مقسمة إلى عدة ملفات.</sys:String>
     <sys:String x:Key="LocWorkflow_MdsStagingFailed">تعذر تجهيز ملف ‎.mdf‎ في المجلد المؤقت. تحقق من المساحة الفارغة في قرص النظام ومن إمكانية قراءة الصورة.</sys:String>
@@ -786,7 +803,7 @@
     <sys:String x:Key="LocWorkflow_CsoTempSpaceInsufficient">مساحة القرص المؤقت غير كافية لفك CSO إلى ISO مؤقت.</sys:String>
     <sys:String x:Key="LocWorkflow_CsoUnsupported">ملف CSO غير مدعوم حاليا. يدعم مسار العمل في التطبيق ملفات CSO v1 فقط في هذا الإصدار.</sys:String>
     <sys:String x:Key="LocWorkflow_PreparingZsoToIso">جار فك ZSO إلى ISO مؤقت قبل تحويل CHD.</sys:String>
-    <sys:String x:Key="LocWorkflow_ZsoToolTooOld">يحتاج فك ZSO إلى CsoKit 0.6.4 أو أحدث. حدث CsoKit أو أزل المسار الخارجي من الخيارات لاستخدام النسخة المرفقة.</sys:String>
+    <sys:String x:Key="LocWorkflow_ZsoToolTooOld">يحتاج فك ZSO إلى CsoKit &#x200E;0.6.4&#x200E; أو أحدث. حدث CsoKit أو أزل المسار الخارجي من الخيارات لاستخدام النسخة المرفقة.</sys:String>
     <sys:String x:Key="LocWorkflow_ZsoPreparationFailed">تعذر فك ZSO إلى ISO مؤقت، وقد يكون الملف تالفا أو ناقصا. لم يبدأ تحويل CHD.</sys:String>
     <sys:String x:Key="LocWorkflow_ZsoPreparationCancelled">ألغي فك ZSO قبل بدء تحويل CHD.</sys:String>
     <sys:String x:Key="LocWorkflow_ZsoPrepared">تم تجهيز ISO مؤقت من ZSO، وسيبدأ تحويل CHD.</sys:String>
@@ -813,7 +830,7 @@
     <sys:String x:Key="LocVerify_Match">تطابق الملف مع قاعدة التحقق المستوردة.</sys:String>
     <sys:String x:Key="LocVerify_Mismatch">لا تتطابق بصمات الملف مع قاعدة التحقق المستوردة.</sys:String>
     <sys:String x:Key="LocVerify_NoDatabaseImported">لا توجد قاعدة تحقق مستوردة. ستعرض البصمات فقط بدون مطابقة.</sys:String>
-    <sys:String x:Key="LocVerify_Md5Sha1LegacyWarning">MD5 وSHA-1 مفيدان للمطابقة مع القواعد القديمة، لكن لا يفضل الاعتماد عليهما وحدهما كدليل أمان.</sys:String>
+    <sys:String x:Key="LocVerify_Md5Sha1LegacyWarning">MD5 وSHA-&#x200E;1&#x200E; مفيدان للمطابقة مع القواعد القديمة، لكن لا يفضل الاعتماد عليهما وحدهما كدليل أمان.</sys:String>
     <sys:String x:Key="LocVerify_MultiTrackRequiresTrackHashes">الأقراص متعددة المسارات تحتاج تحققا لكل مسار. ملف CUE وحده ليس بيانات اللعبة.</sys:String>
     <sys:String x:Key="LocVerify_ChdHashNotOriginalDumpHash">بصمة ملف CHD لا تطابق عادة بصمة dump الأصلي لأن CHD حاوية مضغوطة.</sys:String>
     <sys:String x:Key="LocVerify_BiosNotProvided">لا يوفر البرنامج ملفات BIOS. يمكن فقط التحقق من ملفات يملكها المستخدم عبر قواعد محلية.</sys:String>
@@ -826,7 +843,7 @@
     <sys:String x:Key="LocChdProfile_Ps2CdLabel">Sony PlayStation 2 CD</sys:String>
     <sys:String x:Key="LocChdProfile_Ps2CdDescription">إصدارات PS2 التي تأتي على CD. يستخدم createcd.</sys:String>
     <sys:String x:Key="LocChdProfile_Ps2DvdLabel">Sony PlayStation 2 DVD</sys:String>
-    <sys:String x:Key="LocChdProfile_Ps2DvdDescription">صور ISO الخاصة بأقراص PS2 DVD. يستخدم createdvd.</sys:String>
+    <sys:String x:Key="LocChdProfile_Ps2DvdDescription">صور ISO الخاصة بأقراص PS&#x200E;2&#x200E; DVD. يستخدم createdvd.</sys:String>
     <sys:String x:Key="LocChdProfile_PspLabel">Sony PlayStation Portable</sys:String>
     <sys:String x:Key="LocChdProfile_PspDescription">صور PSP ISO تستخدم createdvd. ملفات CSO تحتاج فكا إلى ISO قبل التحويل.</sys:String>
     <sys:String x:Key="LocChdProfile_SaturnLabel">Sega Saturn</sys:String>
@@ -959,7 +976,7 @@
     <sys:String x:Key="LocPlatformDetect_CdiExtension">امتداد CDI شائع مع نسخ Dreamcast المعدلة أو المضغوطة.</sys:String>
     <sys:String x:Key="LocPlatformDetect_CsoExtension">امتداد CSO يرتبط عادة بألعاب PSP المضغوطة.</sys:String>
     <sys:String x:Key="LocPlatformDetect_ChdContainerOnly">امتداد CHD يحدد الحاوية فقط ولا يحدد منصة التشغيل.</sys:String>
-    <sys:String x:Key="LocPlatformDetect_CueSbi">وجود ملف SBI مطابق مع CUE مؤشر قوي على PlayStation 1.</sys:String>
+    <sys:String x:Key="LocPlatformDetect_CueSbi">وجود ملف SBI مطابق مع CUE مؤشر قوي على PlayStation &#x200E;1&#x200E;.</sys:String>
     <sys:String x:Key="LocPlatformDetect_CueMultiTrackPathHint">ملف CUE متعدد المسارات، مع مؤشرات في الاسم أو المسار.</sys:String>
     <sys:String x:Key="LocPlatformDetect_CueMultiTrackAmbiguous">ملف CUE متعدد المسارات أو BIN، وهذا شائع في PS1 وSaturn.</sys:String>
     <sys:String x:Key="LocPlatformDetect_XboxDefaultXbe">وجود ملف default.xbe داخل ISO مؤشر قوي على منصة Xbox الأصلية.</sys:String>
@@ -972,7 +989,7 @@
 
     <sys:String x:Key="LocDiscProbe_SystemCnfPs2Boot2">تم العثور على BOOT2 داخل ملف SYSTEM.CNF.</sys:String>
     <sys:String x:Key="LocDiscProbe_SystemCnfPs1Hint">تم العثور على مؤشرات PlayStation داخل ملف SYSTEM.CNF.</sys:String>
-    <sys:String x:Key="LocDiscProbe_Ps3BluRayStructure">تم العثور على بنية PlayStation 3 / Blu-ray داخل صورة القرص.</sys:String>
+    <sys:String x:Key="LocDiscProbe_Ps3BluRayStructure">تم العثور على بنية PlayStation &#x200E;3&#x200E; / Blu-ray داخل صورة القرص.</sys:String>
 
     <sys:String x:Key="LocRedumpSync_DownloadStart">بدء تنزيل قاعدة بيانات Redump.</sys:String>
     <sys:String x:Key="LocRedumpSync_DownloadProgress">جار التنزيل: {0:0}%</sys:String>
@@ -1014,10 +1031,10 @@
     <sys:String x:Key="LocRuntimeTools_BundledToolUnsafe">مسار أداة chdman المرفقة ليس المسار الآمن المتوقع داخل مجلد التطبيق.</sys:String>
     <sys:String x:Key="LocRuntimeTools_BundledToolMissing">تعذر العثور على أداة chdman المرفقة.</sys:String>
     <sys:String x:Key="LocRuntimeTools_BundledToolInvalid">أداة chdman المرفقة غير صالحة أو تم تعديلها.</sys:String>
-    <sys:String x:Key="LocRuntimeTools_UnsupportedCpu">هذا المعالج لا يدعم مجموعة تعليمات x86-64-v2 المطلوبة لتشغيل chdman 0.289.</sys:String>
+    <sys:String x:Key="LocRuntimeTools_UnsupportedCpu">هذا المعالج لا يدعم مجموعة تعليمات x&#x200E;86&#x200E;-&#x200E;64&#x200E;-v&#x200E;2&#x200E; المطلوبة لتشغيل chdman &#x200E;0.289&#x200E;.</sys:String>
 
     <sys:String x:Key="LocArchive_NoChdFile">لم يتم العثور على ملف CHD داخل الأرشيف.</sys:String>
-    <sys:String x:Key="LocArchive_SevenZipUnavailable">تعذر العثور على أداة 7-Zip الضرورية.</sys:String>
+    <sys:String x:Key="LocArchive_SevenZipUnavailable">تعذر العثور على أداة &#x200E;7&#x200E;-Zip الضرورية.</sys:String>
     <sys:String x:Key="LocOperation_Cancelled">تم إلغاء العملية.</sys:String>
     <sys:String x:Key="LocArchive_PasswordRequired">هذا الأرشيف محمي بكلمة مرور.</sys:String>
     <sys:String x:Key="LocArchive_SelectiveExtractFailed">تعذر استخراج الملفات المطلوبة من الأرشيف.</sys:String>
@@ -1032,14 +1049,14 @@
     <sys:String x:Key="LocArchive_InvalidArchivePath">مسار الأرشيف غير صالح.</sys:String>
     <sys:String x:Key="LocArchive_InvalidDestinationPath">مسار مجلد الاستخراج غير صالح.</sys:String>
     <sys:String x:Key="LocArchive_FileNotFound">تعذر العثور على ملف الأرشيف.</sys:String>
-    <sys:String x:Key="LocArchive_SevenZipExecutablePathRequired">لم يتم تحديد مسار أداة 7-Zip.</sys:String>
-    <sys:String x:Key="LocArchive_SevenZipExecutablePathInvalid">مسار أداة 7-Zip غير صالح.</sys:String>
-    <sys:String x:Key="LocArchive_SevenZipExecutableNotFound">تعذر العثور على ملف أداة 7-Zip في المسار المحدد.</sys:String>
-    <sys:String x:Key="LocArchive_SevenZipProcessStartFailed">تعذر بدء عملية 7-Zip.</sys:String>
+    <sys:String x:Key="LocArchive_SevenZipExecutablePathRequired">لم يتم تحديد مسار أداة &#x200E;7&#x200E;-Zip.</sys:String>
+    <sys:String x:Key="LocArchive_SevenZipExecutablePathInvalid">مسار أداة &#x200E;7&#x200E;-Zip غير صالح.</sys:String>
+    <sys:String x:Key="LocArchive_SevenZipExecutableNotFound">تعذر العثور على ملف أداة &#x200E;7&#x200E;-Zip في المسار المحدد.</sys:String>
+    <sys:String x:Key="LocArchive_SevenZipProcessStartFailed">تعذر بدء عملية &#x200E;7&#x200E;-Zip.</sys:String>
     <sys:String x:Key="LocArchive_ResourceLimitExceeded">تم إيقاف الأرشيف لأنه تجاوز الحد الآمن لعدد العناصر أو المخرجات أو الحجم المستخرج أو مساحة القرص.</sys:String>
 
-    <sys:String x:Key="LocArchive_SevenZipToolFound">تم العثور على أداة 7-Zip.</sys:String>
-    <sys:String x:Key="LocArchive_SevenZipToolMissing">تعذر العثور على أداة 7-Zip.</sys:String>
+    <sys:String x:Key="LocArchive_SevenZipToolFound">تم العثور على أداة &#x200E;7&#x200E;-Zip.</sys:String>
+    <sys:String x:Key="LocArchive_SevenZipToolMissing">تعذر العثور على أداة &#x200E;7&#x200E;-Zip.</sys:String>
 
     <sys:String x:Key="LocConversion_Success">اكتمل التحويل بنجاح.</sys:String>
     <sys:String x:Key="LocExtraction_Success">اكتمل الاستخراج بنجاح.</sys:String>
@@ -1094,13 +1111,13 @@
     <sys:String x:Key="LocAdv_HunkPresetDefaultDescription">تحديد تلقائي لحجم الكتلة بواسطة MAME بناء على نوع الوسيط.</sys:String>
 
     <sys:String x:Key="LocAdv_HunkPresetSmallLabel">متقدم — صغير</sys:String>
-    <sys:String x:Key="LocAdv_HunkPresetSmallDescription">حجم كتلة أصغر؛ يحسن سرعة الوصول العشوائي للبيانات، لكنه قد يقلل من كفاءة الضغط. لا يطبق على ملفات PS2 DVD وPSP لأنها تحتاج حجما ثابتا.</sys:String>
+    <sys:String x:Key="LocAdv_HunkPresetSmallDescription">حجم كتلة أصغر؛ يحسن سرعة الوصول العشوائي للبيانات، لكنه قد يقلل من كفاءة الضغط. لا يطبق على ملفات PS&#x200E;2&#x200E; DVD وPSP لأنها تحتاج حجما ثابتا.</sys:String>
 
     <sys:String x:Key="LocAdv_HunkPresetBalancedLabel">متقدم — متوازن</sys:String>
-    <sys:String x:Key="LocAdv_HunkPresetBalancedDescription">حجم كتلة قياسي يوازن بين كفاءة الضغط وسرعة القراءة. لا يطبق على ملفات PS2 DVD وPSP لأنها تحتاج حجما ثابتا.</sys:String>
+    <sys:String x:Key="LocAdv_HunkPresetBalancedDescription">حجم كتلة قياسي يوازن بين كفاءة الضغط وسرعة القراءة. لا يطبق على ملفات PS&#x200E;2&#x200E; DVD وPSP لأنها تحتاج حجما ثابتا.</sys:String>
 
     <sys:String x:Key="LocAdv_HunkPresetLargeLabel">متقدم — كبير</sys:String>
-    <sys:String x:Key="LocAdv_HunkPresetLargeDescription">حجم كتلة أكبر؛ يحسن نسبة الضغط، لكنه قد يؤدي إلى بطء في القراءات الصغيرة. لا يطبق على ملفات PS2 DVD وPSP لأنها تحتاج حجما ثابتا.</sys:String>
+    <sys:String x:Key="LocAdv_HunkPresetLargeDescription">حجم كتلة أكبر؛ يحسن نسبة الضغط، لكنه قد يؤدي إلى بطء في القراءات الصغيرة. لا يطبق على ملفات PS&#x200E;2&#x200E; DVD وPSP لأنها تحتاج حجما ثابتا.</sys:String>
 
     <sys:String x:Key="LocAdv_IsoCreateOverrideAutoLabel">تلقائي حسب نوع القرص</sys:String>
     <sys:String x:Key="LocAdv_IsoCreateOverrideAutoDescription">يقوم التطبيق باكتشاف نوع الملف والقرص وتحديد الوضع المناسب تلقائيا.</sys:String>
@@ -1168,10 +1185,10 @@
     <sys:String x:Key="LocIntakeAdvisory_Convert">الملف جاهز للتحويل.</sys:String>
 
     <sys:String x:Key="LocPs2Advisory_DiscIdentitySummary">تم التعرف على قرص PS2:</sys:String>
-    <sys:String x:Key="LocPs2Advisory_BinCuePreferred">تم التعرف على إدخال PS2 بنمط CD. لاستخدام PS3 PS2 Classics، إبقاء CUE/BIN قد يكون أأمن من فرض ISO.</sys:String>
+    <sys:String x:Key="LocPs2Advisory_BinCuePreferred">تم التعرف على إدخال PS&#x200E;2&#x200E; بنمط CD. لاستخدام PS&#x200E;3&#x200E; PS&#x200E;2&#x200E; Classics، إبقاء CUE/BIN قد يكون أأمن من فرض ISO.</sys:String>
     <sys:String x:Key="LocPs2Advisory_CueFileRecommended">تم التعرف على BIN منفرد لإدخال PS2 بنمط CD. استخدم ملف CUE المطابق عند توفره حتى لا تضيع بنية المسارات.</sys:String>
-    <sys:String x:Key="LocPs2Advisory_CompactIsoMayNeedBinCue">يبدو هذا ISO صغيرا للـ PS2. إذا كان مصدره قرص PS2 أزرق CD، فقد يكون CUE/BIN أأمن لتوافق PS3 PS2 Classics.</sys:String>
-    <sys:String x:Key="LocPs2Advisory_ConfigMayBeRequired">بعض ألعاب PS2 تحتاج ملف PS2 Classics CONFIG لأفضل توافق على PS3. يمكن متابعة التحويل، لكن التشغيل غير مضمون.</sys:String>
+    <sys:String x:Key="LocPs2Advisory_CompactIsoMayNeedBinCue">يبدو هذا ISO صغيرا للـ PS&#x200E;2&#x200E;. إذا كان مصدره قرص PS&#x200E;2&#x200E; أزرق CD، فقد يكون CUE/BIN أأمن لتوافق PS&#x200E;3&#x200E; PS&#x200E;2&#x200E; Classics.</sys:String>
+    <sys:String x:Key="LocPs2Advisory_ConfigMayBeRequired">بعض ألعاب PS&#x200E;2&#x200E; تحتاج ملف PS&#x200E;2&#x200E; Classics CONFIG لأفضل توافق على PS&#x200E;3&#x200E;. يمكن متابعة التحويل، لكن التشغيل غير مضمون.</sys:String>
     <sys:String x:Key="LocPs2Advisory_SystemCnfBootDetected">تم التعرف على بنية قرص PS2 من ملف SYSTEM.CNF.</sys:String>
     <sys:String x:Key="LocPs2Advisory_EmulatorProfileDiffers">توافق PS2 على PS3 يعتمد على نوع المحاكي المستهدف. سلوك ps2_netemu قد يختلف عن ps2_gxemu.</sys:String>
     <sys:String x:Key="LocIntakeAdvisoryAction_Extract">استخراج</sys:String>
@@ -1184,7 +1201,6 @@
     <sys:String x:Key="LocQueue_RawConflictBadge">تعارض RAW</sys:String>
 
     <sys:String x:Key="LocRedump_NoSuggestedName">لا يوجد اسم مقترح</sys:String>
-    <sys:String x:Key="LocRedump_NoDetails">لا توجد تفاصيل</sys:String>
 
 
 
@@ -1273,7 +1289,7 @@
     <sys:String x:Key="LocRedumpSettings_ComplianceNotice">لا يحتوي البرنامج على ملفات Redump أو ألعاب. يجب على المستخدم توفير ملفات DAT بنفسه واستخدامها فقط للتحقق من نسخه القانونية.</sys:String>
     <sys:String x:Key="LocRedumpSettings_BrowseLocalFolderButton">استعراض...</sys:String>
     <sys:String x:Key="LocRedumpSettings_PrepareLocalLibraryButton">تجهيز قاعدة المطابقة</sys:String>
-    <sys:String x:Key="LocRedumpSettings_PrepareLocalLibraryTooltip">يستورد ملفات DAT/XML المختارة إلى SQLite لتفعيل فحص الألعاب.</sys:String>
+    <sys:String x:Key="LocRedumpSettings_PrepareLocalLibraryTooltip">يجهز ملفات DAT/XML التي اخترتها لمطابقة ألعابك.</sys:String>
     <sys:String x:Key="LocRedumpSettings_LocalFolderScanEmpty">اختر مجلد Redump المحلي ثم اضغط فحص.</sys:String>
     <sys:String x:Key="LocRedumpSettings_LocalFolderSelectedFormat">تم اختيار المجلد: {0}</sys:String>
     <sys:String x:Key="LocRedumpSettings_LocalFolderScanRunning">جار فحص Redump المحلي...</sys:String>
@@ -1297,7 +1313,7 @@
     <sys:String x:Key="LocUi_Theme_Hakamiq">Hakamiq</sys:String>
     <sys:String x:Key="LocUi_Card_Tools_Subtitle">إدارة قائمة مهام المعالجة وفتح مسارات الملفات.</sys:String>
     <sys:String x:Key="LocRedump_Tool_Title">Redump</sys:String>
-    <sys:String x:Key="LocRedump_Tool_Subtitle">إجراء فحص اختياري لمطابقة الملفات. ستظهر النتيجة بجانب اسم الملف في القائمة.</sys:String>
+    <sys:String x:Key="LocRedump_Tool_Subtitle">فحص اختياري يطابق ملفاتك مع قاعدة Redump. النتيجة تظهر بجانب اسم الملف.</sys:String>
     <sys:String x:Key="LocRedump_Tool_VerifySelected">فحص المحدد</sys:String>
     <sys:String x:Key="LocRedump_Tool_VerifySelectedTooltip">فحص العنصر المحدد باستخدام قاعدة Redump المحلية.</sys:String>
     <sys:String x:Key="LocRedump_Tool_VerifyAll">فحص الكل</sys:String>
@@ -1308,7 +1324,7 @@
     <sys:String x:Key="LocCommon_Cancel">إلغاء</sys:String>
     <sys:String x:Key="LocCommon_Apply">تطبيق</sys:String>
 
-    <sys:String x:Key="LocOptions_WindowTitle">الخيارات المتقدمة</sys:String>
+    <sys:String x:Key="LocOptions_WindowTitle">الإعدادات</sys:String>
     <sys:String x:Key="LocOptions_TabPaths">&#x2067;عام&#x2069;</sys:String>
     <sys:String x:Key="LocOptions_TabRedump">Redump</sys:String>
     <sys:String x:Key="LocOptions_TabProcessing">&#x2067;التحويل&#x2069;</sys:String>
@@ -1336,7 +1352,7 @@
     <sys:String x:Key="LocOpt_DeleteSourceNoneLabel">لا</sys:String>
     <sys:String x:Key="LocOpt_DeleteSourceNoneDescription">يبقى الملف الأصلي.</sys:String>
     <sys:String x:Key="LocOpt_DeleteSourceConversionLabel">بعد التحويل إلى CHD</sys:String>
-    <sys:String x:Key="LocOpt_DeleteSourceConversionDescription">يحذف صورة القرص بعد إنشاء CHD والتحقق منه.</sys:String>
+    <sys:String x:Key="LocOpt_DeleteSourceConversionDescription">يحذف صورة القرص فقط بعد التأكد أن كل بياناتها موجودة في CHD. صور CD تأخذ وقتا أطول وتحتاج مساحة مؤقتة.</sys:String>
     <sys:String x:Key="LocOpt_DeleteSourceExtractionLabel">بعد الاستخراج من CHD</sys:String>
     <sys:String x:Key="LocOpt_DeleteSourceExtractionDescription">يحذف ملف CHD بعد استخراجه والتحقق من الناتج.</sys:String>
     <sys:String x:Key="LocOpt_DeleteSourceBothLabel">بعد التحويل والاستخراج</sys:String>
@@ -1421,6 +1437,7 @@
     <sys:String x:Key="LocRedumpDetails_CopyHashesFailed">تعذر نسخ قيم الهاش حاليا.</sys:String>
 
     <sys:String x:Key="LocCommon_Close">إغلاق</sys:String>
+    <sys:String x:Key="LocCommon_MoreInfo">معلومات</sys:String>
 
     <sys:String x:Key="LocApp_AdministratorWarningBody">لا ينصح بتشغيل التطبيق كمسؤول. التشغيل العادي أكثر أمانا عند التعامل مع ملفات من مصادر مختلفة.</sys:String>
 
@@ -1477,6 +1494,69 @@
     <sys:String x:Key="LocBinCueRescue_PrepareFailed">تعذر تجهيز ملفات BIN/CUE للتحويل.</sys:String>
     <sys:String x:Key="LocConversion_Finalizing">جار إنهاء كتابة ملف CHD الناتج.</sys:String>
     <sys:String x:Key="LocConversion_VerifyingCreatedChd">اكتمل التحويل. جار التحقق من ملف CHD الناتج.</sys:String>
+    <sys:String x:Key="LocConversion_ComparingWithSource">جار مقارنة ملف CHD بالملف الأصلي.</sys:String>
+    <sys:String x:Key="LocConversion_SourceKept_Different">اكتمل التحويل، لكن بيانات CHD لا تطابق الأصل. لم يحذف الأصل. حول الملف مرة أخرى.</sys:String>
+    <sys:String x:Key="LocConversion_SourceKept_NotComparable">اكتمل التحويل. لم يحذف الأصل لأن هذه الصيغة لا يمكن مقارنتها بملف CHD.</sys:String>
+    <sys:String x:Key="LocConversion_SourceKept_ExtraDetails">اكتمل التحويل. لم يحذف الأصل لأن ملف المسارات فيه تفاصيل لا يحفظها CHD.</sys:String>
+    <sys:String x:Key="LocConversion_SourceKept_NoSpace">اكتمل التحويل. لم يحذف الأصل لأن المساحة المؤقتة لا تكفي للمقارنة.</sys:String>
+    <sys:String x:Key="LocConversion_SourceKept_Failed">اكتمل التحويل. لم يحذف الأصل لأن المقارنة لم تكتمل.</sys:String>
+    <sys:String x:Key="LocConversion_SourceKept_ArchiveHasOtherFiles">اكتمل التحويل. لم يحذف الأرشيف لأن فيه ملفات أخرى لم تحول.</sys:String>
+    <sys:String x:Key="LocHistory_ColumnTime">الوقت</sys:String>
+    <sys:String x:Key="LocHistory_ColumnOperation">العملية</sys:String>
+    <sys:String x:Key="LocHistory_ColumnStatus">النتيجة</sys:String>
+    <sys:String x:Key="LocHistory_ColumnReason">السبب</sys:String>
+    <sys:String x:Key="LocHistory_ColumnSource">الملف الأصلي</sys:String>
+    <sys:String x:Key="LocHistory_ColumnOutput">الملف الناتج</sys:String>
+    <sys:String x:Key="LocHistory_ColumnSourceBytes">حجم الأصل (بايت)</sys:String>
+    <sys:String x:Key="LocHistory_ColumnOutputBytes">حجم الناتج (بايت)</sys:String>
+    <sys:String x:Key="LocHistory_ColumnDuration">المدة</sys:String>
+    <sys:String x:Key="LocHistory_ColumnIntegrity">فحص البيانات</sys:String>
+    <sys:String x:Key="LocHistory_ColumnSha1">SHA-1</sys:String>
+    <sys:String x:Key="LocHistory_Total">المجموع</sys:String>
+    <sys:String x:Key="LocHistory_Kind_Convert">تحويل إلى CHD</sys:String>
+    <sys:String x:Key="LocHistory_Kind_Verify">تحقق من CHD</sys:String>
+    <sys:String x:Key="LocHistory_Kind_Extract">استخراج من CHD</sys:String>
+    <sys:String x:Key="LocHistory_Kind_Recompress">إعادة ضغط CHD</sys:String>
+    <sys:String x:Key="LocHistory_Kind_Xbox">تحويل Xbox</sys:String>
+    <sys:String x:Key="LocHistory_Status_Succeeded">اكتمل</sys:String>
+    <sys:String x:Key="LocHistory_Status_Skipped">تم تخطيه</sys:String>
+    <sys:String x:Key="LocHistory_Status_Failed">فشل</sys:String>
+    <sys:String x:Key="LocHistory_Status_Stopped">متوقف</sys:String>
+    <sys:String x:Key="LocHistory_Integrity_NotChecked">بدون فحص</sys:String>
+    <sys:String x:Key="LocHistory_Integrity_CheckFailed">فشل الفحص</sys:String>
+    <sys:String x:Key="LocHistory_Integrity_Different">لا يطابق الأصل</sys:String>
+    <sys:String x:Key="LocHistory_Integrity_Verified">سليم</sys:String>
+    <sys:String x:Key="LocHistory_Integrity_MatchesSource">يطابق الأصل</sys:String>
+    <sys:String x:Key="LocHistory_Title">سجل العمليات</sys:String>
+    <sys:String x:Key="LocHistory_Intro">العمليات المنتهية. السجل محفوظ على هذا الجهاز فقط.</sys:String>
+    <sys:String x:Key="LocHistory_Show">عرض</sys:String>
+    <sys:String x:Key="LocHistory_FilterAll">كل العمليات</sys:String>
+    <sys:String x:Key="LocHistory_FilterLastRun">آخر تشغيل</sys:String>
+    <sys:String x:Key="LocHistory_FilterUnsuccessful">الفاشلة والمتوقفة</sys:String>
+    <sys:String x:Key="LocHistory_ShowInFolder">إظهار في المجلد</sys:String>
+    <sys:String x:Key="LocHistory_Empty">لا توجد عمليات لعرضها.</sys:String>
+    <sys:String x:Key="LocHistory_Record">تسجيل العمليات المنتهية</sys:String>
+    <sys:String x:Key="LocHistory_RecordDesc">لو أوقفته، لن يسجل شيء جديد ولن تظهر الملفات المعلقة بعد إغلاق مفاجئ.</sys:String>
+    <sys:String x:Key="LocHistory_Keep">مدة حفظ العمليات</sys:String>
+    <sys:String x:Key="LocHistory_Keep30">حفظ لمدة 30 يوما</sys:String>
+    <sys:String x:Key="LocHistory_Keep90">حفظ لمدة 90 يوما</sys:String>
+    <sys:String x:Key="LocHistory_Keep365">حفظ لمدة سنة</sys:String>
+    <sys:String x:Key="LocHistory_KeepAll">حفظ آخر 10,000 عملية</sys:String>
+    <sys:String x:Key="LocHistory_HideFolders">تصدير التقرير بدون مسارات المجلدات</sys:String>
+    <sys:String x:Key="LocHistory_HideFoldersDesc">يبقي أسماء الملفات ويخفي مسارات المجلدات. شغله قبل مشاركة التقرير.</sys:String>
+    <sys:String x:Key="LocHistory_Export">تصدير تقرير</sys:String>
+    <sys:String x:Key="LocHistory_Clear">مسح السجل</sys:String>
+    <sys:String x:Key="LocHistory_ClearTitle">مسح السجل؟</sys:String>
+    <sys:String x:Key="LocHistory_ClearBody">ستحذف كل العمليات المسجلة. ملفاتك لا تتأثر.</sys:String>
+    <sys:String x:Key="LocHistory_ClearFailed">تعذر مسح السجل.</sys:String>
+    <sys:String x:Key="LocHistory_Exported">تم حفظ التقرير.</sys:String>
+    <sys:String x:Key="LocHistory_ExportFailed">تعذر حفظ التقرير. اختر مجلدا آخر.</sys:String>
+    <sys:String x:Key="LocHistory_FileGone">الملف لم يعد موجودا.</sys:String>
+    <sys:String x:Key="LocHistory_FileFilter">جدول CSV (*.csv)|*.csv|بيانات JSON (*.json)|*.json</sys:String>
+    <sys:String x:Key="LocHistory_InterruptedTitle">آخر تشغيل لم يكتمل</sys:String>
+    <sys:String x:Key="LocHistory_InterruptedBody">أغلق البرنامج أثناء العمل. عدد الملفات التي لم تكتمل: {0}. هل تريد إضافتها إلى القائمة مرة أخرى؟ لن يبدأ شيء حتى تضغط بدء.</sys:String>
+    <sys:String x:Key="LocHistory_InterruptedAdd">إضافة إلى القائمة</sys:String>
+    <sys:String x:Key="LocHistory_InterruptedIgnore">تجاهل</sys:String>
     <sys:String x:Key="LocConversion_SavingCreatedChd">جار حفظ ملف CHD الناتج.</sys:String>
     <sys:String x:Key="LocConversion_ArchiveSuccess">تم استخراج الأرشيف وتحويل صورة القرص إلى CHD بنجاح.</sys:String>
 
@@ -1564,10 +1644,7 @@
     <sys:String x:Key="LocRedumpDetails_NoSuggestedName">لم يتم العثور على اسم Redump مطابق لهذا الملف.</sys:String>
     <sys:String x:Key="LocRedumpDetails_NoUsefulHashes">لم ينتج هذا الفحص بصمات قابلة للعرض.</sys:String>
     <sys:String x:Key="LocRedumpDetails_HashesPending">يتم حساب البصمات وستظهر بعد اكتمال الفحص.</sys:String>
-    <sys:String x:Key="LocRedumpDetails_UnnamedFile">ملف بدون اسم</sys:String>
 
-    <sys:String x:Key="LocRedumpDetails_DefaultNotesNone">لا توجد ملاحظات إضافية.</sys:String>
-    <sys:String x:Key="LocRedumpDetails_DefaultNotesNoDatabase">استورد قاعدة Redump من الإعدادات المتقدمة، ثم أعد الفحص.</sys:String>
 
     <sys:String x:Key="LocRedumpDetails_StatusNoteMatched">تطابق العنصر مع قاعدة Redump المحلية. يمكنك مراجعة الاسم القياسي وقيم الهاش.</sys:String>
     <sys:String x:Key="LocRedumpDetails_StatusNotePartial">تم العثور على مطابقة جزئية فقط. راجع الملفات المرتبطة أو ملف CUE/GDI.</sys:String>
@@ -1711,6 +1788,8 @@
     <sys:String x:Key="LocQueue_VerificationBadgeRedumpMatched">مطابق لـ Redump</sys:String>
     <sys:String x:Key="LocQueue_VerificationBadgeMismatch">غير مطابق</sys:String>
     <sys:String x:Key="LocQueue_VerificationBadgeInvalid">غير سليم</sys:String>
+    <sys:String x:Key="LocQueue_VerificationBadgeNotFinished">لم يكتمل الفحص</sys:String>
+    <sys:String x:Key="LocQueue_VerificationBadgeNotCompared">لم تكتمل مقارنة Redump</sys:String>
 
     <sys:String x:Key="LocQueue_VerificationResultScopeInternalOnly">ملف CHD سليم داخليا وقابل للاستخدام.&#x0A;لم يتم العثور على تلف في بنية الحاوية أثناء الفحص.</sys:String>
     <sys:String x:Key="LocQueue_VerificationResultScopeRedumpMatched">تمت مطابقة الملف مع قاعدة Redump المحلية. هذه هي نتيجة التحقق الأكثر دقة التي يوفرها التطبيق.</sys:String>
@@ -1719,6 +1798,7 @@
     <sys:String x:Key="LocQueue_VerificationResultScopeNoDirectRedump">هذا النوع لا تتم مطابقته مباشرة مع Redump. استخدم صورة ISO/CUE/GDI مستخرجة لمطابقة Redump.</sys:String>
     <sys:String x:Key="LocQueue_VerificationResultScopeNoRedumpMatch">لم تتم مطابقة الملف مع قاعدة بيانات Redump المحلية. هذا تنبيه عام وليس فشلا في قراءة الملف أو خطأ يتطلب إيقاف المعالجة.</sys:String>
     <sys:String x:Key="LocQueue_VerificationResultScopeUnsupported">هذا النوع من الملفات لا يدعم تقرير التحقق التفصيلي حاليا.</sys:String>
+    <sys:String x:Key="LocQueue_VerificationResultScopeNotCompared">لم تكتمل المقارنة مع قاعدة Redump، لذا لا تدل على سلامة الملف أو تلفه.</sys:String>
     <sys:String x:Key="LocQueue_VerificationResultPlayableCaveat">نجاح الفحص لا يضمن تشغيل اللعبة على كل محاكي أو جهاز؛ التوافق يعتمد على دعم المنصة والإعدادات وطريقة التشغيل.</sys:String>
 
 
@@ -1812,7 +1892,7 @@
     <sys:String x:Key="LocChdPolicy_CreateDvdUnsupported">نسخة chdman المحددة لا تدعم أمر createdvd. لا يمكن تحويل ملفات ISO الخاصة بـ DVD/PSP/PS2 إلى CHD بأمان دون هذا الدعم.</sys:String>
     <sys:String x:Key="LocChdPolicy_ExtractDvdUnsupported">نسخة chdman المحددة لا تدعم أمر extractdvd. تم إيقاف عملية استخراج قرص DVD من ملف CHD قبل التنفيذ.</sys:String>
     <sys:String x:Key="LocChdPolicy_PspIsoCreateCdBlocked">تم منع تحويل ملف PSP ISO عبر أمر createcd. هذا المسار غير صحيح لصور ألعاب PSP، ولا يوجد مسار بديل آمن لاستخدام createcd.</sys:String>
-    <sys:String x:Key="LocChdPolicy_Ps2DvdIsoCreateCdBlocked">تم منع تحويل ملف PS2 DVD ISO عبر أمر createcd. يجب استخدام أمر createdvd فقط عند ضغط ملفات DVD إلى CHD.</sys:String>
+    <sys:String x:Key="LocChdPolicy_Ps2DvdIsoCreateCdBlocked">تم منع تحويل ملف PS&#x200E;2&#x200E; DVD ISO عبر أمر createcd. يجب استخدام أمر createdvd فقط عند ضغط ملفات DVD إلى CHD.</sys:String>
     <sys:String x:Key="LocChdPolicy_RequestedCompressionUnsupported">إعداد الضغط المطلوب غير مدعوم في نسخة chdman المحددة.</sys:String>
     <sys:String x:Key="LocChdPolicy_RequestedHunkSizeUnsupported">إعداد حجم الكتلة المطلوب غير مدعوم في نسخة chdman المحددة.</sys:String>
     <sys:String x:Key="LocChdPolicy_ExtractionMetadataRequired">لا يمكن استخراج ملف CHD قبل تحديد نوع الوسيط من البيانات الوصفية الخاصة بـ chdman. تم إيقاف العملية لتجنب استخدام أمر extractcd أو extractdvd بشكل خاطئ.</sys:String>
@@ -1826,7 +1906,7 @@
     <sys:String x:Key="LocExternalTools_IgirStatusChecking">جار الفحص...</sys:String>
     <sys:String x:Key="LocExternalTools_IgirSelect">اختيار igir.exe</sys:String>
     <sys:String x:Key="LocExternalTools_IgirToolFilter">igir (igir.exe)|igir.exe|ملفات تنفيذية (*.exe)|*.exe</sys:String>
-    <sys:String x:Key="LocExternalTools_IgirInvalid">اختر igir.exe الرسمي إصدار 5.8.1 المطابق لبصمة SHA-256 المعتمدة.</sys:String>
+    <sys:String x:Key="LocExternalTools_IgirInvalid">اختر igir.exe الرسمي إصدار 5.8.1 المطابق لبصمة SHA-&#x200E;256&#x200E; المعتمدة.</sys:String>
     <sys:String x:Key="LocQueue_VerificationResultFailureDetails">تعذر التحقق من سلامة ملف CHD.&#x0A;قد يكون الملف تالفا، غير مكتمل، أو بصيغة غير مدعومة.</sys:String>
     <sys:String x:Key="LocQueue_VerificationResultWarningTitle">تنبيه</sys:String>
     <sys:String x:Key="LocQueue_VerificationResultDetailsTitle">التفاصيل</sys:String>
@@ -1834,6 +1914,7 @@
     <sys:String x:Key="LocQueue_VerificationResultFileLabel">الملف</sys:String>
     <sys:String x:Key="LocQueue_VerificationResultStatusLabel">الحالة</sys:String>
     <sys:String x:Key="LocQueue_VerificationResultFailureAction">أعد إنشاء ملف CHD من المصدر الأصلي، أو جرب نسخة أخرى.</sys:String>
+    <sys:String x:Key="LocQueue_VerificationResultNotFinishedAction">أعد الفحص. إن توقف مرة أخرى فاحتفظ بالملف المصدر، وأعد إنشاء ملف CHD منه أو جرب نسخة أخرى.</sys:String>
     <sys:String x:Key="LocQueue_VerificationResultInternalDetails">ملف CHD سليم داخليا وقابل للاستخدام.&#x0A;لم يتم العثور على تلف في بنية الحاوية أثناء الفحص.</sys:String>
     <sys:String x:Key="LocExternalTools_SelectCsoKitToolTitle">تحديد csokit.exe</sys:String>
     <sys:String x:Key="LocExternalTools_InvalidCsoKitToolSelection">اختر ملف csokit.exe فقط وأبق CsoKit.Native.dll بجانبه.</sys:String>
@@ -1902,7 +1983,7 @@
     <sys:String x:Key="LocLib_Err_NoOutput">أدخل مجلد التنظيم المقترح.</sys:String>
     <sys:String x:Key="LocLib_Err_OutputNotAbsolute">يجب أن يكون المجلد المقترح مسارا كاملا.</sys:String>
     <sys:String x:Key="LocLib_Err_Unexpected">توقف التحليل بشكل غير متوقع. راجع السجل لمعرفة التفاصيل.</sys:String>
-    <sys:String x:Key="LocLib_IgirMissing">أداة igir غير متوفرة أو لم تجتز فحص SHA-256 والإصدار 5.8.1.</sys:String>
+    <sys:String x:Key="LocLib_IgirMissing">أداة igir غير متوفرة أو لم تجتز فحص SHA-&#x200E;256&#x200E; والإصدار 5.8.1.</sys:String>
     <sys:String x:Key="LocLib_IgirFailed">فشل تشغيل تقرير igir. أعد فحص الأداة ثم حاول مرة أخرى.</sys:String>
     <sys:String x:Key="LocLib_Status_Verified">مطابق</sys:String>
     <sys:String x:Key="LocLib_Status_Candidate">مرشح</sys:String>
@@ -1928,6 +2009,7 @@
     <sys:String x:Key="LocLib_Col_Conflicts">التعارضات</sys:String>
     <sys:String x:Key="LocLib_Detail_Title">التفاصيل</sys:String>
     <sys:String x:Key="LocLib_Detail_Select">اختر نتيجة لعرض تفاصيلها.</sys:String>
+    <sys:String x:Key="LocLib_Results_Empty">لا توجد نتائج للعرض.</sys:String>
     <sys:String x:Key="LocLib_Detail_Game">لعبة DAT</sys:String>
     <sys:String x:Key="LocLib_Detail_Platform">المنصة</sys:String>
     <sys:String x:Key="LocLib_Detail_Region">المنطقة</sys:String>

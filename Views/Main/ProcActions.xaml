@@ -1,6 +1,7 @@
 <UserControl x:Class="HakamiqChdTool.App.Views.Main.ProcessingActionsPanel"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:hk="clr-namespace:HkDesignSystem.Wpf.Controls;assembly=HkDesignSystem.WPF"
              xmlns:input="clr-namespace:System.Windows.Input;assembly=PresentationCore"
              FlowDirection="{DynamicResource App.FlowDirection}"
              Language="{DynamicResource App.XmlLanguage}"
@@ -8,28 +9,6 @@
              UseLayoutRounding="True">
 
     <UserControl.Resources>
-        <ToolTip x:Key="AppTip.ProcActions.1"
-                 x:Shared="False"
-                 FlowDirection="{DynamicResource App.FlowDirection}"
-                 Language="{DynamicResource App.XmlLanguage}"
-                 Content="{DynamicResource LocRedump_Tool_Subtitle}">
-            <ToolTip.ContentTemplate>
-                <DataTemplate>
-                    <TextBlock Text="{Binding Converter={StaticResource BidiTextConverter}, ConverterParameter=Mixed}"
-                               MaxWidth="{DynamicResource Layout.ToolTip.TextMaxWidth}"
-                               TextWrapping="Wrap"
-                               TextTrimming="None"
-                               LineHeight="{DynamicResource Font.LineHeight.ToolTip}"
-                               Foreground="{DynamicResource Brush.Text.Primary}"
-                               FontFamily="{DynamicResource FontFamily.Base}"
-                               FontSize="{DynamicResource FontSize.Caption}"
-                               FlowDirection="{DynamicResource App.FlowDirection}"
-                               Language="{DynamicResource App.XmlLanguage}"
-                               TextAlignment="{DynamicResource App.DefaultTextAlignment}" />
-                </DataTemplate>
-            </ToolTip.ContentTemplate>
-        </ToolTip>
-
         <ToolTip x:Key="AppTip.ProcActions.2"
                  x:Shared="False"
                  FlowDirection="{DynamicResource App.FlowDirection}"
@@ -250,7 +229,8 @@
             BorderThickness="{DynamicResource Inset.None}"
             Visibility="{Binding IsRedumpFeatureVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
 
-        <Grid>
+        <hk:HkRegion AutomationProperties.AutomationId="RedumpToolsRegion"
+                     AutomationProperties.Name="{DynamicResource LocRedump_Tool_Title}">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="{DynamicResource Grid.Space.8}" />
@@ -260,7 +240,6 @@
             </Grid.RowDefinitions>
 
             <Grid Grid.Row="0"
-                  Margin="{DynamicResource Inset.4.0}"
                   VerticalAlignment="Center">
 
                 <Grid.ColumnDefinitions>
@@ -277,14 +256,23 @@
                         CornerRadius="{DynamicResource Radius.Small}"
                         Opacity="{DynamicResource Opacity.Subtle}" />
 
-                <TextBlock Grid.Column="0"
-                           Grid.ColumnSpan="3"
-                           HorizontalAlignment="Center"
-                           Text="{DynamicResource LocRedump_Tool_Title}"
-                           ToolTip="{StaticResource AppTip.ProcActions.1}"
-                           TextAlignment="Center"
-                           Style="{StaticResource ProcessingActionsPanelHeaderTitleText}"
-                           Foreground="{DynamicResource Brush.Text.Secondary}" />
+                <StackPanel Grid.Column="0"
+                            Grid.ColumnSpan="3"
+                            Margin="{DynamicResource Inset.8.0.0.0}"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            Orientation="Horizontal">
+                    <TextBlock Text="{DynamicResource LocRedump_Tool_Title}"
+                               VerticalAlignment="Center"
+                               Style="{StaticResource ProcessingActionsPanelHeaderTitleText}"
+                               Foreground="{DynamicResource Brush.Text.Secondary}" />
+
+                    <!-- "Redump" means nothing on its own, and a tooltip on a label is
+                         a secret. The mark says there is something to read here. -->
+                    <ToggleButton Tag="{DynamicResource LocRedump_Tool_Subtitle}"
+                                  Style="{StaticResource AppInfoButton}"
+                                  AutomationProperties.AutomationId="RedumpToolInfoButton" />
+                </StackPanel>
             </Grid>
 
             <Button Grid.Row="2"
@@ -302,7 +290,7 @@
                     ToolTip="{StaticResource AppTip.ProcActions.3}"
                     ToolTipService.ShowOnDisabled="True"
                     Style="{StaticResource ProcessingActionsPanelActionChip}" />
-        </Grid>
+        </hk:HkRegion>
     </Border>
 
     <Border x:Name="ToolsSection"
@@ -311,17 +299,20 @@
             Background="{DynamicResource Brush.Transparent}"
             BorderBrush="{DynamicResource Brush.Transparent}"
             BorderThickness="{DynamicResource Inset.None}">
-        <Grid>
+        <hk:HkRegion AutomationProperties.AutomationId="ToolsRegion"
+                     AutomationProperties.Name="{DynamicResource LocRecompress_ToolsTitle}">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="{DynamicResource Grid.Space.8}" />
                 <RowDefinition Height="Auto" />
+                <RowDefinition Height="{DynamicResource Grid.Space.4}" />
+                <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
             <TextBlock Grid.Row="0"
-                       HorizontalAlignment="Center"
+                       Margin="{DynamicResource Inset.8.0.0.0}"
+                       HorizontalAlignment="Left"
                        Text="{DynamicResource LocRecompress_ToolsTitle}"
-                       TextAlignment="Center"
                        Style="{StaticResource ProcessingActionsPanelHeaderTitleText}"
                        Foreground="{DynamicResource Brush.Text.Secondary}" />
 
@@ -330,11 +321,19 @@
                     Command="{Binding OpenRecompressCommand}"
                     Tag="{StaticResource Icon.Archive}"
                     Content="{DynamicResource LocRecompress_Title}"
-                    ToolTip="{DynamicResource LocRecompress_Intro}"
                     AutomationProperties.AutomationId="OpenRecompressButton"
                     AutomationProperties.Name="{DynamicResource LocRecompress_Title}"
                     Style="{StaticResource ProcessingActionsPanelActionChip}" />
-        </Grid>
+
+            <Button x:Name="OpenHistoryButton"
+                    Grid.Row="4"
+                    Command="{Binding OpenHistoryCommand}"
+                    Tag="{StaticResource Icon.Document}"
+                    Content="{DynamicResource LocHistory_Title}"
+                    AutomationProperties.AutomationId="OpenHistoryButton"
+                    AutomationProperties.Name="{DynamicResource LocHistory_Title}"
+                    Style="{StaticResource ProcessingActionsPanelActionChip}" />
+        </hk:HkRegion>
     </Border>
 
     <Border x:Name="XboxSection"
@@ -351,9 +350,9 @@
             </Grid.RowDefinitions>
 
             <TextBlock Grid.Row="0"
-                       HorizontalAlignment="Center"
+                       Margin="{DynamicResource Inset.8.0.0.0}"
+                       HorizontalAlignment="Left"
                        Text="{DynamicResource LocXbox_SectionTitle}"
-                       TextAlignment="Center"
                        Style="{StaticResource ProcessingActionsPanelHeaderTitleText}"
                        Foreground="{DynamicResource Brush.Text.Secondary}" />
 
@@ -362,7 +361,6 @@
                     Command="{Binding OpenXboxCommand}"
                     Tag="{StaticResource Icon.Games}"
                     Content="{DynamicResource LocXbox_Open}"
-                    ToolTip="{DynamicResource LocXbox_Intro}"
                     AutomationProperties.AutomationId="OpenXboxButton"
                     AutomationProperties.Name="{DynamicResource LocXbox_Open}"
                     Style="{StaticResource ProcessingActionsPanelActionChip}" />

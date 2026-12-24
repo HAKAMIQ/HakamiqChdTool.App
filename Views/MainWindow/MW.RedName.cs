@@ -105,7 +105,7 @@ public partial class MainWindow
             {
                 string error = string.IsNullOrWhiteSpace(result.Error)
                     ? Ui(RedumpApplyNameFailedFooterKey)
-                    : ArabicUi.ResolveDisplayString(result.Error);
+                    : ArabicUi.EndReason(result.Error, RedumpApplyNameFailedFooterKey);
 
                 SetFooterStatus(Ui(RedumpApplyNameFailedFooterKey));
                 ShowRedumpNotice(RedumpApplyNameTitleKey, error);
@@ -113,11 +113,12 @@ public partial class MainWindow
             }
 
             IntegrityValidationState integrityState = item.IntegrityState;
-            string integrityStatus = item.IntegrityStatusMessage;
-            string integrityTooltip = item.IntegrityDetailTooltip;
+            string integrityStatus = item.IntegrityStatusCode;
+            string integrityDetail = item.IntegrityDetailCode;
+            DeepHashAnalysisResult? redumpResult = item.RedumpResult;
 
             ApplyPathResetAndSync(item, result.NewPath);
-            item.SetIntegrityView(integrityState, integrityStatus, integrityTooltip);
+            item.SetIntegrityView(integrityState, integrityStatus, integrityDetail, redumpResult);
             item.SuggestedStandardName = GetSafeAppliedRedumpFileName(result.NewPath, namingSuggestion.SafeFileName);
             item.IsNamingCompliant = true;
 
