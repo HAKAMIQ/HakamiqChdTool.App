@@ -79,6 +79,20 @@ Version 2.0.2 was a local build and was never published; its changes are here.
   still running.
 - Smaller windows and high scaling: the buttons and the "When done" choice are no
   longer cut off, and the queue scrolls to its last file.
+- The app has its own colours. The name and logo use a crimson that belongs to CHD
+  Tool, and buttons and selections use a deep teal instead of the default Windows
+  blue. The colours were derived by rotating hue while holding lightness fixed, so
+  every contrast ratio stays exactly what it was and nothing became harder to read.
+- The CHD verification result window fits its content again. It used to scroll and
+  cut off the "What to do next" line, which is the one that tells you what to do.
+  The same fields now take about a third less height.
+- Explanations are asked for, not forced on you. Where an option genuinely needs
+  one, a small circled "!" sits beside it: click it and the explanation opens, Esc
+  or a click outside closes it. Fourteen explanations that used to appear whenever
+  the pointer passed over them are gone, including three that only repeated a
+  sentence the window was already showing, and two on buttons nobody can reach.
+- Option texts are written in plainer words. Each answers what the option does,
+  when to use it and whether it touches your files, and stops there.
 
 ### Added
 
@@ -115,6 +129,16 @@ Version 2.0.2 was a local build and was never published; its changes are here.
   buttons and lists stay the app's own (`Resources/Style/HkControls.xaml`).
 - The compiled HkDesignSystem.WPF package is licensed under the MIT License
   (`docs/legal/3P_NOTICE.txt`); its source code is not published.
+- `AppInfoButton` (`Resources/Style/InfoButton.xaml`) and the `InfoTip.EscapeCloses`
+  behaviour (`Ui/Shell/InfoTip.cs`): a circled "!" that opens its explanation on
+  click, closes on Esc or a click outside, stays inside the screen and is reachable
+  by keyboard. Used seven times. `HkDesignSystem.WPF 0.3.0-beta.5` has no flyout or
+  disclosure control, so nothing in the library is duplicated; the style header
+  records that, and is the single place to retire it if the library grows one.
+- `Icon.MoreInfo`: `Icon.Info` with the stem and dot mirrored about the circle
+  centre, so the ring and stroke weight stay the same glyph family.
+- Brand colours derived in CIELAB by rotating hue at fixed `L*`, which leaves every
+  WCAG contrast ratio unchanged.
 
 ### Fixed
 
@@ -197,11 +221,24 @@ Version 2.0.2 was a local build and was never published; its changes are here.
     no longer keeps a height that pushed its end out of the window.
   - Library says when there is nothing to show. The window behind Settings is called
     Settings. Expanders, warning icons and closing buttons look the same everywhere.
+- `Views/VerifyResult.xaml`: five bordered cards became one card with a
+  label/value table. Content height drops about 35%, so the scrollbar and the cut
+  "What to do next" field are gone.
+- Fourteen hover tooltips removed. Three duplicated word for word the text their
+  own window already shows inline; two sat on `Visibility="Collapsed"` controls and
+  could never be read. Tooltip strings: 37 to 22, longest 165 to 70 characters.
+- The queue progress panel no longer has a tooltip that fired on every row the
+  pointer crossed; the name moved onto the progress bar, where a screen reader
+  looks for it.
 
 ### Tests
 
 - `Ps2AdvTests.ps1` runs the tests with a throwaway profile, so they no longer
   write logs and a catalog database to the user's data.
+- Three tests added: an information mark opens, reads, stays on screen and closes
+  on Esc without closing its window; hover tooltips are labels and not paragraphs
+  (fails over 80 characters in either language); and the queue command bar still
+  fits once the mark joins the "When done" choice. 370 pass, none skipped.
 
 ### Known limits
 
