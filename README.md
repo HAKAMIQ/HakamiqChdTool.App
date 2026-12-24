@@ -85,6 +85,15 @@ Changes since v2.0.1:
   the output folder.
 - A settings file that cannot be read is kept as `config.json.unreadable` before
   new settings are saved.
+- The app has its own colours: a crimson name and logo, and a deep teal for
+  buttons and selections instead of the default Windows blue. They were derived so
+  that every contrast ratio stays exactly what it was.
+- Explanations are asked for, not forced: where an option needs one, a small
+  circled "!" sits beside it. Click it to open, Esc or a click outside to close.
+  Fourteen explanations that appeared whenever the pointer passed over them are
+  gone, and the option texts are written in plainer words.
+- The CHD verification result window fits its content: no scrollbar, and the
+  "What to do next" line is no longer cut off.
 
 ### What's new in v2.0.1
 

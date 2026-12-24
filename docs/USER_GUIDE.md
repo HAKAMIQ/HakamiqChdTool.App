@@ -21,6 +21,16 @@ The runtime-required package needs the Microsoft .NET 10 Desktop Runtime for Win
 
 Start with one file before processing a large batch. It is easier to confirm the output location and behavior with a small first run.
 
+## When an option is not obvious
+
+Some options have a small circled **!** beside them. Click it and a short
+explanation opens next to the option; press Esc or click anywhere outside to
+close it. It only appears where the name alone does not answer what the option
+does, when to use it, and whether it touches your files.
+
+It is there on the operation mode, on the two Recompress options, on the two
+History options, on the "When done" choice and on the Redump tool.
+
 ## Explorer right-click menu
 
 Turn on **Settings > Windows > Add CHD Tool to the Explorer right-click menu**
