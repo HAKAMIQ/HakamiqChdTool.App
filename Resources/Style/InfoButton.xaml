@@ -80,14 +80,9 @@
                                     Language="{TemplateBinding Language}"
                                     SnapsToDevicePixels="True"
                                     UseLayoutRounding="True">
-                                <Border.Effect>
-                                    <DropShadowEffect BlurRadius="{DynamicResource Fluent.Elevation.Shadow8.Blur}"
-                                                      ShadowDepth="{DynamicResource Fluent.Elevation.Shadow8.Depth}"
-                                                      Opacity="{DynamicResource Fluent.Elevation.Shadow8.Opacity}"
-                                                      Color="{DynamicResource Fluent.Shadow.Key.Color}"
-                                                      Direction="270"
-                                                      RenderingBias="Quality" />
-                                </Border.Effect>
+                                <!-- No drop shadow: this app raises a surface with its fill and
+                                     its border, the way the combo box dropdown does. VerifyRepo
+                                     forbids that effect outright, because it renders in software. -->
                                 <TextBlock Text="{Binding Tag, RelativeSource={RelativeSource AncestorType={x:Type ToggleButton}}, Converter={StaticResource BidiTextConverter}, ConverterParameter=Mixed}"
                                            MaxWidth="{DynamicResource Layout.ToolTip.TextMaxWidth}"
                                            TextWrapping="Wrap"
